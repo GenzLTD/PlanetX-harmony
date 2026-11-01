@@ -50,20 +50,19 @@ struct ProfilePage {
     this.networkAdapter = adapters.network;
 
     this.isLoading = true;
-
-    // 1. 获取已登录用户
-    if (this.authAdapter) {
-      const curUser: AuthUser | null = await this.authAdapter.getCurrentUser();
-      if (curUser && curUser.user) {
-        const u: Record<string, Object> = curUser.user;
-        this.userName = (u['name'] as string) || (u['email'] as string) || '用户';
-        this.userEmail = (u['email'] as string) || '';
-        this.userTier = (u['tier'] as string) || 'free';
-      }
-    }
-
-    // 2. 拉取服务端 Profile
     try {
+      // 1. 获取已登录用户
+      if (this.authAdapter) {
+        const curUser: AuthUser | null = await this.authAdapter.getCurrentUser();
+        if (curUser && curUser.user) {
+          const u: Record<string, Object> = curUser.user;
+          this.userName = (u['name'] as string) || (u['email'] as string) || '用户';
+          this.userEmail = (u['email'] as string) || '';
+          this.userTier = (u['tier'] as string) || 'free';
+        }
+      }
+
+      // 2. 拉取服务端 Profile
       if (this.networkAdapter) {
         const response: ApiResponse<ProfileResponse> =
           await this.networkAdapter.get<ProfileResponse>('/v1/auth/profile');
@@ -80,10 +79,10 @@ struct ProfilePage {
         }
       }
     } catch (_e) {
-      // 用本地缓存的用户信息兜底
+      // 用本地缓存的用户信息兜底，避免停在加载中
+    } finally {
+      this.isLoading = false;
     }
-
-    this.isLoading = false;
   }
 
   handleLogout(): void {
