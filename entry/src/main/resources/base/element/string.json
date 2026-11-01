@@ -1,0 +1,28 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "PlanetX 元服务 — 3 分钟星际人格测试，解锁职场潜能"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "无需安装，即用即走。完成星际人格测试，数据可同步至 PlanetX 完整版。"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "PlanetX"
+    },
+    {
+      "name": "internet_reason",
+      "value": "用于访问 PlanetX 云端服务，同步人格测试与求职数据"
+    },
+    {
+      "name": "privacy_policy_url",
+      "value": "https://genz.ltd/legal/privacy.html"
+    },
+    {
+      "name": "terms_of_service_url",
+      "value": "https://genz.ltd/legal/terms.html"
+    }
+  ]
+}

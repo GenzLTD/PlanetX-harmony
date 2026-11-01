@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>鸿蒙元服务 - PlanetX</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --hm-bg-primary: #FFFFFF;
+    --hm-bg-card: #F7F8FA;
+    --hm-accent: #007DFF;
+    --hm-brand: #FF6B35;
+    --hm-purple: #8B5CF6;
+    --hm-text-primary: #182431;
+    --hm-text-secondary: #99A2B1;
+    --hm-text-tertiary: #B8BFC9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--hm-bg-primary);
+    color: var(--hm-text-primary);
+    width: 390px; height: 844px;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.2px;
+  }
+  body::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body style="min-height:844px; background:#F7F8FA;">
+
+  <!-- Status Bar -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 24px 0; height:44px; background:white;">
+    <span style="font-weight:600; font-size:15px; color:var(--hm-text-primary);">9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <i class="fas fa-signal" style="font-size:11px; color:var(--hm-text-primary);"></i>
+      <i class="fas fa-wifi" style="font-size:11px; color:var(--hm-text-primary);"></i>
+      <span style="font-size:13px; color:var(--hm-text-primary);">
+        <i class="fas fa-battery-full" style="font-size:11px;"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- Search Area -->
+  <div style="background:white; padding:16px 20px 20px;">
+    <div style="display:flex; align-items:center; background:#F1F5F9; border-radius:24px; padding:12px 18px; margin-bottom:14px;">
+      <i class="fas fa-search" style="font-size:16px; color:var(--hm-text-tertiary); margin-right:10px;"></i>
+      <span style="font-size:15px; color:var(--hm-text-tertiary);">搜索应用、服务、内容</span>
+    </div>
+    
+    <div style="display:flex; gap:8px; overflow-x:auto;">
+      <span style="padding:5px 14px; background:var(--hm-bg-card); border-radius:16px; font-size:12px; color:var(--hm-text-primary); white-space:nowrap; flex-shrink:0;">今日天气 ☀️ 28°</span>
+      <span style="padding:5px 14px; background:var(--hm-bg-card); border-radius:16px; font-size:12px; color:var(--hm-text-primary); white-space:nowrap; flex-shrink:0;">行程提醒</span>
+      <span style="padding:5px 14px; background:rgba(255,107,53,0.1); border-radius:16px; font-size:12px; color:var(--hm-brand); white-space:nowrap; flex-shrink:0; font-weight:500;">PlanetX测试</span>
+      <span style="padding:5px 14px; background:var(--hm-bg-card); border-radius:16px; font-size:12px; color:var(--hm-text-primary); white-space:nowrap; flex-shrink:0;">快递查询</span>
+    </div>
+  </div>
+
+  <!-- PlanetX Service Card -->
+  <div style="padding:0 16px 16px;">
+    <div style="background:white; border-radius:16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow:hidden; border: 1px solid rgba(255,107,53,0.12);">
+      <!-- Card Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 16px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, #FF6B35, #8B5CF6); display:flex; align-items:center; justify-content:center; font-size:18px;">🪐</div>
+          <div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:15px; font-weight:600;">PlanetX</span>
+              <span style="font-size:10px; color:var(--hm-accent); background:rgba(0,125,255,0.08); padding:2px 6px; border-radius:4px; font-weight:500;">元服务</span>
+            </div>
+          </div>
+        </div>
+        <i class="fas fa-ellipsis" style="font-size:16px; color:var(--hm-text-tertiary);"></i>
+      </div>
+      
+      <div style="height:1px; background:var(--hm-bg-card); margin:0 0 16px;"></div>
+      
+      <!-- Card Content -->
+      <div style="padding:0 16px 16px;">
+        <h3 style="font-size:18px; font-weight:600; color:var(--hm-text-primary); margin-bottom:6px;">你的星际人格是？</h3>
+        <p style="font-size:13px; color:var(--hm-text-secondary); line-height:1.5; margin-bottom:14px;">3分钟测试，解锁职场潜能</p>
+        
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+          <div style="display:flex; gap:3px;">
+            <span style="width:6px; height:6px; background:var(--hm-accent); border-radius:50%;"></span>
+            <span style="width:6px; height:6px; background:#DDD; border-radius:50%;"></span>
+            <span style="width:6px; height:6px; background:#DDD; border-radius:50%;"></span>
+          </div>
+          <span style="font-size:11px; color:var(--hm-text-secondary);">12,847人已测试</span>
+        </div>
+        
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <button style="height:40px; padding:0 32px; background:var(--hm-accent); color:white; border:none; border-radius:20px; font-size:14px; font-weight:500; letter-spacing:0.5px;">
+            立即测试
+          </button>
+          <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, rgba(255,107,53,0.15), rgba(139,92,246,0.15)); display:flex; align-items:center; justify-content:center;">
+            <div style="width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg, #FF6B35, #8B5CF6);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Xiaoyi Recommendations -->
+  <div style="padding:0 16px 16px;">
+    <div style="font-size:15px; font-weight:600; color:var(--hm-text-primary); margin-bottom:12px;">小艺建议</div>
+    
+    <div style="display:flex; gap:10px;">
+      <!-- Card 1 -->
+      <div style="flex:1; background:white; border-radius:14px; padding:14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+          <div style="font-size:12px; color:var(--hm-text-secondary); margin-bottom:6px;">明天 10:00</div>
+          <i class="fas fa-calendar-check" style="font-size:20px; color:var(--hm-accent);"></i>
+        </div>
+        <div style="font-size:13px; font-weight:500; margin-bottom:10px;">有AI模拟面试</div>
+        <button style="height:28px; padding:0 14px; background:var(--hm-bg-card); border:none; border-radius:14px; font-size:12px; color:var(--hm-accent); font-weight:500;">准备</button>
+      </div>
+      
+      <!-- Card 2 -->
+      <div style="flex:1; background:white; border-radius:14px; padding:14px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between;">
+          <div style="font-size:12px; color:var(--hm-text-secondary); margin-bottom:6px;">刚刚</div>
+          <i class="fas fa-rocket" style="font-size:20px; color:var(--hm-brand);"></i>
+        </div>
+        <div style="font-size:13px; font-weight:500; margin-bottom:10px;">舰队升到Lv.12</div>
+        <button style="height:28px; padding:0 14px; background:var(--hm-bg-card); border:none; border-radius:14px; font-size:12px; color:var(--hm-brand); font-weight:500;">查看</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Quick Entry -->
+  <div style="padding:0 16px 20px;">
+    <div style="font-size:15px; font-weight:600; color:var(--hm-text-primary); margin-bottom:14px;">服务快捷入口</div>
+    
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px 8px;">
+      <!-- Row 1 -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg, rgba(255,107,53,0.15), rgba(139,92,246,0.1)); display:flex; align-items:center; justify-content:center; font-size:24px;">🧪</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">测试</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(0,125,255,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">💬</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">AI面试</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(5,150,105,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">📝</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">简历优化</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(139,92,246,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">🗺️</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">职业图谱</span>
+      </div>
+      <!-- Row 2 -->
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(255,107,53,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">🚀</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">舰队动态</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(245,158,11,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">🏆</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">成就墙</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:rgba(0,125,255,0.1); display:flex; align-items:center; justify-content:center; font-size:24px;">💬</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">消息中心</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <div style="width:52px; height:52px; border-radius:16px; background:var(--hm-bg-card); display:flex; align-items:center; justify-content:center; font-size:22px;">⚙️</div>
+        <span style="font-size:12px; color:var(--hm-text-primary);">设置</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom spacer -->
+  <div style="height:40px;"></div>
+
+</body>
+</html>

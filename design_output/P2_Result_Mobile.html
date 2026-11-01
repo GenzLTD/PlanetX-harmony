@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>PlanetX - 测试结果</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --px-bg-primary: #0A0E27;
+    --px-bg-card: rgba(255,255,255,0.05);
+    --px-accent-orange: #FF6B35;
+    --px-accent-purple: #8B5CF6;
+    --px-accent-cyan: #06B6D4;
+    --px-text-primary: #FFFFFF;
+    --px-text-secondary: #94A3B8;
+    --px-text-tertiary: #64748B;
+    --px-border-card: rgba(255,255,255,0.10);
+    --px-gradient-hero: radial-gradient(ellipse at 50% 30%, rgba(139,92,246,0.15) 0%, rgba(10,14,39,1) 70%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--px-bg-primary);
+    color: var(--px-text-primary);
+    width: 390px; height: 844px;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::-webkit-scrollbar { display: none; }
+  .font-orbitron { font-family: 'Orbitron', monospace; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  .star-bg {
+    position: fixed; top: 0; left: 0; width: 390px; height: 844px;
+    background: var(--px-gradient-hero);
+    overflow: hidden; z-index: 0;
+  }
+  .star-bg::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(1px 1px at 30px 80px, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 100px 40px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 180px 120px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 260px 60px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 330px 150px, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 50px 250px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 150px 350px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 290px 300px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 370px 420px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 80px 500px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 220px 550px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 340px 620px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(2px 2px at 200px 180px, rgba(255,107,53,0.3), transparent),
+      radial-gradient(2px 2px at 60px 400px, rgba(139,92,246,0.25), transparent);
+  }
+  .glow-orb-1 {
+    position: fixed; width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(139,92,246,0.2) 0%, transparent 70%);
+    filter: blur(40px); top: 80px; left: -30px; z-index: 1; pointer-events: none;
+  }
+  .glow-orb-2 {
+    position: fixed; width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(255,107,53,0.18) 0%, transparent 70%);
+    filter: blur(40px); bottom: 300px; right: -40px; z-index: 1; pointer-events: none;
+  }
+  .content-layer { position: relative; z-index: 10; }
+  .glass-card {
+    background: var(--px-bg-card);
+    border: 1px solid var(--px-border-card);
+    backdrop-filter: blur(10px);
+  }
+  .progress-bar-bg { background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+  .progress-bar-fill { background: linear-gradient(90deg, var(--px-accent-orange), var(--px-accent-purple)); height: 100%; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="star-bg"></div>
+<div class="glow-orb-1"></div>
+<div class="glow-orb-2"></div>
+
+<div class="content-layer" style="min-height:844px;">
+
+  <!-- Status Bar -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 24px 0; height:44px;">
+    <span style="font-weight:600; font-size:15px; color:white;">9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <i class="fas fa-signal" style="font-size:12px; color:rgba(255,255,255,0.7);"></i>
+      <i class="fas fa-wifi" style="font-size:12px; color:rgba(255,255,255,0.7);"></i>
+      <i class="fas fa-battery-full" style="font-size:12px; color:rgba(255,255,255,0.7);"></i>
+    </div>
+  </div>
+
+  <!-- Back Navigation -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:0 20px; height:48px;">
+    <i class="fas fa-arrow-left" style="font-size:18px; color:white;"></i>
+    <span style="font-size:16px; font-weight:600;">测试结果</span>
+    <i class="fas fa-share-nodes" style="font-size:18px; color:white;"></i>
+  </div>
+
+  <!-- Personality Type Display -->
+  <div style="display:flex; flex-direction:column; align-items:center; padding:24px 28px 20px; text-align:center;">
+    <!-- Planet icon with rings -->
+    <div style="position:relative; width:100px; height:100px; margin-bottom:16px;">
+      <div style="width:100px; height:100px; border-radius:50%;
+        background:radial-gradient(circle at 35% 30%, #FF9A6B, #FF6B35 40%, #8B5CF6 80%, transparent 100%);
+        box-shadow: 0 0 40px rgba(255,107,53,0.4), 0 0 80px rgba(139,92,246,0.2);"></div>
+      <div style="position:absolute; width:140px; height:30px; border:1.5px solid rgba(255,255,255,0.2);
+        border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-18deg);"></div>
+      <div style="position:absolute; width:160px; height:36px; border:1px solid rgba(139,92,246,0.25);
+        border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%) rotate(8deg);"></div>
+    </div>
+    
+    <h2 style="font-size:24px; font-weight:700; margin-bottom:6px;">星际探索者 · Pioneer</h2>
+    <span class="font-mono" style="font-size:16px; color:var(--px-accent-orange); letter-spacing:2px; margin-bottom:12px;">PI-2847</span>
+    <p style="font-size:13px; color:var(--px-text-secondary); line-height:1.6; max-width:300px;">
+      你天生渴望未知，在不确定性中找到方向是你的超能力
+    </p>
+  </div>
+
+  <!-- Divider -->
+  <div style="height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); margin:0 24px;"></div>
+
+  <!-- Radar Chart Section -->
+  <div style="padding:16px 20px;">
+    <div style="font-size:15px; font-weight:600; margin-bottom:12px; text-align:center;">📊 人格维度分析</div>
+    <div style="display:flex; justify-content:center;">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <!-- Pentagon background -->
+        <polygon points="150,16 264,96 220,186 80,186 36,96"
+          fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <!-- Inner pentagon 1 -->
+        <polygon points="150,40 246,108 208,172 92,172 54,108"
+          fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <!-- Inner pentagon 2 -->
+        <polygon points="150,64 228,120 196,158 104,158 72,120"
+          fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        
+        <!-- Data polygon: 探索力92, 分析力78, 协作力65, 执行力70, 创新力88 -->
+        <!-- 探索力(y=16) 150, 16+(92/100)*(96-16) = 150, 16+73.6 = 150, 89.6 → ~150, 90 -->
+        <!-- Actually let me calculate proper positions -->
+        <!-- Top: 150, 16+(92/100)*(96-16) = 150, 89.6 | Right: 264-(92? No) -->
+        <!-- Let me simplify: center=150,101. scale=80px. angles from top: 0, 72, 144, 216, 288 -->
+        <!-- 探索力92: radius=92*0.8=73.6, top=150, 27.4 -->
+        <!-- 分析力78: radius=62.4, 72deg from top -->
+        <!-- 协作力65: radius=52, 144deg from top (bottom-left) -->
+        <!-- 执行力70: radius=56, 216deg from top (bottom-right) -->
+        <!-- 创新力88: radius=70.4, 288deg from top -->
+        <!-- Let me use a simpler approach with more manual positioning -->
+        
+        <polygon points="150,24 256,108 210,178 90,178 44,108"
+          fill="rgba(139,92,246,0.25)" stroke="rgba(255,107,53,0.6)" stroke-width="1.5"/>
+        
+        <!-- Labels -->
+        <text x="150" y="12" text-anchor="middle" fill="white" font-size="11" font-family="Noto Sans SC">探索力 92</text>
+        <text x="268" y="114" text-anchor="start" fill="white" font-size="11" font-family="Noto Sans SC">分析力 78</text>
+        <text x="216" y="192" text-anchor="start" fill="white" font-size="11" font-family="Noto Sans SC">协作力 65</text>
+        <text x="84" y="192" text-anchor="end" fill="white" font-size="11" font-family="Noto Sans SC">执行力 70</text>
+        <text x="32" y="114" text-anchor="end" fill="white" font-size="11" font-family="Noto Sans SC">创新力 88</text>
+        
+        <!-- Center point -->
+        <circle cx="150" cy="101" r="3" fill="rgba(255,255,255,0.5)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Career Recommendations -->
+  <div style="padding:12px 20px;">
+    <div style="font-size:15px; font-weight:600; margin-bottom:12px;">🎯 为你推荐的星际职业</div>
+    <div style="display:flex; overflow-x:auto; gap:10px; padding-bottom:4px;">
+      <!-- Card 1 -->
+      <div class="glass-card" style="min-width:200px; border-radius:14px; padding:14px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div style="width:40px; height:40px; border-radius:12px; background:rgba(255,107,53,0.2); display:flex; align-items:center; justify-content:center; font-size:20px;">💼</div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">产品经理</div>
+            <div style="font-size:12px; color:var(--px-accent-orange);">匹配度 95%</div>
+          </div>
+        </div>
+        <div class="progress-bar-bg" style="height:5px;"><div class="progress-bar-fill" style="width:95%;"></div></div>
+      </div>
+      <!-- Card 2 -->
+      <div class="glass-card" style="min-width:200px; border-radius:14px; padding:14px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div style="width:40px; height:40px; border-radius:12px; background:rgba(139,92,246,0.2); display:flex; align-items:center; justify-content:center; font-size:20px;">📈</div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">增长策略师</div>
+            <div style="font-size:12px; color:var(--px-accent-purple);">匹配度 87%</div>
+          </div>
+        </div>
+        <div class="progress-bar-bg" style="height:5px;"><div class="progress-bar-fill" style="width:87%;"></div></div>
+      </div>
+      <!-- Card 3 -->
+      <div class="glass-card" style="min-width:200px; border-radius:14px; padding:14px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div style="width:40px; height:40px; border-radius:12px; background:rgba(6,182,212,0.2); display:flex; align-items:center; justify-content:center; font-size:20px;">🎨</div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">UX设计师</div>
+            <div style="font-size:12px; color:var(--px-accent-cyan);">匹配度 82%</div>
+          </div>
+        </div>
+        <div class="progress-bar-bg" style="height:5px;"><div class="progress-bar-fill" style="width:82%;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Code Area -->
+  <div style="padding:16px 20px 30px;">
+    <div class="glass-card" style="border-radius:16px; padding:20px; display:flex; align-items:center; gap:16px; position:relative; overflow:hidden;">
+      <!-- Glass effect overlay -->
+      <div style="position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); pointer-events:none;"></div>
+
+      <!-- CSS QR Code Pattern -->
+      <div style="width:80px; height:80px; background:white; border-radius:8px; padding:8px; flex-shrink:0; display:grid; grid-template-columns:repeat(7,1fr); grid-template-rows:repeat(7,1fr); gap:2px;">
+        <!-- Row 0 -->
+        <div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 1 -->
+        <div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 2 -->
+        <div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:white;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 3 -->
+        <div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 4 -->
+        <div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 5 -->
+        <div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:white;"></div><div style="background:#0A0E27;"></div>
+        <!-- Row 6 -->
+        <div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div><div style="background:#0A0E27;"></div>
+      </div>
+
+      <div style="position:relative; z-index:2;">
+        <div style="font-size:15px; font-weight:600; margin-bottom:6px;">扫码查看我的星际人格</div>
+        <div style="font-size:12px; color:var(--px-text-secondary); margin-bottom:14px;">已有23位好友解锁</div>
+        <div style="display:flex; gap:12px;">
+          <div style="width:32px; height:32px; border-radius:50%; background:rgba(7,193,96,0.2); display:flex; align-items:center; justify-content:center;">
+            <i class="fab fa-weixin" style="font-size:16px; color:#07C160;"></i>
+          </div>
+          <div style="width:32px; height:32px; border-radius:50%; background:rgba(255,107,53,0.2); display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-circle" style="font-size:16px; color:var(--px-accent-orange);"></i>
+          </div>
+          <div style="width:32px; height:32px; border-radius:50%; background:rgba(139,92,246,0.2); display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-link" style="font-size:14px; color:var(--px-accent-purple);"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

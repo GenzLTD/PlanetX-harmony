@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>T空间 - AI模拟面试</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --ts-bg-primary: #F8FAFC;
+    --ts-bg-secondary: #FFFFFF;
+    --ts-bg-tertiary: #F1F5F9;
+    --ts-accent-blue: #2563EB;
+    --ts-accent-green: #059669;
+    --ts-accent-indigo: #4F46E5;
+    --ts-text-primary: #1E293B;
+    --ts-text-secondary: #64748B;
+    --ts-text-tertiary: #94A3B8;
+    --ts-border-light: #E2E8F0;
+    --ts-border-default: #CBD5E1;
+    --ts-success: #10B981;
+    --ts-warning: #F59E0B;
+    --ts-danger: #EF4444;
+    --ts-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --ts-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --ts-shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    background: var(--ts-bg-primary);
+    color: var(--ts-text-primary);
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Score bar */
+  .score-bar-bg { background: var(--ts-bg-tertiary); border-radius: 4px; height: 6px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 4px; }
+
+  /* Card */
+  .card { background: var(--ts-bg-secondary); border: 1px solid var(--ts-border-light); border-radius: 12px; box-shadow: var(--ts-shadow-sm); }
+
+  /* Status dot */
+  .status-dot-recording { width: 10px; height: 10px; background: var(--ts-danger); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* Vertical tab */
+  .v-tab { padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+  .v-tab.active { background: rgba(37,99,235,0.08); color: var(--ts-accent-blue); font-weight: 600; }
+  .v-tab:hover { background: var(--ts-bg-tertiary); }
+</style>
+</head>
+<body style="display:flex; flex-direction:column; height:1080px;">
+
+<!-- Top Nav -->
+<div style="display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 28px; background:white; border-bottom:1px solid var(--ts-border-light); flex-shrink:0;">
+  <div style="display:flex; align-items:center; gap:16px;">
+    <span style="font-size:22px; font-weight:700; color:var(--ts-accent-blue); letter-spacing:-0.5px;">T空间</span>
+    <span style="color:var(--ts-border-default); font-size:18px;">›</span>
+    <span style="font-size:14px; color:var(--ts-text-secondary);">面试中心</span>
+    <span style="color:var(--ts-border-default); font-size:18px;">›</span>
+    <span style="font-size:14px; color:var(--ts-text-primary); font-weight:500;">AI模拟面试</span>
+  </div>
+  
+  <div style="display:flex; align-items:center; gap:20px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="status-dot-recording"></span>
+      <span class="font-mono" style="font-size:22px; font-weight:600; color:var(--ts-accent-blue);">12:34</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #2563EB, #4F46E5); display:flex; align-items:center; justify-content:center; color:white; font-size:13px; font-weight:600;">J</div>
+      <span style="font-size:14px; font-weight:500;">Jason</span>
+    </div>
+    <div style="position:relative;">
+      <i class="fas fa-bell" style="font-size:18px; color:var(--ts-text-secondary);"></i>
+      <span style="position:absolute; top:-2px; right:-2px; width:7px; height:7px; background:var(--ts-danger); border-radius:50%;"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content - Three Column Layout -->
+<div style="display:flex; flex:1; overflow:hidden;">
+
+  <!-- Left Sidebar - Questions -->
+  <div style="width:340px; background:white; border-right:1px solid var(--ts-border-light); display:flex; flex-direction:column; flex-shrink:0;">
+    <div style="padding:20px 20px 12px; border-bottom:1px solid var(--ts-border-light);">
+      <div style="font-size:15px; font-weight:600; margin-bottom:4px;">面试进度</div>
+      <div style="font-size:12px; color:var(--ts-text-secondary);">问题 3 / 8 · 产品经理面试</div>
+    </div>
+    
+    <!-- Question tabs -->
+    <div style="padding:8px 12px; display:flex; gap:6px; overflow-x:auto; border-bottom:1px solid var(--ts-border-light);">
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-success); color:white; font-size:12px; font-weight:500;">Q1</div>
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-success); color:white; font-size:12px; font-weight:500;">Q2</div>
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-accent-blue); color:white; font-size:12px; font-weight:500;">Q3 当前</div>
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-bg-tertiary); color:var(--ts-text-tertiary); font-size:12px;">Q4</div>
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-bg-tertiary); color:var(--ts-text-tertiary); font-size:12px;">Q5</div>
+      <div style="padding:4px 12px; border-radius:6px; background:var(--ts-bg-tertiary); color:var(--ts-text-tertiary); font-size:12px;">+3</div>
+    </div>
+    
+    <!-- Current Question -->
+    <div style="padding:20px; flex:1; overflow-y:auto;">
+      <div style="font-size:12px; color:var(--ts-accent-blue); font-weight:600; margin-bottom:8px;">📌 当前问题</div>
+      <div class="card" style="padding:16px; margin-bottom:16px;">
+        <p style="font-size:15px; line-height:1.7; color:var(--ts-text-primary);">
+          请描述一个你主导的技术项目，遇到的最大挑战是什么？你是如何解决的？
+        </p>
+      </div>
+      
+      <div style="font-size:12px; color:var(--ts-accent-indigo); font-weight:600; margin-bottom:8px;">🤖 AI追问建议</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="padding:10px 14px; background:rgba(79,70,229,0.04); border-radius:8px; font-size:13px; color:var(--ts-text-secondary); border-left:3px solid var(--ts-accent-indigo);">
+          🔍 可以追问：项目的技术架构是怎样的？
+        </div>
+        <div style="padding:10px 14px; background:rgba(79,70,229,0.04); border-radius:8px; font-size:13px; color:var(--ts-text-secondary); border-left:3px solid var(--ts-accent-indigo);">
+          💡 可以追问：你是如何进行团队分工的？
+        </div>
+        <div style="padding:10px 14px; background:rgba(79,70,229,0.04); border-radius:8px; font-size:13px; color:var(--ts-text-secondary); border-left:3px solid var(--ts-accent-indigo);">
+          📊 可以追问：量化一下项目带来的业务价值？
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bottom controls -->
+    <div style="padding:16px 20px; border-top:1px solid var(--ts-border-light); display:flex; gap:10px;">
+      <button style="flex:1; height:40px; border-radius:10px; border:1px solid var(--ts-border-default); background:white; color:var(--ts-text-secondary); font-size:14px; cursor:pointer;">
+        <i class="fas fa-chevron-left" style="font-size:11px; margin-right:4px;"></i>上一题
+      </button>
+      <button style="flex:1; height:40px; border-radius:10px; border:none; background:var(--ts-accent-blue); color:white; font-size:14px; font-weight:500; cursor:pointer;">
+        下一题<i class="fas fa-chevron-right" style="font-size:11px; margin-left:4px;"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Center - Video Interview -->
+  <div style="flex:1; display:flex; flex-direction:column; background:#1E293B; position:relative; min-width:0;">
+    <!-- Video placeholder -->
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; position:relative;">
+      <div style="width:160px; height:160px; border-radius:50%; background:linear-gradient(135deg, rgba(37,99,235,0.3), rgba(79,70,229,0.3)); display:flex; align-items:center; justify-content:center;">
+        <i class="fas fa-video" style="font-size:48px; color:rgba(255,255,255,0.5);"></i>
+      </div>
+      <div style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,0.6); font-size:14px;">
+        <i class="fas fa-microphone" style="margin-right:8px;"></i>Jason · 候选人
+      </div>
+      
+      <!-- AI Interviewer small window -->
+      <div style="position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.6); backdrop-filter:blur(10px); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,0.15);">
+        <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #2563EB, #4F46E5); display:flex; align-items:center; justify-content:center;">
+          <i class="fas fa-robot" style="font-size:16px; color:white;"></i>
+        </div>
+        <span style="font-size:13px; color:white; font-weight:500;">AI面试官</span>
+      </div>
+    </div>
+    
+    <!-- Control Bar -->
+    <div style="display:flex; align-items:center; justify-content:center; gap:32px; padding:16px 0; background:rgba(0,0,0,0.4); backdrop-filter:blur(10px);">
+      <div style="width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <i class="fas fa-microphone" style="font-size:18px; color:white;"></i>
+      </div>
+      <div style="width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <i class="fas fa-video" style="font-size:18px; color:white;"></i>
+      </div>
+      <div style="width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.15); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <i class="fas fa-desktop" style="font-size:16px; color:white;"></i>
+      </div>
+      <div style="width:52px; height:52px; border-radius:50%; background:var(--ts-danger); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+        <i class="fas fa-phone-slash" style="font-size:20px; color:white; transform:rotate(135deg);"></i>
+      </div>
+    </div>
+    
+    <!-- Live Transcription -->
+    <div style="padding:12px 28px 20px; background:rgba(0,0,0,0.3);">
+      <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-bottom:8px;">📝 实时转写</div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.6;">
+          嗯...关于这个问题，我主导过一个跨部门协作的<mark style="background:rgba(255,107,53,0.3); color:white; padding:0 2px; border-radius:2px;">AI推荐系统项目</mark>。最大的挑战是在数据孤岛的情况下建立统一的用户画像...
+        </p>
+        <p style="font-size:13px; color:rgba(255,255,255,0.5); line-height:1.6;">
+          我们团队采用了微服务架构，把不同业务模块解耦。通过引入特征工程平台，<mark style="background:rgba(37,99,235,0.3); color:white; padding:0 2px; border-radius:2px;">实现了实时特征计算</mark>...
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Sidebar - Real-time Evaluation -->
+  <div style="width:360px; background:white; border-left:1px solid var(--ts-border-light); display:flex; flex-direction:column; flex-shrink:0; overflow-y:auto;">
+    
+    <!-- Evaluation Scores -->
+    <div style="padding:20px; border-bottom:1px solid var(--ts-border-light);">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+        <span style="font-size:15px; font-weight:600;">📊 实时评估</span>
+        <span style="font-size:11px; color:var(--ts-accent-blue); background:rgba(37,99,235,0.08); padding:2px 8px; border-radius:4px;">AI分析中</span>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <!-- Metric 1 -->
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:13px; color:var(--ts-text-secondary);">逻辑清晰</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ts-accent-green);">85</span>
+          </div>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%; background:var(--ts-accent-green);"></div></div>
+        </div>
+        <!-- Metric 2 -->
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:13px; color:var(--ts-text-secondary);">表达流畅</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ts-accent-blue);">78</span>
+          </div>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:78%; background:var(--ts-accent-blue);"></div></div>
+        </div>
+        <!-- Metric 3 -->
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:13px; color:var(--ts-text-secondary);">专业深度</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ts-accent-green);">90</span>
+          </div>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%; background:var(--ts-accent-green);"></div></div>
+        </div>
+        <!-- Metric 4 -->
+        <div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <span style="font-size:13px; color:var(--ts-text-secondary);">应变能力</span>
+            <span style="font-size:13px; font-weight:600; color:var(--ts-warning);">72</span>
+          </div>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:72%; background:var(--ts-warning);"></div></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Coverage Checklist -->
+    <div style="padding:20px; border-bottom:1px solid var(--ts-border-light);">
+      <div style="font-size:15px; font-weight:600; margin-bottom:14px;">✅ 面试要点覆盖</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+          <i class="fas fa-check-circle" style="color:var(--ts-success);"></i>
+          <span style="color:var(--ts-text-primary);">项目背景描述</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+          <i class="fas fa-check-circle" style="color:var(--ts-success);"></i>
+          <span style="color:var(--ts-text-primary);">技术挑战说明</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+          <i class="fas fa-check-circle" style="color:var(--ts-success);"></i>
+          <span style="color:var(--ts-text-primary);">解决方案阐述</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+          <i class="far fa-circle" style="color:var(--ts-text-tertiary);"></i>
+          <span style="color:var(--ts-text-tertiary);">业务价值量化</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+          <i class="far fa-circle" style="color:var(--ts-text-tertiary);"></i>
+          <span style="color:var(--ts-text-tertiary);">团队协作说明</span>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--ts-text-tertiary); margin-top:10px;">已覆盖 3/5 个要点</div>
+    </div>
+    
+    <!-- AI Suggestion -->
+    <div style="padding:20px;">
+      <div style="font-size:15px; font-weight:600; margin-bottom:12px;">💡 AI实时建议</div>
+      <div class="card" style="padding:14px; background:linear-gradient(135deg, rgba(37,99,235,0.04), rgba(79,70,229,0.04)); border-color:rgba(37,99,235,0.15);">
+        <div style="display:flex; gap:10px;">
+          <div style="flex-shrink:0; width:28px; height:28px; border-radius:50%; background:var(--ts-accent-blue); display:flex; align-items:center; justify-content:center;">
+            <i class="fas fa-lightbulb" style="font-size:12px; color:white;"></i>
+          </div>
+          <div>
+            <p style="font-size:13px; line-height:1.6; color:var(--ts-text-secondary);">
+              建议补充具体的业务数据和成果，例如"转化率提升了30%"，让回答更具说服力。同时可以提及在项目中承担的领导角色。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

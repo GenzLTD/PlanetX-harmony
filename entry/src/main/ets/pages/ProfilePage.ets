@@ -1,0 +1,314 @@
+/**
+ * 个人中心页
+ * 展示用户信息 + 功能菜单（简历/积分/报告/设置）
+ */
+import { router } from '@kit.ArkUI';
+import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
+import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
+import type { AuthUser, ApiResponse } from '../platform-adapter/platform-types';
+import { AppTabBar } from '../components/AppTabBar';
+
+interface ProfileResponse {
+  user: Record<string, Object>;
+  stats?: Record<string, Object>;
+}
+
+interface MenuItem {
+  icon: string;
+  label: string;
+  route: string;
+  badge?: string;
+}
+
+@Entry
+@Component
+struct ProfilePage {
+  @State userName: string = '用户';
+  @State userEmail: string = '';
+  @State userTier: string = 'free';
+  @State creditBalance: number = 0;
+  @State resumeCount: number = 0;
+  @State isLoading: boolean = true;
+  private authAdapter: IAuthAdapter | null = null;
+  private networkAdapter: INetworkAdapter | null = null;
+
+  private menuItems: MenuItem[] = [
+    { icon: '📄', label: '我的简历', route: '' },
+    { icon: '💰', label: '积分中心', route: '', badge: '0' },
+    { icon: '📊', label: '测评报告', route: '' },
+    { icon: '🤖', label: 'AI 助手', route: '' },
+    { icon: '⚙️', label: '设置', route: '' },
+  ];
+
+  aboutToAppear(): void {
+    this.init();
+  }
+
+  async init(): Promise<void> {
+    const adapters = PlatformAdapterFactory.getAdapters();
+    this.authAdapter = adapters.auth;
+    this.networkAdapter = adapters.network;
+
+    this.isLoading = true;
+
+    // 1. 获取已登录用户
+    if (this.authAdapter) {
+      const curUser: AuthUser | null = await this.authAdapter.getCurrentUser();
+      if (curUser && curUser.user) {
+        const u: Record<string, Object> = curUser.user;
+        this.userName = (u['name'] as string) || (u['email'] as string) || '用户';
+        this.userEmail = (u['email'] as string) || '';
+        this.userTier = (u['tier'] as string) || 'free';
+      }
+    }
+
+    // 2. 拉取服务端 Profile
+    try {
+      if (this.networkAdapter) {
+        const response: ApiResponse<ProfileResponse> =
+          await this.networkAdapter.get<ProfileResponse>('/v1/auth/profile');
+        if (response.success && response.data) {
+          const p: Record<string, Object> = response.data.user || {};
+          this.userName = (p['name'] as string) || this.userName;
+          this.userEmail = (p['email'] as string) || this.userEmail;
+          this.userTier = (p['tier'] as string) || this.userTier;
+
+          const stats: Record<string, Object> = response.data.stats || {};
+          this.creditBalance = (stats['credits'] as number) || 0;
+          this.resumeCount = (stats['resumes'] as number) || 0;
+          this.menuItems[1].badge = `${this.creditBalance}`;
+        }
+      }
+    } catch (_e) {
+      // 用本地缓存的用户信息兜底
+    }
+
+    this.isLoading = false;
+  }
+
+  handleLogout(): void {
+    if (this.authAdapter) {
+      this.authAdapter.logout();
+    }
+    router.replaceUrl({ url: 'pages/Index' });
+  }
+
+  getTierLabel(tier: string): string {
+    if (tier === 'supporter') return '支持者版';
+    if (tier === 'pro' || tier === 'premium') return '专业版';
+    if (tier === 'enterprise') return '企业版';
+    return '免费版';
+  }
+
+  getTierColor(tier: string): string {
+    if (tier === 'premium') return '#F59E0B';
+    if (tier === 'enterprise') return '#8B5CF6';
+    return '#9CA3AF';
+  }
+
+  build() {
+    Column() {
+      if (this.isLoading) {
+        Column() {
+          LoadingProgress().width(36).height(36).color($r('app.color.harmony_blue'))
+          Text('加载中...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+        }
+        .width('100%')
+        .layoutWeight(1)
+        .justifyContent(FlexAlign.Center)
+      } else {
+        Scroll() {
+          Column() {
+            // 用户卡片
+            this.buildUserCard()
+
+            // 快捷入口
+            this.buildQuickActions()
+
+            // 菜单列表
+            this.buildMenuList()
+
+            this.buildPartnerGroup()
+
+            // 退出登录
+            this.buildLogoutButton()
+          }
+          .padding({ top: 0, bottom: 24 })
+        }
+        .layoutWeight(1)
+        .scrollBar(BarState.Off)
+      }
+
+      AppTabBar({ current: 'profile' })
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F3F4F6')
+  }
+
+  @Builder
+  buildUserCard() {
+    Column() {
+      // 头像
+      Row() {
+        Text(this.userName.charAt(0))
+          .fontSize(28)
+          .fontColor('#FFFFFF')
+      }
+      .width(72).height(72)
+      .borderRadius(36)
+      .backgroundColor($r('app.color.harmony_blue'))
+      .justifyContent(FlexAlign.Center)
+
+      Text(this.userName)
+        .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#1F2937')
+        .margin({ top: 14 })
+
+      Text(this.userEmail)
+        .fontSize(13).fontColor('#9CA3AF')
+        .margin({ top: 4 })
+
+      Text(this.getTierLabel(this.userTier))
+        .fontSize(12).fontWeight(FontWeight.Medium)
+        .fontColor(this.getTierColor(this.userTier))
+        .padding({ left: 14, right: 14, top: 4, bottom: 4 })
+        .backgroundColor(this.getTierColor(this.userTier) + '18')
+        .borderRadius(20)
+        .margin({ top: 10 })
+    }
+    .width('100%')
+    .padding({ top: 40, bottom: 28 })
+    .backgroundColor('#FFFFFF')
+    .alignItems(HorizontalAlign.Center)
+  }
+
+  @Builder
+  buildQuickActions() {
+    Row() {
+      this.buildStatItem('简历', this.resumeCount)
+      this.buildDivider()
+      this.buildStatItem('积分', this.creditBalance)
+      this.buildDivider()
+      this.buildStatItem('报告', 0)
+    }
+    .width('100%')
+    .height(88)
+    .backgroundColor('#FFFFFF')
+    .borderRadius(14)
+    .margin({ left: 20, right: 20, top: 16 })
+    .justifyContent(FlexAlign.SpaceAround)
+  }
+
+  @Builder
+  buildStatItem(label: string, value: number) {
+    Column() {
+      Text(`${value}`)
+        .fontSize(22).fontWeight(FontWeight.Bold).fontColor('#1F2937')
+      Text(label)
+        .fontSize(12).fontColor('#9CA3AF').margin({ top: 4 })
+    }
+    .alignItems(HorizontalAlign.Center)
+  }
+
+  @Builder
+  buildDivider() {
+    Divider()
+      .vertical(true)
+      .height(32)
+      .color('#E5E7EB')
+      .strokeWidth(1)
+  }
+
+  @Builder
+  buildMenuList() {
+    Column() {
+      ForEach(this.menuItems, (item: MenuItem, idx: number) => {
+        Row() {
+          Text(item.icon).fontSize(20)
+          Text(item.label)
+            .fontSize(15).fontColor('#374151')
+            .layoutWeight(1)
+            .margin({ left: 12 })
+
+          if (item.badge && item.badge !== '0') {
+            Text(item.badge)
+              .fontSize(11).fontColor('#FFFFFF')
+              .padding({ left: 8, right: 8, top: 2, bottom: 2 })
+              .backgroundColor('#EF4444')
+              .borderRadius(10)
+              .margin({ right: 4 })
+          }
+
+          Text('›')
+            .fontSize(20).fontColor('#D1D5DB')
+        }
+        .width('100%')
+        .height(52)
+        .padding({ left: 18, right: 18 })
+        .backgroundColor('#FFFFFF')
+        .onClick(() => {
+          if (item.label === '我的简历') {
+            router.pushUrl({ url: 'pages/ResumePage' });
+          }
+        })
+
+        if (idx < this.menuItems.length - 1) {
+          Divider()
+            .color('#F3F4F6')
+            .strokeWidth(0.5)
+            .margin({ left: 52 })
+        }
+      }, (item: MenuItem) => item.label)
+    }
+    .width('100%')
+    .borderRadius(14)
+    .margin({ left: 20, right: 20, top: 16 })
+  }
+
+  @Builder
+  buildPartnerGroup() {
+    Column() {
+      Text('合伙人')
+        .fontSize(13)
+        .fontColor('#9CA3AF')
+        .width('100%')
+        .margin({ left: 24, right: 20, top: 18, bottom: 8 })
+
+      Row() {
+        Text('🤝').fontSize(20)
+        Text('我发布的职位')
+          .fontSize(15)
+          .fontColor('#374151')
+          .layoutWeight(1)
+          .margin({ left: 12 })
+        Text('›')
+          .fontSize(20)
+          .fontColor('#D1D5DB')
+      }
+      .width('100%')
+      .height(52)
+      .padding({ left: 18, right: 18 })
+      .backgroundColor('#FFFFFF')
+      .borderRadius(14)
+      .margin({ left: 20, right: 20 })
+      .onClick(() => {
+        router.pushUrl({ url: 'pages/PartnerBoardPage' });
+      })
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  @Builder
+  buildLogoutButton() {
+    Button('退出登录')
+      .fontSize(15)
+      .fontColor('#EF4444')
+      .backgroundColor('#FFFFFF')
+      .borderRadius(14)
+      .height(50)
+      .width('100%')
+      .margin({ left: 20, right: 20, top: 24 })
+      .onClick(() => this.handleLogout())
+  }
+}

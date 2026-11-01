@@ -1,0 +1,14 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/ServiceEntry",
+    "pages/GamePage",
+    "pages/HomePage",
+    "pages/LoginPage",
+    "pages/ProfilePage",
+    "pages/PartnerBoardPage",
+    "pages/JobDetailPage",
+    "pages/ResumePage",
+    "pages/AiChatPage"
+  ]
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>T空间 - 候选人画像</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --ts-bg-primary: #F8FAFC;
+    --ts-bg-secondary: #FFFFFF;
+    --ts-bg-tertiary: #F1F5F9;
+    --ts-accent-blue: #2563EB;
+    --ts-accent-green: #059669;
+    --ts-accent-indigo: #4F46E5;
+    --ts-text-primary: #1E293B;
+    --ts-text-secondary: #64748B;
+    --ts-text-tertiary: #94A3B8;
+    --ts-border-light: #E2E8F0;
+    --ts-success: #10B981;
+    --ts-warning: #F59E0B;
+    --ts-shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --ts-shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    background: var(--ts-bg-primary);
+    color: var(--ts-text-primary);
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  .card { background: white; border: 1px solid var(--ts-border-light); border-radius: 12px; box-shadow: var(--ts-shadow-sm); }
+  .score-bar-bg { background: var(--ts-bg-tertiary); border-radius: 4px; height: 6px; overflow: hidden; }
+</style>
+</head>
+<body style="display:flex; flex-direction:column; height:1080px;">
+
+<!-- Top Nav -->
+<div style="display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 28px; background:white; border-bottom:1px solid var(--ts-border-light); flex-shrink:0;">
+  <div style="display:flex; align-items:center; gap:16px;">
+    <span style="font-size:22px; font-weight:700; color:var(--ts-accent-blue); letter-spacing:-0.5px;">T空间</span>
+    <span style="color:var(--ts-border-light); font-size:18px;">›</span>
+    <span style="font-size:14px; color:var(--ts-text-secondary);">人才库</span>
+    <span style="color:var(--ts-border-light); font-size:18px;">›</span>
+    <span style="font-size:14px; color:var(--ts-text-primary); font-weight:500;">候选人画像</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <div style="display:flex; align-items:center; gap:6px;">
+      <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #2563EB, #4F46E5); display:flex; align-items:center; justify-content:center; color:white; font-size:13px; font-weight:600;">J</div>
+      <span style="font-size:14px; font-weight:500;">Jason</span>
+    </div>
+    <i class="fas fa-bell" style="font-size:18px; color:var(--ts-text-secondary);"></i>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div style="flex:1; overflow-y:auto; padding:24px 28px;">
+  
+  <!-- Candidate Basic Info Row -->
+  <div style="display:flex; gap:24px; margin-bottom:24px;">
+    <!-- Left: Profile -->
+    <div class="card" style="width:340px; padding:24px; display:flex; align-items:center; gap:16px; flex-shrink:0;">
+      <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg, #2563EB, #4F46E5); display:flex; align-items:center; justify-content:center; color:white; font-size:30px; font-weight:700; flex-shrink:0;">张</div>
+      <div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+          <span style="font-size:18px; font-weight:600;">张明</span>
+          <span style="font-size:11px; color:white; background:var(--ts-success); padding:2px 8px; border-radius:4px;">已通过初筛</span>
+        </div>
+        <div style="font-size:14px; color:var(--ts-text-secondary);">高级产品经理</div>
+        <div style="font-size:12px; color:var(--ts-text-tertiary); margin-top:2px;">8年经验 · 北京</div>
+      </div>
+    </div>
+
+    <!-- Middle: Key Indicators -->
+    <div style="display:flex; gap:16px; flex:1;">
+      <div class="card" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+        <div style="font-size:28px; font-weight:700; color:var(--ts-accent-blue);">8</div>
+        <div style="font-size:12px; color:var(--ts-text-secondary);">工作年限（年）</div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+        <div style="font-size:28px; font-weight:700; color:var(--ts-accent-green);">85</div>
+        <div style="font-size:12px; color:var(--ts-text-secondary);">面试评分</div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+        <div style="font-size:28px; font-weight:700; color:var(--ts-accent-indigo);">92%</div>
+        <div style="font-size:12px; color:var(--ts-text-secondary);">匹配度</div>
+      </div>
+      <div class="card" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px;">
+        <div style="font-size:20px; font-weight:600; color:var(--ts-text-secondary);">面议</div>
+        <div style="font-size:12px; color:var(--ts-text-secondary);">期望薪资</div>
+      </div>
+    </div>
+
+    <!-- Right: Action Buttons -->
+    <div style="display:flex; flex-direction:column; gap:8px; width:160px; flex-shrink:0;">
+      <button style="height:40px; border-radius:10px; border:none; background:var(--ts-accent-blue); color:white; font-size:14px; font-weight:500; cursor:pointer;">
+        <i class="far fa-calendar-check" style="margin-right:6px;"></i>安排面试
+      </button>
+      <button style="height:40px; border-radius:10px; border:1px solid var(--ts-border-light); background:white; color:var(--ts-text-secondary); font-size:14px; cursor:pointer;">
+        <i class="far fa-bookmark" style="margin-right:6px;"></i>加入人才库
+      </button>
+      <button style="height:40px; border-radius:10px; border:1px solid var(--ts-border-light); background:white; color:var(--ts-text-secondary); font-size:14px; cursor:pointer;">
+        <i class="fas fa-download" style="margin-right:6px;"></i>导出报告
+      </button>
+    </div>
+  </div>
+
+  <!-- Two Column Content -->
+  <div style="display:flex; gap:24px;">
+
+    <!-- Left Column (~60%) -->
+    <div style="flex:6; display:flex; flex-direction:column; gap:24px;">
+      
+      <!-- Radar Chart Card -->
+      <div class="card" style="padding:24px;">
+        <div style="font-size:16px; font-weight:600; margin-bottom:16px;">🎯 三维能力评估</div>
+        <div style="display:flex; justify-content:center;">
+          <svg width="360" height="280" viewBox="0 0 360 280">
+            <!-- Hexagon background rings -->
+            <!-- Center 180,140 -->
+            <!-- Angles from top: 0, 60, 120, 180, 240, 300 -->
+            <!-- radius=120 -->
+            <!-- Top: 180,20 | Top-right: 180+120*sin60, 140-120*cos60 = 180+104, 140-60 = 284, 80 -->
+            <!-- Bottom-right: 284, 200 | Bottom: 180,260 | Bottom-left: 76, 200 | Top-left: 76, 80 -->
+            
+            <polygon points="180,15 285,80 285,200 180,265 75,200 75,80"
+              fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            <polygon points="180,45 265,92 265,188 180,235 95,188 95,92"
+              fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            <polygon points="180,75 245,104 245,176 180,205 115,176 115,104"
+              fill="none" stroke="#E2E8F0" stroke-width="1"/>
+            
+            <!-- Data: 专业能力88, 沟通表达82, 逻辑思维78, 领导力70, 创新能力85, 文化匹配90 -->
+            <!-- radius scale: 120 max -->
+            <!-- 专业能力88: 180, 15+(88/100)*(140-15) = 180, 125 -->
+            <!-- 沟通表达82: let me use simpler approach with pre-computed values -->
+            
+            <polygon points="180,28 278,90 266,198 180,252 94,198 82,90"
+              fill="rgba(37,99,235,0.12)" stroke="rgba(37,99,235,0.6)" stroke-width="2"/>
+            
+            <!-- Labels -->
+            <text x="180" y="0" text-anchor="middle" fill="#1E293B" font-size="13" font-family="Noto Sans SC" font-weight="500">专业能力 88</text>
+            <text x="290" y="86" text-anchor="start" fill="#1E293B" font-size="13" font-family="Noto Sans SC">沟通表达 82</text>
+            <text x="290" y="206" text-anchor="start" fill="#1E293B" font-size="13" font-family="Noto Sans SC">逻辑思维 78</text>
+            <text x="180" y="278" text-anchor="middle" fill="#1E293B" font-size="13" font-family="Noto Sans SC" font-weight="500">领导力 70</text>
+            <text x="70" y="206" text-anchor="end" fill="#1E293B" font-size="13" font-family="Noto Sans SC">创新能力 85</text>
+            <text x="70" y="86" text-anchor="end" fill="#1E293B" font-size="13" font-family="Noto Sans SC">文化匹配 90</text>
+            
+            <!-- Center dot -->
+            <circle cx="180" cy="140" r="4" fill="#2563EB" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Evaluation Details -->
+      <div class="card" style="padding:24px;">
+        <div style="font-size:16px; font-weight:600; margin-bottom:14px;">📋 评估详情</div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500; color:var(--ts-text-primary);">专业能力</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-accent-blue);">88</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:88%; height:6px; background:var(--ts-accent-blue); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">具备扎实的产品方法论，有从0到1的产品经验</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500;">沟通表达</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-accent-indigo);">82</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:82%; height:6px; background:var(--ts-accent-indigo); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">逻辑清晰，能有效传达复杂概念</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500;">逻辑思维</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-accent-blue);">78</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:78%; height:6px; background:var(--ts-accent-blue); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">分析问题结构清晰，数据驱动决策</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500;">领导力</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-warning);">70</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:70%; height:6px; background:var(--ts-warning); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">有团队管理经验，可进一步提升跨部门协调能力</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500;">创新能力</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-accent-green);">85</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:85%; height:6px; background:var(--ts-accent-green); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">善于发现用户痛点，提出创新解决方案</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:14px; font-weight:500;">文化匹配</span>
+              <span style="font-size:14px; font-weight:600; color:var(--ts-accent-green);">90</span>
+            </div>
+            <div class="score-bar-bg"><div style="width:90%; height:6px; background:var(--ts-accent-green); border-radius:4px;"></div></div>
+            <p style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">价值观高度契合，团队融入预期良好</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (~40%) -->
+    <div style="flex:4; display:flex; flex-direction:column; gap:24px;">
+      
+      <!-- Skill Tags -->
+      <div class="card" style="padding:24px;">
+        <div style="font-size:16px; font-weight:600; margin-bottom:14px;">🏷️ 技能标签云</div>
+        
+        <!-- Category 1 -->
+        <div style="margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:500; color:var(--ts-text-secondary); margin-bottom:8px;">产品设计</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:4px 12px; background:rgba(37,99,235,0.12); color:var(--ts-accent-blue); border-radius:6px; font-size:12px; font-weight:500;">Figma</span>
+            <span style="padding:4px 12px; background:rgba(37,99,235,0.08); color:var(--ts-accent-blue); border-radius:6px; font-size:12px;">Axure</span>
+            <span style="padding:4px 12px; background:rgba(37,99,235,0.15); color:var(--ts-accent-blue); border-radius:6px; font-size:12px; font-weight:500;">用户研究</span>
+            <span style="padding:4px 12px; background:rgba(37,99,235,0.06); color:var(--ts-accent-blue); border-radius:6px; font-size:12px;">原型设计</span>
+          </div>
+        </div>
+        
+        <!-- Category 2 -->
+        <div style="margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:500; color:var(--ts-text-secondary); margin-bottom:8px;">数据分析</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:4px 12px; background:rgba(5,150,105,0.12); color:var(--ts-accent-green); border-radius:6px; font-size:12px; font-weight:500;">SQL</span>
+            <span style="padding:4px 12px; background:rgba(5,150,105,0.08); color:var(--ts-accent-green); border-radius:6px; font-size:12px;">Python</span>
+            <span style="padding:4px 12px; background:rgba(5,150,105,0.10); color:var(--ts-accent-green); border-radius:6px; font-size:12px;">数据可视化</span>
+          </div>
+        </div>
+        
+        <!-- Category 3 -->
+        <div>
+          <div style="font-size:13px; font-weight:500; color:var(--ts-text-secondary); margin-bottom:8px;">项目管理</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="padding:4px 12px; background:rgba(79,70,229,0.12); color:var(--ts-accent-indigo); border-radius:6px; font-size:12px; font-weight:500;">Jira</span>
+            <span style="padding:4px 12px; background:rgba(79,70,229,0.08); color:var(--ts-accent-indigo); border-radius:6px; font-size:12px;">Agile</span>
+            <span style="padding:4px 12px; background:rgba(79,70,229,0.15); color:var(--ts-accent-indigo); border-radius:6px; font-size:12px; font-weight:500;">Scrum</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Work Experience Timeline -->
+      <div class="card" style="padding:24px;">
+        <div style="font-size:16px; font-weight:600; margin-bottom:14px;">💼 工作经历</div>
+        
+        <!-- Experience 1 -->
+        <div style="display:flex; gap:14px; margin-bottom:18px;">
+          <div style="position:relative; display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, #2563EB, #4F46E5); display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:600;">A</div>
+            <div style="width:1.5px; height:30px; background:var(--ts-border-light); margin:4px 0;"></div>
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">高级产品经理</div>
+            <div style="font-size:13px; color:var(--ts-text-secondary);">阿里巴巴 · 2021.06 - 至今</div>
+            <div style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">负责核心产品线规划与执行，带领5人团队</div>
+          </div>
+        </div>
+        
+        <!-- Experience 2 -->
+        <div style="display:flex; gap:14px; margin-bottom:18px;">
+          <div style="position:relative; display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, #059669, #10B981); display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:600;">B</div>
+            <div style="width:1.5px; height:30px; background:var(--ts-border-light); margin:4px 0;"></div>
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">产品经理</div>
+            <div style="font-size:13px; color:var(--ts-text-secondary);">腾讯 · 2018.03 - 2021.05</div>
+            <div style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">负责B端SaaS产品设计，DAU增长200%</div>
+          </div>
+        </div>
+        
+        <!-- Experience 3 -->
+        <div style="display:flex; gap:14px;">
+          <div style="display:flex; flex-direction:column; align-items:center; flex-shrink:0;">
+            <div style="width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg, #F59E0B, #F97316); display:flex; align-items:center; justify-content:center; color:white; font-size:11px; font-weight:600;">C</div>
+          </div>
+          <div>
+            <div style="font-size:14px; font-weight:600;">产品助理</div>
+            <div style="font-size:13px; color:var(--ts-text-secondary);">字节跳动 · 2016.07 - 2018.02</div>
+            <div style="font-size:12px; color:var(--ts-text-tertiary); margin-top:4px;">参与用户增长策略制定与A/B测试</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Matching Analysis -->
+  <div class="card" style="margin-top:24px; padding:20px 24px; display:flex; gap:24px; align-items:stretch;
+    background:linear-gradient(135deg, rgba(37,99,235,0.03), rgba(79,70,229,0.03)); border-color:rgba(37,99,235,0.12);">
+    
+    <!-- Left: Match Score -->
+    <div style="display:flex; align-items:center; gap:16px; flex-shrink:0; padding-right:24px; border-right:1px solid var(--ts-border-light);">
+      <div style="width:64px; height:64px; border-radius:50%; border:4px solid var(--ts-accent-green); display:flex; align-items:center; justify-content:center; position:relative;">
+        <span style="font-size:22px; font-weight:700; color:var(--ts-accent-green);">92%</span>
+      </div>
+      <div>
+        <div style="font-size:15px; font-weight:600;">岗位匹配分析</div>
+        <div style="font-size:12px; color:var(--ts-text-tertiary);">高度匹配 · 推荐面试</div>
+      </div>
+    </div>
+    
+    <!-- Middle: Highlights & Risks -->
+    <div style="flex:1; display:flex; gap:20px;">
+      <!-- Match Highlights -->
+      <div style="flex:1;">
+        <div style="font-size:12px; font-weight:600; color:var(--ts-accent-green); margin-bottom:6px;">✨ 匹配亮点</div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span style="font-size:12px; color:var(--ts-text-secondary);">• 产品设计经验与岗位要求高度吻合</span>
+          <span style="font-size:12px; color:var(--ts-text-secondary);">• 数据驱动思维突出，符合团队文化</span>
+          <span style="font-size:12px; color:var(--ts-text-secondary);">• SaaS产品经验丰富，上手周期短</span>
+        </div>
+      </div>
+      <!-- Potential Risks -->
+      <div style="flex:1;">
+        <div style="font-size:12px; font-weight:600; color:var(--ts-warning); margin-bottom:6px;">⚠️ 潜在关注点</div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <span style="font-size:12px; color:var(--ts-text-secondary);">• 跨部门协调经验相对不足</span>
+          <span style="font-size:12px; color:var(--ts-text-secondary);">• 技术背景深度可进一步考察</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right: AI Recommendation -->
+    <div style="flex-shrink:0; padding-left:20px; border-left:1px solid var(--ts-border-light); display:flex; flex-direction:column; justify-content:center;">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+        <i class="fas fa-robot" style="color:var(--ts-accent-indigo); font-size:16px;"></i>
+        <span style="font-size:13px; font-weight:600; color:var(--ts-accent-indigo);">AI推荐</span>
+      </div>
+      <p style="font-size:13px; color:var(--ts-text-secondary); line-height:1.5; max-width:280px;">
+        建议安排第二轮技术面，重点考察架构设计能力和团队管理经验。
+      </p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

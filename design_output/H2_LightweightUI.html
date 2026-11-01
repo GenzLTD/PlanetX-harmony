@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>PlanetX - 免安装元服务</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root {
+    --hm-bg-primary: #FFFFFF;
+    --hm-bg-card: #F7F8FA;
+    --hm-accent: #007DFF;
+    --hm-brand: #FF6B35;
+    --hm-purple: #8B5CF6;
+    --hm-text-primary: #182431;
+    --hm-text-secondary: #99A2B1;
+    --hm-text-tertiary: #B8BFC9;
+    --hm-border: #E5E8ED;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--hm-bg-primary);
+    color: var(--hm-text-primary);
+    width: 390px; height: 844px;
+    overflow-y: auto; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::-webkit-scrollbar { display: none; }
+  
+  .option-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; border-radius: 14px;
+    border: 1.5px solid var(--hm-border);
+    background: white; cursor: pointer; transition: all 0.2s;
+  }
+  .option-card.selected {
+    border-color: var(--hm-brand);
+    background: rgba(255,107,53,0.04);
+  }
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1.5px solid var(--hm-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--hm-text-secondary);
+    flex-shrink: 0;
+  }
+  .option-card.selected .option-letter {
+    background: var(--hm-brand);
+    border-color: var(--hm-brand);
+    color: white;
+  }
+  
+  .progress-bar-bg { background: var(--hm-bg-card); border-radius: 3px; height: 4px; overflow: hidden; }
+  .progress-bar-fill { background: var(--hm-accent); height: 100%; border-radius: 3px; }
+</style>
+</head>
+<body style="min-height:844px; display:flex; flex-direction:column;">
+
+  <!-- Status Bar -->
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 24px 0; height:44px; background:white; flex-shrink:0;">
+    <span style="font-weight:600; font-size:15px; color:var(--hm-text-primary);">9:41</span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <i class="fas fa-signal" style="font-size:11px; color:var(--hm-text-primary);"></i>
+      <i class="fas fa-wifi" style="font-size:11px; color:var(--hm-text-primary);"></i>
+      <i class="fas fa-battery-full" style="font-size:11px; color:var(--hm-text-primary);"></i>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div style="display:flex; align-items:center; padding:12px 20px; background:white; border-bottom:1px solid var(--hm-border); flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:10px; flex:1;">
+      <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, #FF6B35, #8B5CF6); display:flex; align-items:center; justify-content:center; font-size:18px;">🪐</div>
+      <span style="font-size:16px; font-weight:600;">PlanetX</span>
+      <span style="font-size:10px; color:var(--hm-brand); background:rgba(255,107,53,0.08); padding:2px 6px; border-radius:4px; font-weight:500;">元服务</span>
+    </div>
+    <i class="fas fa-ellipsis-v" style="font-size:16px; color:var(--hm-text-tertiary);"></i>
+  </div>
+
+  <!-- Main Content -->
+  <div style="flex:1; padding:20px;">
+
+    <!-- Test Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h2 style="font-size:20px; font-weight:700;">星际人格测试</h2>
+      <span style="font-size:14px; color:var(--hm-text-secondary);">1 / 5</span>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar-bg" style="margin-bottom:24px;">
+      <div class="progress-bar-fill" style="width:20%;"></div>
+    </div>
+    <div style="text-align:right; font-size:11px; color:var(--hm-text-tertiary); margin-top:-20px; margin-bottom:24px;">20%</div>
+
+    <!-- Question -->
+    <div style="margin-bottom:24px;">
+      <span style="font-size:12px; color:var(--hm-text-secondary); margin-bottom:8px; display:block;">问题 1</span>
+      <p style="font-size:17px; font-weight:500; line-height:1.6; color:var(--hm-text-primary);">
+        面对突然的变化，你的第一反应是？
+      </p>
+    </div>
+
+    <!-- Options -->
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+      <!-- A - unselected -->
+      <div class="option-card">
+        <span class="option-letter">A</span>
+        <span style="font-size:14px; color:var(--hm-text-primary);">立即制定应对计划，快速调整方向</span>
+      </div>
+      
+      <!-- B - selected -->
+      <div class="option-card selected">
+        <span class="option-letter">
+          <i class="fas fa-check" style="font-size:10px;"></i>
+        </span>
+        <span style="font-size:14px; color:var(--hm-text-primary);">先观察和分析，找到最优方案再行动</span>
+      </div>
+      
+      <!-- C - unselected -->
+      <div class="option-card">
+        <span class="option-letter">C</span>
+        <span style="font-size:14px; color:var(--hm-text-primary);">兴奋地迎接变化，觉得是新的机会</span>
+      </div>
+      
+      <!-- D - unselected -->
+      <div class="option-card">
+        <span class="option-letter">D</span>
+        <span style="font-size:14px; color:var(--hm-text-primary);">找人讨论后再决定</span>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button style="width:100%; height:48px; border:none; background:var(--hm-accent); color:white; border-radius:24px; font-size:16px; font-weight:500; letter-spacing:0.5px; cursor:pointer;">
+      下一题
+    </button>
+
+  </div>
+
+  <!-- Lightweight Experience Info -->
+  <div style="padding:0 20px 20px; flex-shrink:0;">
+    <div style="background:linear-gradient(135deg, rgba(0,125,255,0.04), rgba(255,107,53,0.04)); border:1px solid rgba(0,125,255,0.1); border-radius:16px; padding:16px;">
+      <div style="display:flex; gap:12px;">
+        <div style="width:40px; height:40px; border-radius:12px; background:rgba(0,125,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <i class="fas fa-bolt" style="font-size:18px; color:var(--hm-accent);"></i>
+        </div>
+        <div>
+          <div style="font-size:14px; font-weight:600; color:var(--hm-text-primary); margin-bottom:4px;">无需安装，即用即走</div>
+          <p style="font-size:12px; color:var(--hm-text-secondary); line-height:1.5;">
+            通过鸿蒙元服务，3秒启动，数据自动同步到PlanetX完整版
+          </p>
+        </div>
+      </div>
+      <div style="font-size:11px; color:var(--hm-text-tertiary); margin-top:10px; text-align:center;">
+        体验数据将在打开PlanetX后自动同步
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Safe Area -->
+  <div style="height:34px; flex-shrink:0;"></div>
+
+</body>
+</html>

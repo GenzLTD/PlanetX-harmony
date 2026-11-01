@@ -1,0 +1,44 @@
+{
+  "float": [
+    {
+      "name": "page_text_font_size",
+      "value": "16fp"
+    },
+    {
+      "name": "font_search",
+      "value": "18fp"
+    },
+    {
+      "name": "font_card_title",
+      "value": "16fp"
+    },
+    {
+      "name": "font_body",
+      "value": "14fp"
+    },
+    {
+      "name": "font_label",
+      "value": "12fp"
+    },
+    {
+      "name": "font_caption",
+      "value": "11fp"
+    },
+    {
+      "name": "radius_card",
+      "value": "16vp"
+    },
+    {
+      "name": "radius_card_lg",
+      "value": "24vp"
+    },
+    {
+      "name": "radius_control",
+      "value": "12vp"
+    },
+    {
+      "name": "radius_pill",
+      "value": "999vp"
+    }
+  ]
+}
