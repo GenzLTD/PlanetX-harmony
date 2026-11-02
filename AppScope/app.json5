@@ -1,7 +1,7 @@
 {
   "app": {
-    "bundleName": "com.atomicservice.6917610254966174056",
-    "bundleType": "atomicService",
+    "bundleName": "com.szbolent.planetx",
+    "bundleType": "app",
     "vendor": "szbolent",
     "versionCode": 1000000,
     "versionName": "1.0.0",

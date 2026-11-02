@@ -12,6 +12,8 @@ import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfac
 import type { ApiResponse } from '../platform-adapter/platform-types';
 import { Colors, Spacing, Typography } from '../theme';
 import { AppTabBar } from '../components/AppTabBar';
+import { SseClient, SseCallbacks } from '../services/SseClient';
+import { Config } from '../common/Config';
 
 // ──── 类型定义 ────
 
@@ -65,6 +67,11 @@ struct AiChatPage {
     this.init();
   }
 
+  aboutToDisappear(): void {
+    // 页面退出时中断未完成的流式请求
+    SseClient.abort();
+  }
+
   async init(): Promise<void> {
     if (this.authAdapter) {
       try {
@@ -89,14 +96,49 @@ struct AiChatPage {
     this.inputText = '';
     this.isSending = true;
 
+    if (Config.hasApiKey) {
+      // 流式模式：DeepSeek SSE 直连，逐字输出
+      await this.sendViaSse(text);
+    } else {
+      // 非流式模式：走后端 /v1/ask
+      await this.sendViaBackend(text);
+    }
+
+    this.isSending = false;
+  }
+
+  async sendViaSse(text: string): Promise<void> {
+    // 添加空占位 assistant 消息，流式 token 逐字追加
+    this.messages = [...this.messages, { role: 'assistant', content: '' }];
+
+    const systemPrompt: string = '你是 PlanetX 职场 AI 助手。你的职责是：'
+      + '1. 解答求职、简历优化、面试准备相关问题；'
+      + '2. 提供职业规划与行业选择建议；'
+      + '3. 解释职场与招聘术语。请用简体中文简洁、专业地回答。';
+
+    const callbacks: SseCallbacks = {
+      onToken: (token: string): void => {
+        this.appendAssistantToken(token);
+      },
+      onDone: (_fullText: string): void => {
+      },
+      onError: (error: Error): void => {
+        this.replaceLastAssistant(`❌ ${error.message}`);
+      }
+    };
+
+    await SseClient.streamChat(systemPrompt, text, callbacks);
+  }
+
+  async sendViaBackend(text: string): Promise<void> {
     // 添加占位 assistant 消息
-    const placeHolder: ChatMessage = { role: 'assistant', content: '...' };
+    const placeHolder: ChatMessage = { role: 'assistant', content: '' };
     this.messages = [...this.messages, placeHolder];
 
     try {
       const body: AskRequest = { query: text };
       const resp: ApiResponse<AskResponse> =
-        await this.networkAdapter.post<AskResponse>('/v1/ask', body);
+        await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
 
       if (resp.success && resp.data) {
         // 替换占位消息
@@ -116,21 +158,36 @@ struct AiChatPage {
       } else {
         // 错误处理
         const errMsg: string = resp.error?.message || '请求失败，请重试';
-        const newMsgs: ChatMessage[] = [...this.messages];
-        newMsgs[newMsgs.length - 1] = { role: 'assistant', content: `❌ ${errMsg}` };
-        this.messages = newMsgs;
+        this.replaceLastAssistant(`❌ ${errMsg}`);
 
         if (resp.error?.code === 'quota_exceeded') {
           this.quotaRemaining = false;
         }
       }
     } catch (_) {
-      const newMsgs: ChatMessage[] = [...this.messages];
-      newMsgs[newMsgs.length - 1] = { role: 'assistant', content: '❌ 网络错误，请检查连接后重试' };
-      this.messages = newMsgs;
-    } finally {
-      this.isSending = false;
+      this.replaceLastAssistant('❌ 网络错误，请检查连接后重试');
     }
+  }
+
+  // ── 流式消息更新 ──
+
+  appendAssistantToken(token: string): void {
+    if (this.messages.length === 0) {
+      return;
+    }
+    const newMsgs: ChatMessage[] = [...this.messages];
+    const last: ChatMessage = newMsgs[newMsgs.length - 1];
+    newMsgs[newMsgs.length - 1] = { role: 'assistant', content: last.content + token };
+    this.messages = newMsgs;
+  }
+
+  replaceLastAssistant(content: string): void {
+    if (this.messages.length === 0) {
+      return;
+    }
+    const newMsgs: ChatMessage[] = [...this.messages];
+    newMsgs[newMsgs.length - 1] = { role: 'assistant', content: content };
+    this.messages = newMsgs;
   }
 
   // ── 导航 ──
@@ -215,7 +272,7 @@ struct AiChatPage {
 
             // 消息气泡
             Column() {
-              Text(msg.content)
+              Text(msg.content.length > 0 ? msg.content : '正在思考…')
                 .fontSize(Typography.FontBody)
                 .fontColor(Colors.TextPrimary)
                 .lineHeight(22)

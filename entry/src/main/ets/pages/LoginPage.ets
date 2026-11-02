@@ -10,6 +10,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
 import type { AuthResponse } from '../platform-adapter/platform-types';
 import { Colors, Spacing, Typography } from '../theme';
+import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
 
 const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
 const TERMS_URL = 'https://genz.ltd/legal/terms.html';
@@ -221,7 +222,21 @@ struct LoginPage {
     .backgroundColor(Colors.BgCard)
   }
 
-  private openExternalUrl(url: string): void {
+  private async openExternalUrl(url: string): Promise<void> {
+    // 打开浏览器前进行外链安全检测（防钓鱼/防恶意）
+    const result: UrlSafetyResult = await UrlSafety.check(url);
+    if (result.verdict === UrlSafetyVerdict.RISK) {
+      AlertDialog.show({
+        title: '链接安全提醒',
+        message: `安全检测发现该链接存在风险（${result.threatLabel}），已阻止打开。\n${url}`,
+        primaryButton: {
+          value: '知道了',
+          action: (): void => {
+          }
+        }
+      });
+      return;
+    }
     try {
       const ctx = getContext(this) as common.UIAbilityContext;
       ctx.openLink(url);

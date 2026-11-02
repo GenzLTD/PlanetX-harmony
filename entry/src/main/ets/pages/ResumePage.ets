@@ -14,6 +14,7 @@ import type { ApiResponse } from '../platform-adapter/platform-types';
 import { ResumeApi } from '../shared-core/api/resumeApi';
 import type { ResumeListItem, ResumeListResponse } from '../shared-core/types/resume';
 import { Colors, Spacing, Typography } from '../theme';
+import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
 
 @Entry
 @Component
@@ -22,15 +23,33 @@ struct ResumePage {
   @State isLoading: boolean = true;
   @State isLoggedIn: boolean = false;
   @State errorMsg: string = '';
+  @State antiPeepSupported: boolean = false;
+  @State antiPeepProtected: boolean = false;
 
   private resumeApi: ResumeApi | null = null;
   private authAdapter: IAuthAdapter | null = null;
+  private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
 
   aboutToAppear(): void {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
+    this.attachAntiPeepGuard();
     this.init();
+  }
+
+  aboutToDisappear(): void {
+    this.antiPeepGuard.detach();
+  }
+
+  // 简历属敏感信息：挂载系统防窥守卫，检测到他人注视时为主窗口加遮罩
+  attachAntiPeepGuard(): void {
+    this.antiPeepSupported = canUseAntiPeep();
+    if (this.antiPeepSupported) {
+      this.antiPeepGuard.attach(getContext(this), (active: boolean): void => {
+        this.antiPeepProtected = active;
+      });
+    }
   }
 
   async init(): Promise<void> {
@@ -108,6 +127,9 @@ struct ResumePage {
       // 顶部导航
       this.buildHeader();
 
+      // 防窥状态指示
+      this.buildPrivacyBanner();
+
       // 内容区
       if (this.isLoading) {
         this.buildLoading();
@@ -122,6 +144,21 @@ struct ResumePage {
     .width('100%')
     .height('100%')
     .backgroundColor('#F3F4F6')
+  }
+
+  @Builder
+  buildPrivacyBanner() {
+    if (this.antiPeepSupported) {
+      Row() {
+        Text(this.antiPeepProtected ? '🔒 防窥保护已开启' : '🛡 防窥保护待命中')
+          .fontSize(11)
+          .fontColor(this.antiPeepProtected ? '#22C55E' : '#9CA3AF')
+      }
+      .width('100%')
+      .padding({ top: 6, bottom: 6 })
+      .justifyContent(FlexAlign.Center)
+      .backgroundColor('#FFFFFF')
+    }
   }
 
   @Builder

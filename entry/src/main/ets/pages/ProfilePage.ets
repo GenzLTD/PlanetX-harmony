@@ -3,6 +3,7 @@
  * 展示用户信息 + 功能菜单（简历/积分/报告/设置）
  */
 import { router } from '@kit.ArkUI';
+import { promptAction } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
 import type { AuthUser, ApiResponse } from '../platform-adapter/platform-types';
@@ -33,10 +34,10 @@ struct ProfilePage {
   private networkAdapter: INetworkAdapter | null = null;
 
   private menuItems: MenuItem[] = [
-    { icon: '📄', label: '我的简历', route: '' },
+    { icon: '📄', label: '我的简历', route: 'pages/ResumePage' },
     { icon: '💰', label: '积分中心', route: '', badge: '0' },
     { icon: '📊', label: '测评报告', route: '' },
-    { icon: '🤖', label: 'AI 助手', route: '' },
+    { icon: '🤖', label: 'AI 助手', route: 'pages/AiChatPage' },
     { icon: '⚙️', label: '设置', route: '' },
   ];
 
@@ -246,8 +247,10 @@ struct ProfilePage {
         .padding({ left: 18, right: 18 })
         .backgroundColor('#FFFFFF')
         .onClick(() => {
-          if (item.label === '我的简历') {
-            router.pushUrl({ url: 'pages/ResumePage' });
+          if (item.route) {
+            router.pushUrl({ url: item.route });
+          } else {
+            promptAction.showToast({ message: `${item.label}功能建设中，敬请期待`, duration: 1500 });
           }
         })
 

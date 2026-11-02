@@ -17,6 +17,10 @@
       "value": "用于访问 PlanetX 云端服务，同步人格测试与求职数据"
     },
     {
+      "name": "dlp_hide_status_reason",
+      "value": "用于在简历、候选人、薪资等敏感信息页检测防窥状态，检测到他人注视时自动为窗口添加防窥遮罩，保护你的隐私"
+    },
+    {
       "name": "privacy_policy_url",
       "value": "https://genz.ltd/legal/privacy.html"
     },

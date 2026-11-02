@@ -91,22 +91,36 @@ export class HarmonyAuthAdapter implements IAuthAdapter {
     // 🔑 冷启动恢复：将存储的 token 注入网络适配器，确保后续 API 请求携带 Authorization 头
     this.network.setAuthToken(token);
 
-    // storage.get 会把 JSON 字符串解析成对象。这里再 parse 一次会抛错，个人页就一直停在加载中。
-    const storedUser: string | Object | null = await this.storage.get<string | Object>(AUTH_KEYS.USER);
-    let userRecord: Record<string, Object> = {};
-    if (typeof storedUser === 'string') {
-      userRecord = JSON.parse(storedUser) as Record<string, Object>;
-    } else if (storedUser !== null) {
-      userRecord = storedUser as Record<string, Object>;
-    }
+    // 用户信息可能是 JSON 字符串，也可能是历史版本遗留的已解析对象，均需兼容
+    const userVal: Record<string, Object> | string | null = await this.storage.get<Record<string, Object>>(AUTH_KEYS.USER);
     const refresh: string | null = await this.storage.get<string>(AUTH_KEYS.REFRESH_TOKEN);
     const result: AuthUser = {
-      user: userRecord,
+      user: this.parseStoredUser(userVal),
       token: token,
       refreshToken: refresh || '',
       expiresAt: expiresNum
     };
     return result;
+  }
+
+  /**
+   * 兼容解析存储中的用户信息：
+   * - JSON 字符串 → 解析为对象（解析失败时返回空对象，绝不抛异常）
+   * - 已是对象（历史数据） → 原样返回
+   * - null/undefined → 空对象
+   */
+  private parseStoredUser(value: Record<string, Object> | string | null): Record<string, Object> {
+    if (value === null || value === undefined) {
+      return {} as Record<string, Object>;
+    }
+    if (typeof value === 'string') {
+      try {
+        return JSON.parse(value as string) as Record<string, Object>;
+      } catch (e) {
+        return {} as Record<string, Object>;
+      }
+    }
+    return value;
   }
 
   async isAuthenticated(): Promise<boolean> {

@@ -10,6 +10,7 @@ import { router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
+import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
 
 // ──── 类型定义 ────
 
@@ -59,13 +60,31 @@ struct CandidateListPage {
   @State matches: MatchItem[] = [];
   @State isLoading: boolean = true;
   @State errorMsg: string = '';
+  @State antiPeepSupported: boolean = false;
+  @State antiPeepProtected: boolean = false;
   private networkAdapter: INetworkAdapter | null = null;
   private jobId: string = '';
+  private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
 
   aboutToAppear(): void {
     const params = router.getParams() as Record<string, Object>;
     this.jobId = (params['job_id'] as string) || '';
+    this.attachAntiPeepGuard();
     this.init();
+  }
+
+  aboutToDisappear(): void {
+    this.antiPeepGuard.detach();
+  }
+
+  // 候选人信息属敏感数据：挂载系统防窥守卫
+  attachAntiPeepGuard(): void {
+    this.antiPeepSupported = canUseAntiPeep();
+    if (this.antiPeepSupported) {
+      this.antiPeepGuard.attach(getContext(this), (active: boolean): void => {
+        this.antiPeepProtected = active;
+      });
+    }
   }
 
   async init(): Promise<void> {
@@ -108,6 +127,21 @@ struct CandidateListPage {
     router.back();
   }
 
+  @Builder
+  buildPrivacyBanner() {
+    if (this.antiPeepSupported) {
+      Row() {
+        Text(this.antiPeepProtected ? '🔒 防窥保护已开启' : '🛡 防窥保护待命中')
+          .fontSize(11)
+          .fontColor(this.antiPeepProtected ? '#22C55E' : '#9CA3AF')
+      }
+      .width('100%')
+      .padding({ top: 6, bottom: 6 })
+      .justifyContent(FlexAlign.Center)
+      .backgroundColor('#FFFFFF')
+    }
+  }
+
   // ── 格式化 ──
 
   formatScore(score: number): string {
@@ -129,6 +163,8 @@ struct CandidateListPage {
   build() {
     Column() {
       this.buildHeader();
+
+      this.buildPrivacyBanner();
 
       if (this.isLoading) {
         Column() {

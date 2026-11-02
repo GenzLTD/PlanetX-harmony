@@ -8,12 +8,20 @@
       "phone"
     ],
     "deliveryWithInstall": true,
-    "installationFree": true,
+    "installationFree": false,
     "pages": "$profile:main_pages",
     "requestPermissions": [
       {
         "name": "ohos.permission.INTERNET",
         "reason": "$string:internet_reason",
+        "usedScene": {
+          "abilities": ["EntryAbility"],
+          "when": "always"
+        }
+      },
+      {
+        "name": "ohos.permission.DLP_GET_HIDE_STATUS",
+        "reason": "$string:dlp_hide_status_reason",
         "usedScene": {
           "abilities": ["EntryAbility"],
           "when": "always"

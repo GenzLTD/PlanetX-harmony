@@ -407,13 +407,13 @@ struct GamePage {
             (opt: QuizOption, idx: number) => {
               OptionItem({
                 label: this.getOptionLabel(idx, opt.text),
-                isSelected: this.selectedIndex === idx
-              })
-                .onClick(() => {
+                isSelected: this.selectedIndex === idx,
+                onTap: () => {
                   if (!this.answered) {
                     this.selectOption(idx, opt.trait);
                   }
-                })
+                }
+              })
             },
             (_opt: QuizOption, idx: number): string => idx.toString()
           )

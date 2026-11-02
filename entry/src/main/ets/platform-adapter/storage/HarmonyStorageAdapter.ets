@@ -53,15 +53,8 @@ export class HarmonyStorageAdapter implements IStorageAdapter {
         return null;
       }
 
-      // 如果是字符串，尝试解析 JSON
-      if (typeof value === 'string') {
-        try {
-          return JSON.parse(value as string) as T;
-        } catch (e) {
-          return value as T;
-        }
-      }
-
+      // 原样返回存储值，不做 JSON 反序列化（与 set 的序列化逻辑对称）。
+      // 业务方需要对象时自行 JSON.parse，避免"存字符串、取对象"造成的二次解析错误。
       return value as T;
     } catch (error) {
       console.error(`Failed to get value for key "${key}":`, String(error));
