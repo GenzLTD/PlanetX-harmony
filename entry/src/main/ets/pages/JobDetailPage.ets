@@ -2,7 +2,7 @@
  * 岗位详情页
  * 接收路由参数 job_id，调用 /v1/jobs/:job_id 展示详情
  */
-import { router } from '@kit.ArkUI';
+import { promptAction, router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -35,6 +35,20 @@ struct JobDetailPage {
   @State errorMsg: string = '';
   @State antiPeepSupported: boolean = false;
   @State antiPeepProtected: boolean = false;
+  @State creditLoading: boolean = false;
+  @State creditError: string = '';
+  @State creditReport: string = '';
+  @State creditSource: string = '';
+  @State creditRisk: string = '';
+  @State creditLegal: string = '';
+  @State creditCapital: string = '';
+  @State creditEstablished: string = '';
+  @State creditStatus: string = '';
+  @State creditIndustry: string = '';
+  @State creditRiskSummary: string = '';
+  @State creditExecutives: string = '';
+  @State creditSummary: string = '';
+  @State creditWarning: string = '';
   private networkAdapter: INetworkAdapter | null = null;
   private jobId: string = '';
   private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
@@ -83,6 +97,93 @@ struct JobDetailPage {
       this.errorMsg = msg;
     }
     this.isLoading = false;
+  }
+
+  strField(row: Record<string, Object> | null, key: string): string {
+    if (!row) {
+      return '';
+    }
+    const value = row[key];
+    return typeof value === 'string' ? value.trim() : '';
+  }
+
+  async ensureCreditConsent(): Promise<boolean> {
+    if (!this.networkAdapter) {
+      return false;
+    }
+    const statusResp = await this.networkAdapter.get<Record<string, Object>>('/v1/compliance/consent/status');
+    if (statusResp.success && statusResp.data) {
+      const status = statusResp.data['status'] as Record<string, Object>;
+      if (status && status['credit_query'] === true) {
+        return true;
+      }
+    }
+    const dialog = await promptAction.showDialog({
+      title: '需要授权：企业风险查询',
+      message: '允许基于企业名称查询工商与风险信息（优先企查查；不可用时可能降级为 AI 参考评估），用于岗位旁的企业风险参考，非正式个人征信报告。',
+      buttons: [
+        { text: '取消', color: '#6B7280' },
+        { text: '同意', color: '#2563EB' }
+      ]
+    });
+    if (dialog.index !== 1) {
+      return false;
+    }
+    const grant = await this.networkAdapter.post<Record<string, Object>>(
+      '/v1/compliance/consent/grant',
+      { 'scope': 'credit_query' }
+    );
+    return grant.success;
+  }
+
+  async checkCredit(): Promise<void> {
+    const company = (this.job?.company || '').trim();
+    if (!company || this.creditLoading || !this.networkAdapter) {
+      return;
+    }
+    const allowed = await this.ensureCreditConsent();
+    if (!allowed) {
+      this.creditError = '需要授权后才能查企业信用';
+      return;
+    }
+    this.creditLoading = true;
+    this.creditError = '';
+    const response = await this.networkAdapter.post<Record<string, Object>>(
+      '/v1/credit/check-company',
+      { 'company_name': company }
+    );
+    this.creditLoading = false;
+    if (!response.success || !response.data) {
+      this.creditError = response.error?.message || '企业信用暂时查不到';
+      return;
+    }
+    const body = response.data;
+    const extracted = body['extracted'] as Record<string, Object>;
+    const extended = body['extended'] as Record<string, Object>;
+    const companyInfo = extended ? extended['company'] as Record<string, Object> : null;
+    const risk = extended ? extended['risk'] as Record<string, Object> : null;
+    const people = extended && extended['executives'] ? extended['executives'] as Object[] : [];
+    const names: string[] = [];
+    for (let i = 0; i < people.length && names.length < 5; i++) {
+      const row = people[i] as Record<string, Object>;
+      const name = this.strField(row, 'name') || this.strField(row, '姓名');
+      if (name) {
+        names.push(name);
+      }
+    }
+    const source = this.strField(body, 'source');
+    this.creditReport = this.strField(extracted, 'report_type');
+    this.creditSource = (source === 'qcc' || extended) ? '企查查' : 'AI 参考';
+    this.creditRisk = this.strField(risk, 'level');
+    this.creditLegal = this.strField(companyInfo, 'legal_person');
+    this.creditCapital = this.strField(companyInfo, 'registered_capital');
+    this.creditEstablished = this.strField(companyInfo, 'established_date');
+    this.creditStatus = this.strField(companyInfo, 'status');
+    this.creditIndustry = this.strField(companyInfo, 'industry');
+    this.creditRiskSummary = this.strField(risk, 'summary');
+    this.creditExecutives = names.join('、');
+    this.creditSummary = this.strField(extracted, 'summary');
+    this.creditWarning = this.strField(body, 'warning');
   }
 
   build() {
@@ -226,6 +327,46 @@ struct JobDetailPage {
           }, (tag: string) => tag)
         }
         .margin({ top: 14 })
+      }
+
+      if (this.job!.company) {
+        Button(this.creditLoading ? '查询中' : (this.creditSource ? '已查信用' : '查企业信用'))
+          .fontSize(13)
+          .margin({ top: 16 })
+          .enabled(!this.creditLoading)
+          .onClick(() => {
+            this.checkCredit();
+          })
+        if (this.creditError) {
+          Text(this.creditError).fontSize(12).fontColor('#B45309').margin({ top: 8 })
+        }
+        if (this.creditSource) {
+          Column() {
+            Row() {
+              Text(this.creditReport || '企业信用').fontSize(14).fontWeight(FontWeight.Bold)
+              Text(this.creditSource).fontSize(11).margin({ left: 8 })
+              if (this.creditRisk) {
+                Text(this.creditRisk).fontSize(11).margin({ left: 8 })
+              }
+            }
+            .width('100%')
+            if (this.creditLegal) { Text(`法定代表人 ${this.creditLegal}`).fontSize(12).margin({ top: 6 }) }
+            if (this.creditCapital) { Text(`注册资本 ${this.creditCapital}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditEstablished) { Text(`成立日期 ${this.creditEstablished}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditStatus) { Text(`登记状态 ${this.creditStatus}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditIndustry) { Text(`行业 ${this.creditIndustry}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditRiskSummary) { Text(this.creditRiskSummary).fontSize(12).margin({ top: 6 }) }
+            if (this.creditExecutives) { Text(`高管 ${this.creditExecutives}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditSummary) { Text(this.creditSummary).fontSize(12).margin({ top: 6 }) }
+            if (this.creditWarning) { Text(this.creditWarning).fontSize(12).fontColor('#B45309').margin({ top: 6 }) }
+          }
+          .width('100%')
+          .alignItems(HorizontalAlign.Start)
+          .padding(12)
+          .margin({ top: 10 })
+          .backgroundColor('#F9FAFB')
+          .borderRadius(12)
+        }
       }
     }
     .width('100%')
