@@ -11,3 +11,9 @@
 /.clang-tidy
 **/.test
 /.appanalyzer
+# Local debug / design dumps (do not commit)
+.cache/
+alllogs.txt
+bm_dump.txt
+design_output/
+/layout*.json
