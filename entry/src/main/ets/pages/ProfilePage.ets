@@ -1,6 +1,6 @@
 /**
  * 个人中心页
- * 展示用户信息 + 功能菜单（简历/积分/报告/设置）
+ * 展示用户信息 + 功能菜单（简历/问答配额/报告/设置）
  */
 import { router } from '@kit.ArkUI';
 import { promptAction } from '@kit.ArkUI';
@@ -9,9 +9,35 @@ import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfac
 import type { AuthUser, ApiResponse } from '../platform-adapter/platform-types';
 import { AppTabBar } from '../components/AppTabBar';
 
+// 后端 /v1/auth/profile 返回扁平用户对象
 interface ProfileResponse {
-  user: Record<string, Object>;
-  stats?: Record<string, Object>;
+  id: string;
+  email: string;
+  name: string;
+  tier: string;
+  role: string;
+  created_at?: string;
+  is_early_adopter?: boolean;
+}
+
+interface ResumeTotalResponse {
+  total: number;
+}
+
+interface QuotaRecord {
+  resource: string;
+  daily_limit: number;
+  used: number;
+}
+
+interface QuotaResponse {
+  records: QuotaRecord[];
+  tier: string;
+}
+
+interface ReportsTotalResponse {
+  reports: Object[];
+  total: number;
 }
 
 interface MenuItem {
@@ -27,15 +53,16 @@ struct ProfilePage {
   @State userName: string = '用户';
   @State userEmail: string = '';
   @State userTier: string = 'free';
-  @State creditBalance: number = 0;
   @State resumeCount: number = 0;
+  @State askRemaining: number = 0;
+  @State reportCount: number = 0;
   @State isLoading: boolean = true;
   private authAdapter: IAuthAdapter | null = null;
   private networkAdapter: INetworkAdapter | null = null;
 
   private menuItems: MenuItem[] = [
     { icon: '📄', label: '我的简历', route: 'pages/ResumePage' },
-    { icon: '💰', label: '积分中心', route: '', badge: '0' },
+    { icon: '💰', label: '积分中心', route: '' },
     { icon: '📊', label: '测评报告', route: '' },
     { icon: '🤖', label: 'AI 助手', route: 'pages/AiChatPage' },
     { icon: '⚙️', label: '设置', route: '' },
@@ -63,20 +90,41 @@ struct ProfilePage {
         }
       }
 
-      // 2. 拉取服务端 Profile
+      // 2. 拉取服务端 Profile（后端返回扁平对象：id/email/name/tier/...）
       if (this.networkAdapter) {
         const response: ApiResponse<ProfileResponse> =
           await this.networkAdapter.get<ProfileResponse>('/v1/auth/profile');
         if (response.success && response.data) {
-          const p: Record<string, Object> = response.data.user || {};
-          this.userName = (p['name'] as string) || this.userName;
-          this.userEmail = (p['email'] as string) || this.userEmail;
-          this.userTier = (p['tier'] as string) || this.userTier;
+          const p: ProfileResponse = response.data;
+          this.userName = p.name || this.userName;
+          this.userEmail = p.email || this.userEmail;
+          this.userTier = p.tier || this.userTier;
+        }
 
-          const stats: Record<string, Object> = response.data.stats || {};
-          this.creditBalance = (stats['credits'] as number) || 0;
-          this.resumeCount = (stats['resumes'] as number) || 0;
-          this.menuItems[1].badge = `${this.creditBalance}`;
+        // 3. 统计数据：简历数 / 今日问答余量 / 报告数
+        const resumeResp: ApiResponse<ResumeTotalResponse> =
+          await this.networkAdapter.get<ResumeTotalResponse>('/v1/resume/list');
+        if (resumeResp.success && resumeResp.data) {
+          this.resumeCount = resumeResp.data.total || 0;
+        }
+
+        const quotaResp: ApiResponse<QuotaResponse> =
+          await this.networkAdapter.get<QuotaResponse>('/v1/quota');
+        if (quotaResp.success && quotaResp.data) {
+          const records: QuotaRecord[] = quotaResp.data.records || [];
+          for (let i = 0; i < records.length; i++) {
+            if (records[i].resource === 'ask') {
+              const remaining: number = (records[i].daily_limit || 0) - (records[i].used || 0);
+              this.askRemaining = remaining > 0 ? remaining : 0;
+              break;
+            }
+          }
+        }
+
+        const reportsResp: ApiResponse<ReportsTotalResponse> =
+          await this.networkAdapter.get<ReportsTotalResponse>('/v1/reports/list');
+        if (reportsResp.success && reportsResp.data) {
+          this.reportCount = reportsResp.data.total || 0;
         }
       }
     } catch (_e) {
@@ -187,9 +235,9 @@ struct ProfilePage {
     Row() {
       this.buildStatItem('简历', this.resumeCount)
       this.buildDivider()
-      this.buildStatItem('积分', this.creditBalance)
+      this.buildStatItem('问答余量', this.askRemaining)
       this.buildDivider()
-      this.buildStatItem('报告', 0)
+      this.buildStatItem('报告', this.reportCount)
     }
     .width('100%')
     .height(88)

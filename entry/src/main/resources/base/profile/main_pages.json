@@ -9,6 +9,9 @@
     "pages/PartnerBoardPage",
     "pages/JobDetailPage",
     "pages/ResumePage",
-    "pages/AiChatPage"
+    "pages/AiChatPage",
+    "pages/QuizGamePage",
+    "pages/FleetPage",
+    "pages/MatchPage"
   ]
 }

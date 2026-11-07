@@ -15,6 +15,7 @@ interface JobDetail {
   company: string;
   location: string;
   salary?: string;
+  salary_range?: string;
   tags?: string[];
   description?: string;
   requirements?: string[];
@@ -89,6 +90,10 @@ struct JobDetailPage {
         await this.networkAdapter.get<JobDetailResponse>(`/v1/jobs/${this.jobId}`);
       if (response.success && response.data) {
         this.job = response.data.job;
+        // 后端薪资字段为 salary_range，映射到页面渲染的 salary
+        if (this.job && !this.job.salary && this.job.salary_range) {
+          this.job.salary = this.job.salary_range;
+        }
       } else {
         this.errorMsg = response.error?.message || '加载失败';
       }
@@ -129,9 +134,10 @@ struct JobDetailPage {
     if (dialog.index !== 1) {
       return false;
     }
+    const grantBody: Record<string, Object> = { 'scope': 'credit_query' };
     const grant = await this.networkAdapter.post<Record<string, Object>>(
       '/v1/compliance/consent/grant',
-      { 'scope': 'credit_query' }
+      grantBody
     );
     return grant.success;
   }
@@ -148,9 +154,10 @@ struct JobDetailPage {
     }
     this.creditLoading = true;
     this.creditError = '';
+    const checkBody: Record<string, Object> = { 'company_name': company };
     const response = await this.networkAdapter.post<Record<string, Object>>(
       '/v1/credit/check-company',
-      { 'company_name': company }
+      checkBody
     );
     this.creditLoading = false;
     if (!response.success || !response.data) {

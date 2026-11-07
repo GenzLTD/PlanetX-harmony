@@ -333,9 +333,15 @@ struct LoginPage {
       }
     } catch (error) {
       const err = error as BusinessError;
-      if (err.code === 20151 || err.code === 20153) {
-        // 用户取消授权 / 授权码无效，不展示错误
-        this.errorMsg = err.code === 20153 ? '' : '';
+      if (err.code === 1001502012 || err.code === 1001502002) {
+        // 1001502012 用户取消授权 / 1001502002 应用未授权，不展示错误
+        this.errorMsg = '';
+      } else if (err.code === 1001502003) {
+        this.errorMsg = '华为账号应用配置缺失（client_id 未配置或 Profile 无效），请在 AGC 检查';
+      } else if (err.code === 1001500001) {
+        this.errorMsg = '应用签名证书指纹校验失败，请在 AGC 配置证书指纹';
+      } else if (err.code === 1001502005 || err.code === 1001600001) {
+        this.errorMsg = '网络错误，请检查网络后重试';
       } else {
         this.errorMsg = `华为授权失败 (${err.code}: ${err.message})`;
       }

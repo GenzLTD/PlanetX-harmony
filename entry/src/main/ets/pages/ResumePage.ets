@@ -7,7 +7,7 @@
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.5 规范实现
  */
-import { router } from '@kit.ArkUI';
+import { promptAction, router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -242,6 +242,9 @@ struct ResumePage {
         .height(44)
         .width(160)
         .margin({ top: 20 })
+        .onClick(() => {
+          promptAction.showToast({ message: '上传功能建设中，敬请期待', duration: 1500 });
+        })
     }
     .width('100%')
     .layoutWeight(1)

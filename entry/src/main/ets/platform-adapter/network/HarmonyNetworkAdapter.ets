@@ -208,17 +208,28 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
       }
     }
 
-    // 错误响应 — Looma 后端格式 {error: "code", message: "msg"}
+    // 错误响应 — Looma 后端格式 {error: "code", message: "msg", ...extra}
     try {
       const parsedError: Record<string, Object> = response.result
         ? JSON.parse(response.result as string) as Record<string, Object>
         : {} as Record<string, Object>;
+
+      // 保留后端附加字段（如 consent_required 的 required_scope / action）供调用方恢复处理
+      const extraDetails: Record<string, Object> = {};
+      const parsedKeys: string[] = Object.keys(parsedError);
+      for (let i = 0; i < parsedKeys.length; i++) {
+        const parsedKey: string = parsedKeys[i];
+        if (parsedKey !== 'error' && parsedKey !== 'code' && parsedKey !== 'message') {
+          extraDetails[parsedKey] = parsedError[parsedKey];
+        }
+      }
+
       const result: ApiResponse<T> = {
         success: false,
         error: {
           code: (parsedError['error'] as string) || (parsedError['code'] as string) || 'UNKNOWN_ERROR',
           message: (parsedError['message'] as string) || 'Request failed',
-          details: parsedError['details'] as Record<string, Object> | undefined
+          details: extraDetails
         }
       };
       return result;

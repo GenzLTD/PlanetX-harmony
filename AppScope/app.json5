@@ -3,7 +3,7 @@
     "bundleName": "com.szbolent.planetx",
     "bundleType": "app",
     "vendor": "szbolent",
-    "versionCode": 1000000,
+    "versionCode": 1000002,
     "versionName": "1.0.0",
     "buildVersion": "1",
     "icon": "$media:app_icon",

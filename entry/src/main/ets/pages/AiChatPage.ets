@@ -6,7 +6,7 @@
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.6 规范实现
  */
-import { router } from '@kit.ArkUI';
+import { router, promptAction } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -137,8 +137,20 @@ struct AiChatPage {
 
     try {
       const body: AskRequest = { query: text };
-      const resp: ApiResponse<AskResponse> =
+      let resp: ApiResponse<AskResponse> =
         await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
+
+      // 后端 /v1/ask 挂 require_consent("ask_rag")：
+      // 未授权时返回 403 consent_required，引导用户授权后重试一次
+      if (!resp.success && resp.error && resp.error.code === 'consent_required') {
+        const granted: boolean = await this.grantAskConsent();
+        if (granted) {
+          resp = await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
+        } else {
+          this.replaceLastAssistant('需要同意「AI 知识库问答」授权后才能提问。');
+          return;
+        }
+      }
 
       if (resp.success && resp.data) {
         // 替换占位消息
@@ -167,6 +179,31 @@ struct AiChatPage {
     } catch (_) {
       this.replaceLastAssistant('❌ 网络错误，请检查连接后重试');
     }
+  }
+
+  /**
+   * 引导用户授权「AI 知识库问答」（scope: ask_rag）。
+   * 返回 true 表示授权成功，可重试原请求。
+   */
+  async grantAskConsent(): Promise<boolean> {
+    if (!this.networkAdapter) {
+      return false;
+    }
+    const dialog = await promptAction.showDialog({
+      title: '需要授权',
+      message: '使用 AI 问答需要你同意「AI 知识库问答」授权。同意后即可开始提问。',
+      buttons: [
+        { text: '暂不', color: '#6B7280' },
+        { text: '同意', color: '#2563EB' }
+      ]
+    });
+    if (dialog.index !== 1) {
+      return false;
+    }
+    const grantBody: Record<string, Object> = { 'scope': 'ask_rag' };
+    const grant: ApiResponse<Record<string, Object>> =
+      await this.networkAdapter.post<Record<string, Object>>('/v1/compliance/consent/grant', grantBody);
+    return grant.success;
   }
 
   // ── 流式消息更新 ──

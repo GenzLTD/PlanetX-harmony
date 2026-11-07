@@ -8,6 +8,7 @@ import { router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { promptAction } from '@kit.ArkUI';
 import { GameApi } from '../shared-core/api/gameApi';
+import type { GameProfile } from '../shared-core/types/game';
 import { Colors, Spacing, Typography } from '../theme';
 import { PlanetHero } from '../components/PlanetHero';
 import { OptionItem } from '../components/OptionItem';
@@ -221,6 +222,13 @@ struct GamePage {
   // ── 适配器 / API ──
   private gameApi: GameApi | null = null;
 
+  // ── 页面模式：hub（母舰中枢）| quiz（人格测评）| result（测评结果）──
+  @State mode: string = 'hub';
+
+  // ── Hub：游戏档案（人格 + XP + 舰队）──
+  @State profile: GameProfile | null = null;
+  @State profileLoading: boolean = true;
+
   // ── 测评状态 ──
   @State step: number = 0;
   @State total: number = QUIZ_QUESTIONS.length;
@@ -253,7 +261,31 @@ struct GamePage {
     } catch (_) {
       // 离线模式
     }
-    this.resetQuiz();
+    this.loadProfile();
+
+    // 从匹配页引导跳转：直接进入人格测评
+    const params = router.getParams() as Record<string, Object>;
+    if (params && params['startQuiz'] === true) {
+      this.mode = 'quiz';
+    }
+  }
+
+  // ── Hub：加载游戏档案 ──
+
+  private loadProfile(): void {
+    if (this.gameApi === null) {
+      this.profileLoading = false;
+      return;
+    }
+    this.profileLoading = true;
+    this.gameApi.getProfile().then((resp) => {
+      if (resp.success && resp.data) {
+        this.profile = resp.data;
+      }
+      this.profileLoading = false;
+    }).catch(() => {
+      this.profileLoading = false;
+    });
   }
 
   private resetQuiz(): void {
@@ -320,6 +352,7 @@ struct GamePage {
     this.resultDesc = personality.desc;
     this.resultTraits = personality.traits;
     this.quizFinished = true;
+    this.mode = 'result';
 
     // 同步到后端
     this.syncPersonality(personality);
@@ -335,15 +368,28 @@ struct GamePage {
       'personality_type': p.name,
       'personality_detail': p.tagline + ' | ' + p.desc,
     };
-    this.gameApi.profileSync(payload).catch(() => {
-      // 静默失败
+    this.gameApi.profileSync(payload).then((resp) => {
+      if (resp.success) {
+        // 首次完成人格任务 +10 XP（409 already_completed 静默忽略）
+        return this.gameApi!.completeMission('personality');
+      }
+      return null;
+    }).then((missionResp) => {
+      // 刷新 hub 档案（XP / 等级 / 人格）
+      this.loadProfile();
+      if (missionResp !== null && missionResp.success && missionResp.data) {
+        promptAction.showToast({ message: `🎉 任务完成 +${missionResp.data.xp_earned} XP`, duration: 2000 });
+      }
+    }).catch(() => {
+      this.loadProfile();
     });
   }
 
-  // ── 返回首页 ──
+  // ── 返回母舰中枢 ──
 
   private goBack(): void {
-    router.back();
+    this.mode = 'hub';
+    this.loadProfile();
   }
 
   // ── 分享文案（匹配小程序 getShareTextMini）──
@@ -360,21 +406,281 @@ struct GamePage {
 
   build() {
     Column() {
-      Column() {
-        if (this.quizFinished) {
-          this.buildResult();
-        } else {
-          this.buildQuiz();
+      if (this.mode === 'hub') {
+        this.buildHub()
+      } else if (this.quizFinished) {
+        this.buildResult()
+      } else {
+        this.buildQuiz()
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor(Colors.BgPage)
+  }
+
+  // ── 母舰中枢：档案卡 + 功能入口 ──
+
+  @Builder
+  buildHub() {
+    Column() {
+      Scroll() {
+        Column() {
+          // 顶部标题
+          Row() {
+            Column() {
+              Text('母舰')
+                .fontSize(Typography.FontDisplay)
+                .fontWeight(Typography.WeightBold)
+                .fontColor(Colors.TextPrimary)
+              Text('你的星际档案与冒险')
+                .fontSize(Typography.FontCaption)
+                .fontColor(Colors.TextTertiary)
+                .margin({ top: 2 })
+            }
+            .alignItems(HorizontalAlign.Start)
+          }
+          .width('100%')
+          .padding({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
+
+          // 档案卡
+          this.buildProfileCard()
+
+          // 功能入口
+          this.buildFeatureEntries()
         }
+        .width('100%')
       }
       .layoutWeight(1)
       .width('100%')
+      .align(Alignment.Top)
+      .scrollBar(BarState.Off)
 
       AppTabBar({ current: 'hub' })
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Colors.BgPage)
+  }
+
+  @Builder
+  buildProfileCard() {
+    Column() {
+      if (this.profileLoading) {
+        Column() {
+          LoadingProgress()
+            .size({ width: 36, height: 36 })
+            .color(Colors.HarmonyBlue)
+        }
+        .width('100%')
+        .padding({ top: Spacing.SpaceXL, bottom: Spacing.SpaceXL })
+        .alignItems(HorizontalAlign.Center)
+      } else if (this.profile !== null && this.profile.personality_type.length > 0) {
+        // 已有人格：展示人格 + XP 等级
+        Row() {
+          Text(this.getPersonalityEmoji(this.profile.personality_type))
+            .fontSize(44)
+
+          Column() {
+            Text(this.profile.personality_type)
+              .fontSize(Typography.FontTitle)
+              .fontWeight(Typography.WeightBold)
+              .fontColor(Colors.TextPrimary)
+            Text(`Lv.${this.profile.level} · ${this.profile.xp} XP`)
+              .fontSize(Typography.FontCaption)
+              .fontColor(Colors.TextSecondary)
+              .margin({ top: 2 })
+          }
+          .alignItems(HorizontalAlign.Start)
+          .layoutWeight(1)
+          .margin({ left: Spacing.SpaceMD })
+
+          Text('重新测试')
+            .fontSize(Typography.FontCaption)
+            .fontColor(Colors.HarmonyBlue)
+            .onClick(() => {
+              this.startPersonalityQuiz();
+            })
+        }
+        .width('100%')
+
+        // XP 进度条
+        Column() {
+          Row() {
+            Text(`距下一级还需 ${this.getXpToNextLabel()} XP`)
+              .fontSize(Typography.FontSmall)
+              .fontColor(Colors.TextTertiary)
+            Blank()
+            Text(`信号传播 ${this.profile.spread_count} 人`)
+              .fontSize(Typography.FontSmall)
+              .fontColor(Colors.TextTertiary)
+          }
+          .width('100%')
+
+          Progress({ value: this.getXpProgress(), total: 100, type: ProgressType.Linear })
+            .width('100%')
+            .height(8)
+            .color(Colors.HarmonyBlue)
+            .backgroundColor(Colors.BgTertiary)
+            .borderRadius(4)
+            .margin({ top: 6 })
+        }
+        .width('100%')
+        .margin({ top: Spacing.SpaceMD })
+      } else {
+        // 尚未测评：引导 CTA
+        Column() {
+          Text('🪐')
+            .fontSize(40)
+          Text('还未觉醒你的星际人格')
+            .fontSize(Typography.FontSubtitle)
+            .fontWeight(Typography.WeightBold)
+            .fontColor(Colors.TextPrimary)
+            .margin({ top: Spacing.SpaceSM })
+          Text('8 道题，1 分钟，找到你的星球身份')
+            .fontSize(Typography.FontCaption)
+            .fontColor(Colors.TextTertiary)
+            .margin({ top: 4 })
+
+          Button('开始星际人格测评')
+            .width('100%')
+            .height(Spacing.ButtonHeight)
+            .fontSize(Typography.FontTitle)
+            .fontWeight(Typography.WeightBold)
+            .fontColor(Colors.TextInverse)
+            .backgroundColor(Colors.HarmonyBlue)
+            .borderRadius(Spacing.RadiusCapsule)
+            .margin({ top: Spacing.SpaceML })
+            .onClick(() => {
+              this.startPersonalityQuiz();
+            })
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Center)
+      }
+    }
+    .width('100%')
+    .padding(Spacing.SpaceML)
+    .backgroundColor(Colors.BgCard)
+    .borderRadius(Spacing.RadiusXL)
+    .shadow({
+      radius: 16,
+      color: '#0F182431',
+      offsetX: 0,
+      offsetY: 4
+    })
+    .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  @Builder
+  buildFeatureEntries() {
+    Column({ space: Spacing.SpaceMD }) {
+      this.featureEntry('🧠', '星海答题', 'HarmonyOS 知识挑战，答题赚经验', 'pages/QuizGamePage')
+      this.featureEntry('🚀', '我的舰队', '创建或加入舰队，结识星际伙伴', 'pages/FleetPage')
+      this.featureEntry('💫', '星域匹配', '按人格互补，1:1 匹配你的星际搭档', 'pages/MatchPage')
+    }
+    .width('100%')
+    .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
+  }
+
+  @Builder
+  featureEntry(emoji: string, title: string, subtitle: string, targetUrl: string) {
+    Row() {
+      Text(emoji)
+        .fontSize(28)
+
+      Column() {
+        Text(title)
+          .fontSize(Typography.FontSubtitle)
+          .fontWeight(Typography.WeightBold)
+          .fontColor(Colors.TextPrimary)
+        Text(subtitle)
+          .fontSize(Typography.FontCaption)
+          .fontColor(Colors.TextTertiary)
+          .margin({ top: 2 })
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      .margin({ left: Spacing.SpaceMD })
+
+      Text('›')
+        .fontSize(20)
+        .fontColor(Colors.TextTertiary)
+    }
+    .width('100%')
+    .padding(Spacing.SpaceML)
+    .backgroundColor(Colors.BgCard)
+    .borderRadius(Spacing.RadiusXL)
+    .shadow({
+      radius: 16,
+      color: '#0F182431',
+      offsetX: 0,
+      offsetY: 4
+    })
+    .onClick(() => {
+      router.pushUrl({ url: targetUrl });
+    })
+  }
+
+  /** 进入本地人格测评（重置答题状态） */
+  private startPersonalityQuiz(): void {
+    this.resetQuiz();
+    this.mode = 'quiz';
+  }
+
+  /** 人格类型 → emoji */
+  private getPersonalityEmoji(personalityType: string): string {
+    if (personalityType === '星云艺术家') {
+      return '🎨';
+    }
+    if (personalityType === '黑洞程序员') {
+      return '💻';
+    }
+    if (personalityType === '超新星领航员') {
+      return '⭐';
+    }
+    if (personalityType === '双星星系守护者') {
+      return '🌓';
+    }
+    if (personalityType === '脉冲星修行者') {
+      return '✨';
+    }
+    if (personalityType === '暗物质漫游者') {
+      return '🌌';
+    }
+    return '🪐';
+  }
+
+  /** 等级公式与后端一致：level = floor(sqrt(xp/100)) + 1 */
+  private getXpToNextLabel(): string {
+    if (this.profile === null) {
+      return '100';
+    }
+    const nextLevelTotalXp: number = this.profile.level * this.profile.level * 100;
+    const remain: number = nextLevelTotalXp - this.profile.xp;
+    return remain > 0 ? remain.toString() : '0';
+  }
+
+  /** 当前等级内 XP 进度（0-100） */
+  private getXpProgress(): number {
+    if (this.profile === null) {
+      return 0;
+    }
+    const prevLevelTotalXp: number = (this.profile.level - 1) * (this.profile.level - 1) * 100;
+    const nextLevelTotalXp: number = this.profile.level * this.profile.level * 100;
+    const span: number = nextLevelTotalXp - prevLevelTotalXp;
+    if (span <= 0) {
+      return 0;
+    }
+    const gained: number = this.profile.xp - prevLevelTotalXp;
+    const pct: number = Math.floor(gained * 100 / span);
+    if (pct < 0) {
+      return 0;
+    }
+    if (pct > 100) {
+      return 100;
+    }
+    return pct;
   }
 
   // ── 测评界面（品牌层对齐版）──
@@ -383,7 +689,7 @@ struct GamePage {
   buildQuiz() {
     Column() {
       // 星球品牌主视觉（替代旧灰底头部）
-      PlanetHero({ imageUrl: $r('app.media.app_icon') })
+      PlanetHero({ imageUrl: $r('app.media.icon') })
 
       // 进度条（鸿蒙蓝渐变）
       QuizProgressBar({
