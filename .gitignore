@@ -13,6 +13,7 @@
 /.appanalyzer
 # Local debug / design dumps (do not commit)
 .cache/
+.deveco/
 alllogs.txt
 bm_dump.txt
 design_output/
