@@ -708,21 +708,45 @@ struct GamePage {
           .padding(16)
 
         // 选项列表
+        // 注：不可用 ForEach + 下标 key —— 题目切换时 key（"0"~"3"）不变，
+        // ArkUI 会复用旧子组件导致选项停留在第 1 题；直连子组件随父状态正常刷新。
         Column({ space: 10 }) {
-          ForEach(this.currentQuestion.options,
-            (opt: QuizOption, idx: number) => {
-              OptionItem({
-                label: this.getOptionLabel(idx, opt.text),
-                isSelected: this.selectedIndex === idx,
-                onTap: () => {
-                  if (!this.answered) {
-                    this.selectOption(idx, opt.trait);
-                  }
-                }
-              })
-            },
-            (_opt: QuizOption, idx: number): string => idx.toString()
-          )
+          OptionItem({
+            label: this.getOptionLabel(0, this.currentQuestion.options[0].text),
+            isSelected: this.selectedIndex === 0,
+            onTap: () => {
+              if (!this.answered) {
+                this.selectOption(0, this.currentQuestion.options[0].trait);
+              }
+            }
+          })
+          OptionItem({
+            label: this.getOptionLabel(1, this.currentQuestion.options[1].text),
+            isSelected: this.selectedIndex === 1,
+            onTap: () => {
+              if (!this.answered) {
+                this.selectOption(1, this.currentQuestion.options[1].trait);
+              }
+            }
+          })
+          OptionItem({
+            label: this.getOptionLabel(2, this.currentQuestion.options[2].text),
+            isSelected: this.selectedIndex === 2,
+            onTap: () => {
+              if (!this.answered) {
+                this.selectOption(2, this.currentQuestion.options[2].trait);
+              }
+            }
+          })
+          OptionItem({
+            label: this.getOptionLabel(3, this.currentQuestion.options[3].text),
+            isSelected: this.selectedIndex === 3,
+            onTap: () => {
+              if (!this.answered) {
+                this.selectOption(3, this.currentQuestion.options[3].trait);
+              }
+            }
+          })
         }
         .width('100%')
         .padding({ left: 12, right: 12, bottom: 16 })
