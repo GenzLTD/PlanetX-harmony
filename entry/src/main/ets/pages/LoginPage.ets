@@ -321,7 +321,11 @@ struct LoginPage {
 
       // 2. 将 authorizationCode 发送给后端换取 JWT
       this.isLoading = true;
-      const authResponse = await this.authAdapter.loginWithHuawei(authorizationCode);
+      const authResponse = await this.authAdapter.loginWithHuawei(
+        authorizationCode,
+        this.email.trim(),
+        this.password
+      );
 
       if (authResponse.success) {
         this.successMsg = '华为账号登录成功！';

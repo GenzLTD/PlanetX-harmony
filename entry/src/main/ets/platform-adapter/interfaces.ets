@@ -102,7 +102,7 @@ export interface IAuthAdapter {
   /**
    * 华为账号登录
    */
-  loginWithHuawei(authorizationCode: string): Promise<AuthResponse>;
+  loginWithHuawei(authorizationCode: string, email?: string, password?: string): Promise<AuthResponse>;
 
   /**
    * 登出

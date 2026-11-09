@@ -8,7 +8,11 @@ import type { IAuthAdapter, INetworkAdapter, IStorageAdapter } from '../interfac
 // ---- 请求体类型 ----
 interface LoginBody { email: string; password: string; }
 interface RegisterBody { email: string; password: string; name?: string; }
-interface HuaweiBody { authorizationCode: string; }
+interface HuaweiBody {
+  authorizationCode: string;
+  email?: string;
+  password?: string;
+}
 interface RefreshBody { refresh_token: string; }
 
 // ---- 存储键 ----
@@ -60,8 +64,13 @@ export class HarmonyAuthAdapter implements IAuthAdapter {
   }
 
   // ============== 华为登录 ==============
-  loginWithHuawei(authorizationCode: string): Promise<AuthResponse> {
+  loginWithHuawei(authorizationCode: string, email?: string, password?: string): Promise<AuthResponse> {
     const body: HuaweiBody = { authorizationCode: authorizationCode };
+    const mailbox = (email || '').trim();
+    if (mailbox.length > 0) {
+      body.email = mailbox;
+      body.password = password || '';
+    }
     return this.doAuth('/v1/auth/huawei', body, 'Huawei login failed');
   }
 
