@@ -1,8 +1,10 @@
 /**
- * PlanetX 星际人格测试页 — 品牌层对齐版
+ * 母舰中枢页（GamePage）
  *
- * UI 层替换为 Figma 情绪板组件（PlanetHero / OptionItem / QuizProgressBar / PrimaryCTA）
- * 业务逻辑（特质计数 / Top2 人格计算 / 后端同步）不变
+ * 职责：星际档案（人格 / XP / 舰队）+ 三个功能入口（星海答题 / 舰队 / 星域匹配）。
+ * ① 阶段人格测评的答题态仍留在本页（mode='quiz'）；答完 8 题后先把 mode 复位 'hub'，
+ * 再 pushUrl 到 pages/PersonalityResultPage —— 本页是路由栈里的 tab 根页，此处不能 replaceUrl。
+ * 结果 UI 已全部迁走，本页不再有任何结果展示。
  */
 import { router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
@@ -15,6 +17,8 @@ import { OptionItem } from '../components/OptionItem';
 import { QuizProgressBar } from '../components/QuizProgressBar';
 import { PrimaryCTA } from '../components/PrimaryCTA';
 import { AppTabBar } from '../components/AppTabBar';
+import { computePersonality, getPersonalityEmoji } from '../personality/personalityBank';
+import type { PersonalityResult } from '../personality/personalityBank';
 
 // ──── PlanetX 题库（与 shared-core/src/constants/quiz.ts 一致）────
 
@@ -28,14 +32,6 @@ interface QuizQuestion {
   /** 题目文本 */
   q: string;
   options: QuizOption[];
-}
-
-interface PersonalityResult {
-  name: string;
-  emoji: string;
-  tagline: string;
-  desc: string;
-  traits: string[];
 }
 
 // ──── 8 道测评题（单真源 · S0-3）────
@@ -115,105 +111,8 @@ const QUIZ_QUESTIONS: QuizQuestion[] = [
   },
 ];
 
-// ──── 人格映射表（与 shared-core/src/constants/personality.ts 一致）────
-
-const getPersonality = (key: string): PersonalityResult | undefined => {
-  if (key === 'creative_social') {
-    return {
-      name: '星云艺术家', emoji: '🎨',
-      tagline: '创造力 + 感染力 = 你的超能力',
-      desc: '你天生会讲故事。在团队里你是灵感的源头，你的想法总能点燃别人的热情。适合创意、内容、品牌向的工作。',
-      traits: ['创造力爆表', '社交引力', '直觉驱动'],
-    };
-  }
-  if (key === 'creative_thinker') {
-    return {
-      name: '黑洞程序员', emoji: '💻',
-      tagline: '思维深度穿透事件视界',
-      desc: '你对世界的理解超越表面。安静、深邃、逻辑严密。适合技术、研发、数据分析向的工作。',
-      traits: ['深度思考', '逻辑严谨', '独立作战'],
-    };
-  }
-  if (key === 'social_action') {
-    return {
-      name: '超新星领航员', emoji: '⭐',
-      tagline: '你的能量可以点亮整个星系',
-      desc: '你是人群中的太阳。行动力+社交力让你成为天然的Leader。适合管理、销售、创业向的工作。',
-      traits: ['天然领袖', '行动力MAX', '感染力强'],
-    };
-  }
-  if (key === 'social_supporter') {
-    return {
-      name: '双星星系守护者', emoji: '🌓',
-      tagline: '你的存在就是别人的安全感',
-      desc: '你是团队的粘合剂。善解人意、温暖可靠。适合HR、客服、教育、心理咨询向的工作。',
-      traits: ['共情力强', '可靠后盾', '温暖磁场'],
-    };
-  }
-  if (key === 'growth_balance') {
-    return {
-      name: '脉冲星修行者', emoji: '✨',
-      tagline: '持续进化，但从不透支自己',
-      desc: '你追求成长但不盲从。节奏感是你最强的武器。适合需要持续深耕的专业领域。',
-      traits: ['长期主义', '自我节奏', '持续进化'],
-    };
-  }
-  if (key === 'wanderer_balance') {
-    return {
-      name: '暗物质漫游者', emoji: '🌌',
-      tagline: '你的自由就是你的引力',
-      desc: '你不急着定义自己。在探索中你会找到属于自己的独特轨道。适合自由职业、跨界领域。',
-      traits: ['自由灵魂', '跨界思维', '不被定义'],
-    };
-  }
-  return undefined;
-};
-
-// 特质 fallback 映射
-const getFallbackPersonality = (trait: string): PersonalityResult => {
-  if (trait === 'creative' || trait === 'social') return getPersonality('creative_social')!;
-  if (trait === 'thinker') return getPersonality('creative_thinker')!;
-  if (trait === 'action') return getPersonality('social_action')!;
-  if (trait === 'growth') return getPersonality('growth_balance')!;
-  if (trait === 'wanderer') return getPersonality('wanderer_balance')!;
-  return getPersonality('creative_social')!; // default
-};
-
-// ──── 特质计数 + 人格计算（与 shared-core/src/utils/quiz.ts computePersonality 一致）────
-
-interface TraitCount {
-  key: string;
-  count: number;
-}
-
-/** 对 traitCounts 按计数降序排列，取 Top2 组合查找人格 */
-function computePersonality(traitCounts: Map<string, number>): PersonalityResult {
-  const entries: TraitCount[] = [];
-  traitCounts.forEach((count: number, key: string) => {
-    entries.push({ key, count });
-  });
-  // 冒泡排序（降序）
-  for (let i = 0; i < entries.length; i++) {
-    for (let j = i + 1; j < entries.length; j++) {
-      if (entries[j].count > entries[i].count) {
-        const tmp: TraitCount = entries[i];
-        entries[i] = entries[j];
-        entries[j] = tmp;
-      }
-    }
-  }
-  const topTwo: string[] = [];
-  for (let i = 0; i < Math.min(2, entries.length); i++) {
-    topTwo.push(entries[i].key);
-  }
-  const key: string = topTwo[0] + '_' + topTwo[1];
-  const result: PersonalityResult | undefined = getPersonality(key);
-  if (result !== undefined) {
-    return result;
-  }
-  return getFallbackPersonality(topTwo[0]);
-}
-
+// ──── 人格表 / 特质计算：已移至 personality/personalityBank.ets ────
+// 母舰页与结果页共用同一份，结果页按显示名查文案。
 // ──── 页面状态 ────
 
 @Entry
@@ -222,7 +121,7 @@ struct GamePage {
   // ── 适配器 / API ──
   private gameApi: GameApi | null = null;
 
-  // ── 页面模式：hub（母舰中枢）| quiz（人格测评）| result（测评结果）──
+  // ── 页面模式：hub（母舰中枢）| quiz（人格测评答题态，② 阶段将被抽成独立页）──
   @State mode: string = 'hub';
 
   // ── Hub：游戏档案（人格 + XP + 舰队）──
@@ -235,17 +134,9 @@ struct GamePage {
   @State currentQuestion: QuizQuestion = QUIZ_QUESTIONS[0];
   @State progress: boolean[] = new Array(QUIZ_QUESTIONS.length).fill(false);
   @State answered: boolean = false; // 当前题目是否已答（防止重复点击）
-  @State quizFinished: boolean = false;
 
   // ── 特质追踪 ──
   private traitCounts: Map<string, number> = new Map();
-
-  // ── 结果状态 ──
-  @State resultName: string = '';
-  @State resultEmoji: string = '';
-  @State resultTagline: string = '';
-  @State resultDesc: string = '';
-  @State resultTraits: string[] = [];
 
   // ── 加载状态 ──
   @State loading: boolean = false;
@@ -263,10 +154,23 @@ struct GamePage {
     }
     this.loadProfile();
 
-    // 从匹配页引导跳转：直接进入人格测评
+    // 从匹配页引导跳转：直接进入人格测评（② 拆页后连同 startQuiz 一并删除）
     const params = router.getParams() as Record<string, Object>;
     if (params && params['startQuiz'] === true) {
       this.mode = 'quiz';
+    }
+  }
+
+  /**
+   * 结果页「重新测试」返回本页时置了 px_personality_retake 标记：
+   * ① 阶段没有独立测评页，回到母舰后由这里接管，清进度并直接进答题态。
+   */
+  onPageShow(): void {
+    const retake: boolean = AppStorage.get<boolean>('px_personality_retake') ?? false;
+    if (retake) {
+      AppStorage.setOrCreate('px_personality_retake', false);
+      this.clearProgressKeys();
+      this.startPersonalityQuiz();
     }
   }
 
@@ -294,15 +198,15 @@ struct GamePage {
     this.currentQuestion = QUIZ_QUESTIONS[0];
     this.progress = new Array(QUIZ_QUESTIONS.length).fill(false);
     this.answered = false;
-    this.quizFinished = false;
     this.traitCounts = new Map();
     this.selectedIndex = -1;
     this.selectedTrait = '';
-    this.resultName = '';
-    this.resultEmoji = '';
-    this.resultTagline = '';
-    this.resultDesc = '';
-    this.resultTraits = [];
+  }
+
+  /** 清空断点续答键（键在 EntryAbility 用 PersistentStorage 挂载，② 起由测评页读写） */
+  private clearProgressKeys(): void {
+    AppStorage.setOrCreate('px_personality_step', 0);
+    AppStorage.setOrCreate('px_personality_counts', '{}');
   }
 
   // ── 答题处理（先选后点「下一题」，对齐元服务稿） ──
@@ -344,24 +248,42 @@ struct GamePage {
     }
   }
 
+  /**
+   * 答完 8 题：同步 → 任务奖励 → 清进度 → 复位 hub → pushUrl 压结果页。
+   *
+   * 顺序按 ADR 0001 ①：先让后端拿到 personality_type，再跳；
+   * 同步即使失败也要走 onDone —— 不能因为网络抖动把用户卡在最后一题。
+   */
   private finishQuiz(): void {
     const personality: PersonalityResult = computePersonality(this.traitCounts);
-    this.resultName = personality.name;
-    this.resultEmoji = personality.emoji;
-    this.resultTagline = personality.tagline;
-    this.resultDesc = personality.desc;
-    this.resultTraits = personality.traits;
-    this.quizFinished = true;
-    this.mode = 'result';
+    this.submitLoading = true;
+    this.syncPersonality(personality, () => {
+      this.submitLoading = false;
+      this.clearProgressKeys();
+      this.openResult(personality.name);
+    });
+  }
 
-    // 同步到后端
-    this.syncPersonality(personality);
+  /**
+   * 复位到 hub 后再压结果页。
+   *
+   * GamePage 是 router 栈里的 tab 根页（Index 与 AppTabBar 都用 replaceUrl 进来），
+   * 所以这里只能 pushUrl；压栈后本页仍在下面，不复位 mode 用户返回时就是半截答题界面。
+   */
+  private openResult(name: string): void {
+    this.resetQuiz();
+    this.mode = 'hub';
+    router.pushUrl({
+      url: 'pages/PersonalityResultPage',
+      params: { 'type': name, 'source': 'hub' }
+    });
   }
 
   // ── 后端同步 ──
 
-  private syncPersonality(p: PersonalityResult): void {
+  private syncPersonality(p: PersonalityResult, onDone: () => void): void {
     if (this.gameApi === null) {
+      onDone();
       return;
     }
     const payload: Record<string, Object> = {
@@ -380,8 +302,10 @@ struct GamePage {
       if (missionResp !== null && missionResp.success && missionResp.data) {
         promptAction.showToast({ message: `🎉 任务完成 +${missionResp.data.xp_earned} XP`, duration: 2000 });
       }
+      onDone();
     }).catch(() => {
       this.loadProfile();
+      onDone();
     });
   }
 
@@ -392,31 +316,40 @@ struct GamePage {
     this.loadProfile();
   }
 
-  // ── 分享文案（匹配小程序 getShareTextMini）──
-
-  private getShareText(): string {
-    return `🪐 我的星际人格是「${this.resultName}」！\n"${this.resultTagline}"\n\n👉 测测你的是什么星球身份？`;
-  }
-
-  private copyShareText(): void {
-    promptAction.showToast({ message: '已复制分享文案', duration: 1500 });
-  }
-
   // ── UI: 构建（浅色元服务风格） ──
 
   build() {
-    Column() {
-      if (this.mode === 'hub') {
-        this.buildHub()
-      } else if (this.quizFinished) {
-        this.buildResult()
-      } else {
-        this.buildQuiz()
+    Stack() {
+      Column() {
+        if (this.mode === 'hub') {
+          this.buildHub()
+        } else {
+          this.buildQuiz()
+        }
+      }
+      .width('100%')
+      .height('100%')
+      .backgroundColor(Colors.BgPage)
+
+      // 提交中：盖住最后一题，等同步落地再压结果页
+      if (this.submitLoading) {
+        Column() {
+          LoadingProgress()
+            .size({ width: 36, height: 36 })
+            .color(Colors.HarmonyBlue)
+          Text('正在生成你的星际人格…')
+            .fontSize(Typography.FontCaption)
+            .fontColor(Colors.TextTertiary)
+            .margin({ top: Spacing.SpaceSM })
+        }
+        .width('100%')
+        .height('100%')
+        .justifyContent(FlexAlign.Center)
+        .backgroundColor('#CCFFFFFF')
       }
     }
     .width('100%')
     .height('100%')
-    .backgroundColor(Colors.BgPage)
   }
 
   // ── 母舰中枢：档案卡 + 功能入口 ──
@@ -475,9 +408,9 @@ struct GamePage {
         .padding({ top: Spacing.SpaceXL, bottom: Spacing.SpaceXL })
         .alignItems(HorizontalAlign.Center)
       } else if (this.profile !== null && this.profile.personality_type.length > 0) {
-        // 已有人格：展示人格 + XP 等级
+        // 已有人格：展示人格 + XP 等级；整行可点进结果页
         Row() {
-          Text(this.getPersonalityEmoji(this.profile.personality_type))
+          Text(getPersonalityEmoji(this.profile.personality_type))
             .fontSize(44)
 
           Column() {
@@ -494,6 +427,17 @@ struct GamePage {
           .layoutWeight(1)
           .margin({ left: Spacing.SpaceMD })
 
+          Text('查看结果 ›')
+            .fontSize(Typography.FontCaption)
+            .fontColor(Colors.HarmonyBlue)
+        }
+        .width('100%')
+        .onClick(() => {
+          this.openResult(this.profile === null ? '' : this.profile.personality_type);
+        })
+
+        Row() {
+          Blank()
           Text('重新测试')
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.HarmonyBlue)
@@ -502,6 +446,7 @@ struct GamePage {
             })
         }
         .width('100%')
+        .margin({ top: Spacing.SpaceSM })
 
         // XP 进度条
         Column() {
@@ -626,29 +571,6 @@ struct GamePage {
   private startPersonalityQuiz(): void {
     this.resetQuiz();
     this.mode = 'quiz';
-  }
-
-  /** 人格类型 → emoji */
-  private getPersonalityEmoji(personalityType: string): string {
-    if (personalityType === '星云艺术家') {
-      return '🎨';
-    }
-    if (personalityType === '黑洞程序员') {
-      return '💻';
-    }
-    if (personalityType === '超新星领航员') {
-      return '⭐';
-    }
-    if (personalityType === '双星星系守护者') {
-      return '🌓';
-    }
-    if (personalityType === '脉冲星修行者') {
-      return '✨';
-    }
-    if (personalityType === '暗物质漫游者') {
-      return '🌌';
-    }
-    return '🪐';
   }
 
   /** 等级公式与后端一致：level = floor(sqrt(xp/100)) + 1 */
@@ -798,144 +720,5 @@ struct GamePage {
   private getOptionLabel(idx: number, text: string): string {
     const letters: string[] = ['A', 'B', 'C', 'D'];
     return (letters[idx] ?? '?') + ' ' + text;
-  }
-
-  // ── 结果界面（品牌色对齐版）──
-
-  @Builder
-  buildResult() {
-    Scroll() {
-      Column() {
-        Row() {
-          Text('← 返回')
-            .fontSize(Typography.FontBody)
-            .fontColor(Colors.TextSecondary)
-            .onClick((): void => {
-              this.goBack();
-            })
-        }
-        .width('100%')
-        .padding({ left: Spacing.SpaceMD })
-        .margin({ top: Spacing.SpaceMD, bottom: Spacing.SpaceML })
-
-        Column() {
-          Text(this.resultEmoji)
-            .fontSize(56)
-            .margin({ bottom: Spacing.SpaceMS })
-
-          Text(this.resultName)
-            .fontSize(Typography.FontDisplay)
-            .fontWeight(Typography.WeightBold)
-            .fontColor(Colors.TextPrimary)
-            .lineHeight(Typography.LineDisplay)
-            .margin({ bottom: Spacing.SpaceSM })
-
-          Text(this.resultTagline)
-            .fontSize(Typography.FontBody)
-            .fontColor(Colors.TextSecondary)
-            .lineHeight(Typography.LineBody)
-            .margin({ bottom: Spacing.SpaceLG })
-
-          Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Center }) {
-            ForEach(this.resultTraits, (tag: string) => {
-              Text(tag)
-                .fontSize(Typography.FontCaption)
-                .fontColor(Colors.Purple)
-                .backgroundColor(Colors.TagPurpleBg)
-                .borderRadius(Spacing.RadiusCapsule)
-                .padding({
-                  left: Spacing.SpaceMS,
-                  right: Spacing.SpaceMS,
-                  top: 5,
-                  bottom: 5
-                })
-                .margin({ left: 4, right: 4, bottom: 8 })
-            }, (tag: string): string => tag)
-          }
-          .width('100%')
-          .margin({ bottom: Spacing.SpaceLG })
-
-          Text(this.resultDesc)
-            .fontSize(Typography.FontBody)
-            .fontColor(Colors.TextSecondary)
-            .lineHeight(Typography.LineBody)
-            .margin({ bottom: Spacing.SpaceLG })
-
-          Column() {
-            Text(this.resultEmoji).fontSize(40).margin({ bottom: 4 })
-            Text(this.resultName)
-              .fontSize(Typography.FontSubtitle)
-              .fontWeight(Typography.WeightBold)
-              .fontColor(Colors.TextPrimary)
-              .margin({ bottom: 4 })
-            Text('PlanetX · 星际人格认证')
-              .fontSize(Typography.FontCaption)
-              .fontColor(Colors.TextTertiary)
-          }
-          .width('100%')
-          .backgroundColor(Colors.BgPage)
-          .borderRadius(Spacing.RadiusLG)
-          .padding({ top: Spacing.SpaceMD, bottom: Spacing.SpaceMD })
-          .margin({ bottom: Spacing.SpaceLG })
-
-          // 主按钮 — 鸿蒙蓝主 CTA
-          Button('复制分享文案')
-            .width('100%')
-            .height(Spacing.ButtonHeight)
-            .fontSize(Typography.FontTitle)
-            .fontWeight(Typography.WeightBold)
-            .fontColor(Colors.TextInverse)
-            .backgroundColor(Colors.HarmonyBlue)
-            .borderRadius(Spacing.RadiusCapsule)
-            .shadow({
-              radius: 10,
-              color: '#40007DFF',
-              offsetX: 0,
-              offsetY: 4
-            })
-            .margin({ bottom: Spacing.SpaceSM })
-            .onClick((): void => {
-              this.copyShareText();
-            })
-
-          Button('重新测试')
-            .width('100%')
-            .height(Spacing.ButtonHeight)
-            .fontSize(Typography.FontTitle)
-            .fontColor(Colors.HarmonyBlue)
-            .backgroundColor(Colors.BgPage)
-            .borderRadius(Spacing.RadiusCapsule)
-            .border({ width: 1.5, color: Colors.HarmonyBlue })
-            .onClick((): void => {
-              this.resetQuiz();
-            })
-        }
-        .width('100%')
-        .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD })
-        .padding({
-          top: Spacing.SpaceXL,
-          bottom: Spacing.SpaceLG,
-          left: Spacing.SpaceML,
-          right: Spacing.SpaceML
-        })
-        .backgroundColor(Colors.BgCard)
-        .borderRadius(Spacing.RadiusXL)
-        .shadow({
-          radius: 16,
-          color: '#0F182431',
-          offsetX: 0,
-          offsetY: 4
-        })
-
-        Text('数据可同步至 PlanetX 完整版')
-          .fontSize(Typography.FontSmall)
-          .fontColor(Colors.TextTertiary)
-          .margin({ top: Spacing.SpaceMD, bottom: Spacing.SpaceXL })
-      }
-      .width('100%')
-      .alignItems(HorizontalAlign.Center)
-    }
-    .width('100%')
-    .height('100%')
   }
 }

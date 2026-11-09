@@ -12,6 +12,7 @@
     "pages/AiChatPage",
     "pages/QuizGamePage",
     "pages/FleetPage",
-    "pages/MatchPage"
+    "pages/MatchPage",
+    "pages/PersonalityResultPage"
   ]
 }

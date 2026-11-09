@@ -1,6 +1,6 @@
 # ADR 0001：人格测评拆成可唤起的页，结果单独成页
 
-- 状态：已接受，尚未动代码
+- 状态：已接受；① 已实施（② ③ 待做）
 - 日期：2026-11-09
 - 范围：鸿蒙 `PlanetX-harmony` 为主；iOS `zervi-ios` 只补结果展示。两端统一的是「结果」这个产物，承载方式按平台各自来。
 - 决策顺序：① 结果页 → ② 测评页 → ③ 母舰瘦身
@@ -204,6 +204,25 @@ PersistentStorage.persistProp('px_personality_counts', '{}');
 **②** 从匹配进入测评，匹配页还在栈里，答完返回落回匹配且前置卡已刷新；答到一半杀掉进程，重开落在未完成的那一题，已计数保留；切走再回来不重置；选项跟着当前题走（对 `25f0c95` 做回归）；母舰、匹配、结果页三个入口都能唤起，`source` 正确。
 
 **③** `GamePage` 里搜不到 `QUIZ_QUESTIONS`、`mode`、`buildQuiz`、`buildResult`、`startQuiz`；头注描述的是母舰。
+
+## 实施记录（①）
+
+改动文件：
+
+| 文件 | 变化 |
+|---|---|
+| `pages/PersonalityResultPage.ets` | 新增，340 行。结果 UI 从 `buildResult` 迁入；`type`+`source` 参数；复制改真写剪贴板；主按钮按 `source` 定文案、动作 `router.back()`；`重新测试` 置 `px_personality_retake` 后 `back()` |
+| `personality/personalityBank.ets` | 新增。人格表 6 条 + `computePersonality` + `findPersonalityByName` + `getPersonalityEmoji` + `buildShareText`，母舰页与结果页共用 |
+| `pages/GamePage.ets` | 941 → 724 行。删 `buildResult`、5 个结果态、`getShareText`/`copyShareText`、`quizFinished`、本地人格表与 emoji 方法；`finishQuiz` 改为「同步 → 任务奖励 → 清进度 → 复位 hub → `pushUrl`」；新增 `onPageShow` 接 `px_personality_retake`；档案卡加「查看结果 ›」入口 |
+| `entryability/EntryAbility.ets` | `onCreate` 加两行 `PersistentStorage.persistProp`（`px_personality_step` / `px_personality_counts`） |
+| `resources/base/profile/main_pages.json` | 加 `pages/PersonalityResultPage` |
+
+两处与上文措辞的偏差，按实现修正：
+
+1. **人格表落在 `personality/personalityBank.ets`，不是等 ② 一起进 `quizBank.ets`。** 结果页要按显示名查文案，若把表留在 `GamePage` 就得从页面 import 页面，或复制出第 4 份；按「表 / 题库」拆两个文件更清楚。② 只需把 `QUIZ_QUESTIONS` 挪进 `quizBank.ets` 并 import 本文件的 `computePersonality`。
+2. **`syncPersonality` 改为带 `onDone` 回调，成功与失败都继续跳转。** 上文写「同步成功后再跳」，实现上若网络失败就把用户卡在最后一题；改为落地即跳，`submitLoading` 遮罩盖住等待过程。
+
+`GamePage` 行号已随 ① 变动，下方事实索引记录的是 ① 之前的位置，仅作为决策依据留档。
 
 ## 附：事实索引
 

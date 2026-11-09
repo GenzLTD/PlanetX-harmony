@@ -10,6 +10,10 @@ export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onCreate');
 
+    // 人格测评断点续答：AppStorage 随进程结束清空，这里挂到 PersistentStorage 上
+    PersistentStorage.persistProp('px_personality_step', 0);
+    PersistentStorage.persistProp('px_personality_counts', '{}');
+
     // 初始化平台适配器，传入海外生产环境 baseUrl
     PlatformAdapterFactory.initialize(this.context, DEFAULT_CONFIG.baseUrl).then(() => {
       hilog.info(DOMAIN, 'testTag', '%{public}s', 'Platform adapters initialized');
