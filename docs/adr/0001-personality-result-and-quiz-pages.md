@@ -92,7 +92,7 @@
 | `fleet` | 回到舰队 |
 | `hub`、`retake` | 回到母舰 |
 
-**「重新测试」在 ① 阶段**：`router.back()` 回母舰，同时置 `AppStorage.px_personality_retake = true`；`GamePage.onPageShow` 读到该标记就清空进度并走现有 `startPersonalityQuiz()`，然后清标记。这样 ① 不新增路由跳转，按钮语义也不丢。② 之后改为 `replaceUrl` 到测评页、`source=retake`。
+**「重新测试」在 ① 阶段**：`router.back()` 回母舰，同时置 `AppStorage.px_personality_retake = true`；`GamePage.onPageShow` 读到该标记就清空进度并走现有 `startPersonalityQuiz()`，然后清标记。这样 ① 不新增路由跳转，按钮语义也不丢。② 之后改为 `replaceUrl` 到测评页，并沿用进入结果页时的 `source`（`hub` / `match` / `fleet`）。不要改写成 `retake`，否则按钮写成「回到母舰」，`back()` 却回到匹配或舰队。
 
 **这一步要删掉 `GamePage` 的结果态**：`buildResult`、`resultName/Emoji/Tagline/Desc/Traits` 以及只为它服务的状态一并移除。`GamePage` 不再有任何结果 UI。
 
@@ -112,7 +112,7 @@
 |---|---|---|
 | 母舰 CTA、档案卡「重新测试」 | `mode = 'quiz'` | `pushUrl`，`source=hub` |
 | `MatchPage.ets:110`、`:262` | `replaceUrl` + `startQuiz` | `pushUrl`，`source=match` |
-| 结果页「重新测试」 | 见 ① 的 back+flag | `replaceUrl` 到测评页，`source=retake` |
+| 结果页「重新测试」 | 见 ① 的 back+flag | `replaceUrl` 到测评页，沿用当前 `source` |
 | 舰队（尚未接入） | — | 同一契约，`source=fleet` |
 
 `GamePage` 的 `startQuiz` 参数与 `aboutToAppear` 里那段读取一并删除。
@@ -233,11 +233,17 @@ PersistentStorage.persistProp('px_personality_counts', '{}');
 | `personality/quizBank.ets` | 新增。8 题从 `GamePage` 原样迁入。人格表仍在 `personalityBank.ets`，本页 `computePersonality` 从那里引 |
 | `pages/PersonalityQuizPage.ets` | 新增。只持有题号、选中下标、特质计数；选项直连当前题。进度用已挂上的 `px_personality_step` / `px_personality_counts`。`step` 越界或计数 JSON 解析失败时两个键一起重置。不存 `selectedIndex`。答完：同步 → 任务奖励 → 清进度 → `replaceUrl` 到结果页，并带上进入时的 `source`。同步失败也跳转，与 ① 一致，同时清进度，避免已算完的题再被续答 |
 | `pages/GamePage.ets` | 只留档案卡、三个入口、人格摘要。删 `mode`、`buildQuiz`、`startQuiz`。空档案「开始测评」`pushUrl` 且不清理进度；档案卡「重新测试」先清进度再 `pushUrl`，`source=hub`。`onPageShow` 刷新档案，从结果页回来看得到新人格。头注改为母舰页 |
-| `pages/PersonalityResultPage.ets` | 「重新测试」改为清进度后 `replaceUrl` 到测评页，`source=retake`。不再写 `px_personality_retake` |
+| `pages/PersonalityResultPage.ets` | 「重新测试」清进度后 `replaceUrl` 到测评页，`source` 沿用进入结果页时的调用方（hub / match / fleet），不再写成 `retake`。不再写 `px_personality_retake` |
 | `pages/MatchPage.ets` | 两处唤测评改为 `pushUrl`，`source=match`。`loadGuard()` 改到 `onPageShow`，从测评返回会刷新前置卡 |
 | `main_pages.json` | 加 `pages/PersonalityQuizPage` |
 
 舰队入口仍未接。`source=fleet` 测评页已认，等舰队页接上同一契约。
+
+## 实施记录（iOS 结果）
+
+`HubView` 的 sheet 在第 8 题后先展示 emoji、名字、标语、特质、描述和复制，不再答完即关。复制和「发送星际信号」都用 `PlanetQuiz.shareText`，与鸿蒙 `buildShareText` 同一句、同一 emoji。用户关闭 sheet 之后才写档案并切到档案分段。
+
+小程序结果页本来就有这套展示。`hydratePersonality` 改为六种显示名只查本地表：iOS 的残缺 JSON 和鸿蒙的「标语 | 描述」都不再覆盖特质和描述。四字母试用仍读本端 JSON。复制文案与两端同一句，末尾另附邀请路径；好友卡片和朋友圈标题都用「名字 + 标语」。
 
 ## 附：事实索引
 

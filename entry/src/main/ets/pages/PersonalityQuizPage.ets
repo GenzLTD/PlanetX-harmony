@@ -1,7 +1,7 @@
 /**
  * 星际人格测评页（ADR 0001 ②）
  *
- * 参数 source：hub | match | fleet | retake。答完 replaceUrl 到结果页，栈上不留本页。
+ * 参数 source：hub | match | fleet（retake 仅兼容旧页）。答完 replaceUrl 到结果页并原样带回 source，栈上不留本页。
  * 进度挂在 EntryAbility 已 persist 的两个键上，杀进程后续答；不存 selectedIndex。
  * 不放 AppTabBar。
  */

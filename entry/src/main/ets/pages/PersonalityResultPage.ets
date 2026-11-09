@@ -4,7 +4,8 @@
  * 参数：
  *   type   人格显示名（星云艺术家 / 黑洞程序员 / 超新星领航员 / 双星星系守护者 / 脉冲星修行者 / 暗物质漫游者）
  *          未传时回落到 GET /v1/game/profile 的 personality_type
- *   source 调用方：hub | match | fleet | retake，决定主按钮文案
+ *   source 调用方：hub | match | fleet。重测沿用这个值，返回按钮才和栈下的页面一致。
+ *          retake 只兼容旧页，按钮仍写「回到母舰」。
  *
  * 文案按显示名查 personality/personalityBank，不解析 personality_detail
  * （鸿蒙存 `tagline | desc` 拼接串，iOS 存 JSON，两端格式不同）。
@@ -128,14 +129,25 @@ struct PersonalityResultPage {
     return '回到母舰';
   }
 
-  /** 重新测试：换掉本页进入测评，source=retake。进度清空，调用方留在栈下。 */
+  /**
+   * 重新测试：换掉本页进入测评，进度清空，调用方留在栈下。
+   * source 沿用进入本页时的调用方。写成 retake 会让按钮变成「回到母舰」，
+   * back() 却回到匹配或舰队。
+   */
   private retake(): void {
     AppStorage.setOrCreate('px_personality_step', 0);
     AppStorage.setOrCreate('px_personality_counts', '{}');
     router.replaceUrl({
       url: 'pages/PersonalityQuizPage',
-      params: { 'source': 'retake' }
+      params: { 'source': this.callerSource() }
     });
+  }
+
+  private callerSource(): string {
+    if (this.source === 'match' || this.source === 'fleet' || this.source === 'hub') {
+      return this.source;
+    }
+    return 'hub';
   }
 
   build() {
