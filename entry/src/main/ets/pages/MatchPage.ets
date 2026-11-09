@@ -42,8 +42,12 @@ struct MatchPage {
     } catch (_) {
       // 离线模式
     }
-    this.loadGuard();
     this.loadConsensus();
+  }
+
+  /** 从测评返回时 aboutToAppear 不会重跑，前置卡要在这里刷新 */
+  onPageShow(): void {
+    this.loadGuard();
   }
 
   /** 加载前置档案：人格 / 舰队 / 是否已完成 match 任务 */
@@ -107,7 +111,7 @@ struct MatchPage {
   private handleMatchError(code: string, fallbackMsg: string): void {
     if (code === 'personality_required') {
       promptAction.showToast({ message: '请先完成星际人格测评' });
-      router.replaceUrl({ url: 'pages/GamePage', params: { 'startQuiz': true } });
+      router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
       return;
     }
     if (code === 'fleet_required') {
@@ -259,7 +263,7 @@ struct MatchPage {
       // 前置：人格
       if (this.profile !== null && this.profile.personality_type.length === 0) {
         this.buildGuardCard('🪐', '先完成星际人格测评', '匹配以人格互补为规则，先觉醒你的星球身份', '去测评', () => {
-          router.replaceUrl({ url: 'pages/GamePage', params: { 'startQuiz': true } });
+          router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
         })
       } else if (this.profile !== null && this.profile.fleet === null) {
         // 前置：舰队

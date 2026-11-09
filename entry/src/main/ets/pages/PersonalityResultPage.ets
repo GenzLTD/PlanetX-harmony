@@ -128,10 +128,14 @@ struct PersonalityResultPage {
     return '回到母舰';
   }
 
-  /** 重新测试：① 阶段不新增路由，回母舰后由 GamePage.onPageShow 接管 */
+  /** 重新测试：换掉本页进入测评，source=retake。进度清空，调用方留在栈下。 */
   private retake(): void {
-    AppStorage.setOrCreate('px_personality_retake', true);
-    router.back();
+    AppStorage.setOrCreate('px_personality_step', 0);
+    AppStorage.setOrCreate('px_personality_counts', '{}');
+    router.replaceUrl({
+      url: 'pages/PersonalityQuizPage',
+      params: { 'source': 'retake' }
+    });
   }
 
   build() {

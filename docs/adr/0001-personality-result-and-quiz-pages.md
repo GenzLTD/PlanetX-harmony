@@ -1,6 +1,6 @@
 # ADR 0001：人格测评拆成可唤起的页，结果单独成页
 
-- 状态：已接受；① 已实施（② ③ 待做）
+- 状态：已接受；①②③ 已实施
 - 日期：2026-11-09
 - 范围：鸿蒙 `PlanetX-harmony` 为主；iOS `zervi-ios` 只补结果展示。两端统一的是「结果」这个产物，承载方式按平台各自来。
 - 决策顺序：① 结果页 → ② 测评页 → ③ 母舰瘦身
@@ -223,6 +223,21 @@ PersistentStorage.persistProp('px_personality_counts', '{}');
 2. **`syncPersonality` 改为带 `onDone` 回调，成功与失败都继续跳转。** 上文写「同步成功后再跳」，实现上若网络失败就把用户卡在最后一题；改为落地即跳，`submitLoading` 遮罩盖住等待过程。
 
 `GamePage` 行号已随 ① 变动，下方事实索引记录的是 ① 之前的位置，仅作为决策依据留档。
+
+## 实施记录（②③）
+
+② 把测评抽成独立页，③ 的母舰删除跟着做完：答题态已经没有留下的理由，`mode` 再留着就是第二套测评。
+
+| 文件 | 变化 |
+|---|---|
+| `personality/quizBank.ets` | 新增。8 题从 `GamePage` 原样迁入。人格表仍在 `personalityBank.ets`，本页 `computePersonality` 从那里引 |
+| `pages/PersonalityQuizPage.ets` | 新增。只持有题号、选中下标、特质计数；选项直连当前题。进度用已挂上的 `px_personality_step` / `px_personality_counts`。`step` 越界或计数 JSON 解析失败时两个键一起重置。不存 `selectedIndex`。答完：同步 → 任务奖励 → 清进度 → `replaceUrl` 到结果页，并带上进入时的 `source`。同步失败也跳转，与 ① 一致，同时清进度，避免已算完的题再被续答 |
+| `pages/GamePage.ets` | 只留档案卡、三个入口、人格摘要。删 `mode`、`buildQuiz`、`startQuiz`。空档案「开始测评」`pushUrl` 且不清理进度；档案卡「重新测试」先清进度再 `pushUrl`，`source=hub`。`onPageShow` 刷新档案，从结果页回来看得到新人格。头注改为母舰页 |
+| `pages/PersonalityResultPage.ets` | 「重新测试」改为清进度后 `replaceUrl` 到测评页，`source=retake`。不再写 `px_personality_retake` |
+| `pages/MatchPage.ets` | 两处唤测评改为 `pushUrl`，`source=match`。`loadGuard()` 改到 `onPageShow`，从测评返回会刷新前置卡 |
+| `main_pages.json` | 加 `pages/PersonalityQuizPage` |
+
+舰队入口仍未接。`source=fleet` 测评页已认，等舰队页接上同一契约。
 
 ## 附：事实索引
 

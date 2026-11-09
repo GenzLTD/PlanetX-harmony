@@ -13,6 +13,7 @@
     "pages/QuizGamePage",
     "pages/FleetPage",
     "pages/MatchPage",
-    "pages/PersonalityResultPage"
+    "pages/PersonalityResultPage",
+    "pages/PersonalityQuizPage"
   ]
 }
