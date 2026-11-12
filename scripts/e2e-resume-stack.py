@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""简历栈可复跑 e2e（e2e-resume-upload 与 .tmp-pg 冒烟合并）。
+
+其他机器对着栈主机网关跑，不要改默认 baseUrl：
+
+    GATEWAY=http://<栈主机IP>:3333 python3 scripts/e2e-resume-stack.py
+
+默认网关是 http://127.0.0.1:3333，账号是名册 beta_supporter（日配额不封顶）。
+beta_free 的简历解析一天只有 3 次，不要用它复测。
+检查：登录、consent、模板、屏蔽词、文本 parse/ingest、列表、详情、权限、
+职位匹配、multipart 上传、列表 +1、PDF 返回 convert_failed。
+栈主机上若能连本机 genzltd，再核对 resume_parse 日配额 +1（其余机器自动跳过）。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+GATEWAY = os.environ.get("GATEWAY", "http://127.0.0.1:3333").rstrip("/")
+EMAIL = os.environ.get("E2E_EMAIL", "beta_supporter@looma.test")
+PASSWORD = os.environ.get("E2E_PASSWORD", "looma123")
+USER_ID = os.environ.get("E2E_USER_ID", "00000000-0000-4000-8000-000000000002")
+SAMPLE = (
+    "张三\n高级前端工程师\n5年经验\n技能：TypeScript、React、小程序\n"
+    "教育：某某大学 计算机\n工作：某某科技 前端开发 2020-2025\n"
+    "项目：PlanetX 本机联调验证"
+)
+
+_no_proxy = os.environ.get("NO_PROXY", os.environ.get("no_proxy", ""))
+_gateway_host = urllib.parse.urlparse(GATEWAY).hostname or ""
+if _gateway_host and _gateway_host not in [h.strip() for h in _no_proxy.split(",") if h.strip()]:
+    os.environ["NO_PROXY"] = (_no_proxy + "," if _no_proxy else "") + _gateway_host
+
+failures = 0
+
+
+def say(ok: bool, message: str) -> None:
+    global failures
+    if not ok:
+        failures += 1
+    print(("ok  " if ok else "FAIL") + " " + message)
+
+
+def request(method: str, path: str, token: str | None = None, body: bytes | None = None,
+            content_type: str | None = None) -> tuple[int, bytes]:
+    headers = {}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    if content_type:
+        headers["Content-Type"] = content_type
+    req = urllib.request.Request(
+        GATEWAY + path, data=body, headers=headers, method=method
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as err:
+        return err.code, err.read()
+
+
+def json_request(method: str, path: str, token: str | None = None,
+                 payload: dict | None = None) -> tuple[int, object]:
+    body = None
+    content_type = None
+    if payload is not None:
+        body = json.dumps(payload, ensure_ascii=False).encode()
+        content_type = "application/json"
+    status, raw = request(method, path, token=token, body=body, content_type=content_type)
+    data = None
+    if raw:
+        try:
+            data = json.loads(raw)
+        except ValueError:
+            data = None
+    return status, data
+
+
+def multipart(filename: str, content: bytes, mime: str) -> tuple[str, bytes]:
+    boundary = "----harmony-e2e-" + uuid.uuid4().hex
+    body = (
+        f"--{boundary}\r\n"
+        f'Content-Disposition: form-data; name="file"; filename="{filename}"\r\n'
+        f"Content-Type: {mime}\r\n\r\n"
+    ).encode() + content + f"\r\n--{boundary}--\r\n".encode()
+    return f"multipart/form-data; boundary={boundary}", body
+
+
+def quota_used(user_id: str) -> int | None:
+    sql = (
+        "SELECT COALESCE(used,0) FROM quota_records "
+        "WHERE user_id = '%s' AND resource = 'resume_parse' AND date = to_char(CURRENT_DATE, 'YYYY-MM-DD');"
+        % user_id
+    )
+    env = os.environ.copy()
+    env.setdefault("PGPASSWORD", "postgres")
+    try:
+        out = subprocess.check_output(
+            ["psql", "-h", "127.0.0.1", "-U", "postgres", "-d", "genzltd", "-At", "-c", sql],
+            env=env,
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    text = out.decode().strip()
+    if not text:
+        return 0
+    try:
+        return int(text.splitlines()[0])
+    except ValueError:
+        return None
+
+
+def main() -> int:
+    print(f"gateway {GATEWAY}")
+
+    status, login = json_request(
+        "POST",
+        "/v1/auth/login",
+        payload={"email": EMAIL, "password": PASSWORD},
+    )
+    login = login if isinstance(login, dict) else {}
+    user = login.get("user") or {}
+    token = login.get("access_token")
+    say(status == 200 and bool(token) and user.get("id") == USER_ID,
+        f"login {EMAIL} -> {user.get('id')}")
+    if not token:
+        print(f"{failures or 1} failed")
+        return 1
+
+    status, _ = json_request(
+        "POST", "/v1/compliance/consent/grant",
+        token=token, payload={"scope": "jobseeker_core"},
+    )
+    say(status == 200, f"consent grant -> {status}")
+
+    status, _ = json_request("GET", "/v1/resume/templates", token=token)
+    say(status == 200, f"templates -> {status}")
+
+    status, _ = json_request("GET", "/v1/resume/blacklist", token=token)
+    say(status == 200, f"blacklist -> {status}")
+
+    status, parsed = json_request("POST", "/v1/resume/parse", token=token,
+                                  payload={"text": SAMPLE})
+    say(status == 200, f"parse -> {status}")
+    extracted = parsed.get("extracted") if isinstance(parsed, dict) else None
+
+    ingest_payload = {"markdown": SAMPLE, "filename": "e2e.md"}
+    if isinstance(extracted, dict) and extracted:
+        ingest_payload["extracted"] = extracted
+    status, ingested = json_request("POST", "/v1/resume/ingest", token=token,
+                                    payload=ingest_payload)
+    ingested = ingested if isinstance(ingested, dict) else {}
+    text_id = str(ingested.get("resume_id") or "")
+    say(status == 200 and text_id != "", f"ingest -> {status} id={text_id}")
+
+    status, listed = json_request("GET", "/v1/resume/list", token=token)
+    listed = listed if isinstance(listed, dict) else {}
+    total_before_upload = listed.get("total")
+    ids = [str(item.get("id")) for item in listed.get("resumes") or []]
+    say(status == 200 and isinstance(total_before_upload, int),
+        f"list before upload total={total_before_upload}")
+    if text_id:
+        say(text_id in ids, f"list contains ingest id {text_id}")
+
+    if text_id:
+        status, _ = json_request("GET", f"/v1/resume/{text_id}", token=token)
+        say(status == 200, f"detail {text_id} -> {status}")
+        status, _ = json_request("GET", f"/v1/resume/{text_id}/permission", token=token)
+        say(status == 200, f"permission get -> {status}")
+        status, _ = json_request(
+            "PUT", f"/v1/resume/{text_id}/permission", token=token,
+            payload={"visibility": "private", "grants": []},
+        )
+        say(status == 200, f"permission put -> {status}")
+
+    status, _ = json_request("POST", "/v1/jobs/match", token=token,
+                             payload={"resume_text": SAMPLE})
+    say(200 <= status < 300, f"jobs match -> {status}")
+
+    used_before = quota_used(USER_ID)
+    filename = f"harmony-e2e-{uuid.uuid4().hex[:8]}.txt"
+    content_type, body = multipart(
+        filename,
+        "姓名: 鸿蒙联调\n技能: Rust\n".encode(),
+        "text/plain",
+    )
+    status, raw = request("POST", "/v1/resume/upload", token=token, body=body,
+                          content_type=content_type)
+    uploaded = json.loads(raw) if raw else {}
+    upload_id = str(uploaded.get("resume_id") or "")
+    upload_status = uploaded.get("status")
+    say(
+        status == 200 and upload_id != "" and upload_status in ("complete", "partial"),
+        f"upload {filename} -> {status} id={upload_id} status={upload_status}",
+    )
+    say(
+        upload_status != "complete" or isinstance(uploaded.get("extracted"), dict),
+        "llm extracted object when status=complete",
+    )
+
+    status, after = json_request("GET", "/v1/resume/list", token=token)
+    after = after if isinstance(after, dict) else {}
+    ids = [str(item.get("id")) for item in after.get("resumes") or []]
+    say(
+        isinstance(total_before_upload, int)
+        and after.get("total") == total_before_upload + 1
+        and upload_id in ids,
+        f"list after upload total={after.get('total')} contains {upload_id}",
+    )
+
+    content_type, body = multipart("not-a-resume.pdf", b"%PDF-1.4\n", "application/pdf")
+    status, raw = request("POST", "/v1/resume/upload", token=token, body=body,
+                          content_type=content_type)
+    rejected = json.loads(raw) if raw else {}
+    say(
+        status == 422 and rejected.get("error") == "convert_failed",
+        f"pdf rejected {status} {rejected.get('error')}",
+    )
+
+    used_after = quota_used(USER_ID)
+    if used_before is None or used_after is None:
+        print("skip quota row (this machine cannot read genzltd.quota_records)")
+    else:
+        say(used_after == used_before + 1, f"resume_parse quota {used_before} -> {used_after}")
+
+    if failures:
+        print(f"{failures} failed")
+        return 1
+    print("resume stack e2e passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
