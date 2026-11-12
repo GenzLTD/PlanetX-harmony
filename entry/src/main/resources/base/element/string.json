@@ -2,11 +2,11 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "PlanetX 元服务 — 3 分钟星际人格测试，解锁职场潜能"
+      "value": "PlanetX — 3 分钟星际人格测试，解锁职场潜能"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "无需安装，即用即走。完成星际人格测试，数据可同步至 PlanetX 完整版。"
+      "value": "完成星际人格测试，探索你的职场性格与求职方向。"
     },
     {
       "name": "EntryAbility_label",

@@ -113,7 +113,7 @@ struct ServiceEntryPage {
         // 第一行：元服务徽章 + 头像堆叠
         Row() {
           Badge({
-            value: '元服务',
+            value: '职业测评',
             style: {
               badgeColor: BluePrimary,
               badgeSize: 14,
@@ -182,12 +182,12 @@ struct ServiceEntryPage {
         .fontSize(14)
         .fontColor(BluePrimary)
 
-      Text('即用即走')
+      Text('3 分钟出结果')
         .fontSize(12)
         .fontColor(BluePrimary)
         .margin({ left: 4 })
 
-      Text('· 无需下载安装 · 数据安全加密')
+      Text('· 数据安全加密 · 云端同步')
         .fontSize(12)
         .fontColor(TextTertiary)
         .margin({ left: 8 })

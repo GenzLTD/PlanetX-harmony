@@ -14,6 +14,9 @@ export default class EntryAbility extends UIAbility {
     PersistentStorage.persistProp('px_personality_step', 0);
     PersistentStorage.persistProp('px_personality_counts', '{}');
 
+    // 首启隐私门：隐私政策同意状态持久化，未同意前应用不发任何网络请求
+    PersistentStorage.persistProp('px_privacy_agreed', false);
+
     // 初始化平台适配器，传入海外生产环境 baseUrl
     PlatformAdapterFactory.initialize(this.context, DEFAULT_CONFIG.baseUrl).then(() => {
       hilog.info(DOMAIN, 'testTag', '%{public}s', 'Platform adapters initialized');

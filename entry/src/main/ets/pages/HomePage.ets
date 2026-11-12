@@ -128,7 +128,7 @@ struct HomePage {
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
 
-        Text('元服务')
+        Text('职场测评')
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.Brand)
           .backgroundColor(Colors.TagBrandBg)
