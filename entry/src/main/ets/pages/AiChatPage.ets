@@ -1,8 +1,9 @@
 /**
  * AI 助手对话页 — HarmonyOS 对齐
  *
- * 对接后端端点:
- *   POST /v1/ask  → { answer, intent, intent_confidence, sources }
+ * 对接后端端点（Tatha 中央大脑契约）:
+ *   POST /v1/ask  → { intent, result: { message, ... }, suggestions }
+ *   429 配额超限  → { detail: { code: "quota_exceeded", message } }
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.6 规范实现
  */
@@ -30,14 +31,17 @@ interface ChatSource {
 }
 
 interface AskRequest {
-  query: string;
+  message: string;
+}
+
+interface AskResult {
+  message?: string;
 }
 
 interface AskResponse {
-  answer: string;
   intent: string;
-  intent_confidence: number;
-  sources: ChatSource[];
+  result?: AskResult;
+  suggestions?: string[];
 }
 
 @Entry
@@ -52,6 +56,7 @@ struct AiChatPage {
 
   private networkAdapter: INetworkAdapter | null = null;
   private authAdapter: IAuthAdapter | null = null;
+  private listScroller: Scroller = new Scroller();
 
   // ── 欢迎消息 ──
 
@@ -95,6 +100,7 @@ struct AiChatPage {
     this.messages = [...this.messages, { role: 'user', content: text }];
     this.inputText = '';
     this.isSending = true;
+    this.scrollChatToBottom();
 
     if (Config.hasApiKey) {
       // 流式模式：DeepSeek SSE 直连，逐字输出
@@ -136,7 +142,7 @@ struct AiChatPage {
     this.messages = [...this.messages, placeHolder];
 
     try {
-      const body: AskRequest = { query: text };
+      const body: AskRequest = { message: text };
       let resp: ApiResponse<AskResponse> =
         await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
 
@@ -153,25 +159,21 @@ struct AiChatPage {
       }
 
       if (resp.success && resp.data) {
-        // 替换占位消息
+        // 替换占位消息（Tatha 契约：回复文案在 result.message，降级用 suggestions）
         const newMsgs: ChatMessage[] = [...this.messages];
         newMsgs[newMsgs.length - 1] = {
           role: 'assistant',
-          content: resp.data.answer || '（无回答）',
+          content: this.buildReplyText(resp.data),
           intent: resp.data.intent,
-          sources: resp.data.sources,
         };
         this.messages = newMsgs;
-
-        // 检查配额
-        if (resp.data.intent === 'quota_exceeded') {
-          this.quotaRemaining = false;
-        }
+        this.scrollChatToBottom();
       } else {
         // 错误处理
         const errMsg: string = resp.error?.message || '请求失败，请重试';
         this.replaceLastAssistant(`❌ ${errMsg}`);
 
+        // Tatha 配额超限：429 {detail: {code: "quota_exceeded"}}
         if (resp.error?.code === 'quota_exceeded') {
           this.quotaRemaining = false;
         }
@@ -179,6 +181,21 @@ struct AiChatPage {
     } catch (_) {
       this.replaceLastAssistant('❌ 网络错误，请检查连接后重试');
     }
+  }
+
+  /**
+   * 从 Tatha AskResponse 提取展示文案。
+   * 优先 result.message；缺失时降级 suggestions；最终兜底「（无回答）」。
+   */
+  buildReplyText(data: AskResponse): string {
+    const msg: string | undefined = data.result?.message;
+    if (msg !== undefined && msg.length > 0) {
+      return msg;
+    }
+    if (data.suggestions !== undefined && data.suggestions.length > 0) {
+      return data.suggestions.join('\n');
+    }
+    return '（无回答）';
   }
 
   /**
@@ -208,6 +225,15 @@ struct AiChatPage {
 
   // ── 流式消息更新 ──
 
+  /**
+   * 消息列表滚动到底部（延迟到布局刷新后执行，确保滚到新增内容）。
+   */
+  scrollChatToBottom(): void {
+    setTimeout(() => {
+      this.listScroller.scrollEdge(Edge.Bottom);
+    }, 50);
+  }
+
   appendAssistantToken(token: string): void {
     if (this.messages.length === 0) {
       return;
@@ -225,6 +251,7 @@ struct AiChatPage {
     const newMsgs: ChatMessage[] = [...this.messages];
     newMsgs[newMsgs.length - 1] = { role: 'assistant', content: content };
     this.messages = newMsgs;
+    this.scrollChatToBottom();
   }
 
   // ── 导航 ──
@@ -292,7 +319,7 @@ struct AiChatPage {
 
   @Builder
   buildMessageList() {
-    List() {
+    List({ scroller: this.listScroller }) {
       ForEach(this.messages, (msg: ChatMessage, index: number) => {
         ListItem() {
           Column() {
