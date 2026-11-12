@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""简历栈可复跑 e2e（e2e-resume-upload 与 .tmp-pg 冒烟合并）。
+"""简历栈可复跑 e2e（e2e-resume-upload 与 .tmp-pg 冒烟合并）+ 106 现网只读巡检。
 
-其他机器对着栈主机网关跑，不要改默认 baseUrl：
+全栈模式（栈主机网关，写库）：
 
     GATEWAY=http://<栈主机IP>:3333 python3 scripts/e2e-resume-stack.py
 
@@ -10,6 +10,15 @@ beta_free 的简历解析一天只有 3 次，不要用它复测。
 检查：登录、consent、模板、屏蔽词、文本 parse/ingest、列表、详情、权限、
 职位匹配、multipart 上传、列表 +1、PDF 返回 convert_failed。
 栈主机上若能连本机 genzltd，再核对 resume_parse 日配额 +1（其余机器自动跳过）。
+
+只读巡检模式（106 腾讯云 looma 现网，不写任何数据）：
+
+    GATEWAY=http://106.52.73.17 CANARY_PASSWORD=<cloudtest 密码> \
+        python3 scripts/e2e-resume-stack.py --readonly
+
+检查：/health（deploy_track=looma、tip=deploy_tip、锁 62cfa101… 无漂移，
+升级后改 EXPECTED_TIP）、微信假 code 必须 400 wechat_error（不允许 dev mode 放行）、
+cloudtest 账本登录、Fleet106、5 职位。cloudtest 密码不进仓库，经 CANARY_PASSWORD 传入。
 """
 
 from __future__ import annotations
@@ -32,6 +41,14 @@ SAMPLE = (
     "教育：某某大学 计算机\n工作：某某科技 前端开发 2020-2025\n"
     "项目：PlanetX 本机联调验证"
 )
+
+READONLY = "--readonly" in sys.argv[1:] or os.environ.get("READONLY", "") not in ("", "0")
+EXPECTED_TIP = os.environ.get("EXPECTED_TIP", "62cfa10118513d4c9819e7d198cb360d5999595d")
+CANARY_EMAIL = os.environ.get("CANARY_EMAIL", "cloudtest@szbolent.com")
+CANARY_PASSWORD = os.environ.get("CANARY_PASSWORD", "")
+CANARY_FLEET = os.environ.get("CANARY_FLEET", "Fleet106")
+FAKE_WX_CODE = os.environ.get("FAKE_WX_CODE", "e2e-readonly-fake-code")
+JOBS_EXPECTED = int(os.environ.get("JOBS_EXPECTED", "5"))
 
 _no_proxy = os.environ.get("NO_PROXY", os.environ.get("no_proxy", ""))
 _gateway_host = urllib.parse.urlparse(GATEWAY).hostname or ""
@@ -116,6 +133,72 @@ def quota_used(user_id: str) -> int | None:
         return int(text.splitlines()[0])
     except ValueError:
         return None
+
+
+def readonly_main() -> int:
+    print(f"gateway {GATEWAY} (readonly)")
+    if not CANARY_PASSWORD:
+        print("FAIL 需要 CANARY_PASSWORD（106 cloudtest 账号密码，不进仓库）")
+        return 1
+
+    status, health = json_request("GET", "/health")
+    health = health if isinstance(health, dict) else {}
+    tip = health.get("git_commit")
+    say(
+        status == 200 and health.get("status") == "ok"
+        and health.get("service") == "looma-backend",
+        f"health -> {status} service={health.get('service')}",
+    )
+    say(
+        health.get("deploy_track") == "looma"
+        and health.get("looma_sha_kind") == "deploy_tip"
+        and tip == health.get("looma_sha"),
+        f"deploy_track={health.get('deploy_track')} "
+        f"tip={str(tip)[:12]} kind={health.get('looma_sha_kind')}",
+    )
+    say(tip == EXPECTED_TIP, f"tip 钉版 {EXPECTED_TIP[:12]} 无漂移（实际 {str(tip)[:12]}）")
+
+    status, wechat = json_request("POST", "/v1/auth/wechat",
+                                  payload={"code": FAKE_WX_CODE})
+    wechat = wechat if isinstance(wechat, dict) else {}
+    say(
+        status == 400 and wechat.get("error") == "wechat_error",
+        f"微信假 code 被拒 {status} {wechat.get('error')}（不允许 dev mode 放行）",
+    )
+
+    status, login = json_request("POST", "/v1/auth/login",
+                                 payload={"email": CANARY_EMAIL, "password": CANARY_PASSWORD})
+    login = login if isinstance(login, dict) else {}
+    user = login.get("user") or {}
+    token = login.get("access_token")
+    say(
+        status == 200 and bool(token) and user.get("email") == CANARY_EMAIL,
+        f"cloudtest 账本登录 -> {status} id={user.get('id')}",
+    )
+    if not token:
+        print(f"{failures or 1} failed")
+        return 1
+
+    status, mine = json_request("GET", "/v1/game/fleet/mine", token=token)
+    mine = mine if isinstance(mine, dict) else {}
+    fleet = mine.get("fleet") or {}
+    say(
+        status == 200 and fleet.get("name") == CANARY_FLEET,
+        f"fleet {fleet.get('name')} members={mine.get('member_count')}",
+    )
+
+    status, jobs = json_request("GET", "/v1/jobs/list", token=token)
+    jobs = jobs if isinstance(jobs, dict) else {}
+    say(
+        status == 200 and jobs.get("total") == JOBS_EXPECTED,
+        f"职位 total={jobs.get('total')} 期望 {JOBS_EXPECTED}",
+    )
+
+    if failures:
+        print(f"{failures} failed")
+        return 1
+    print("readonly inspection passed")
+    return 0
 
 
 def main() -> int:
@@ -239,4 +322,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if READONLY:
+        sys.exit(readonly_main())
     sys.exit(main())
