@@ -1,0 +1,17 @@
+{
+  "pboard_title": { "zh": "合伙人", "en": "Partner" },
+  "pboard_back": { "zh": "← 返回", "en": "← Back" },
+  "pboard_loading": { "zh": "加载中...", "en": "Loading..." },
+  "pboard_load_failed": { "zh": "加载失败", "en": "Failed to load" },
+  "pboard_status_active": { "zh": "展示中", "en": "Live" },
+  "pboard_status_closed": { "zh": "已下架", "en": "Removed" },
+  "pboard_status_draft": { "zh": "草稿", "en": "Draft" },
+  "pboard_unnamed_job": { "zh": "未命名职位", "en": "Untitled Job" },
+  "pboard_summary_with_limit": { "zh": "已发布 %s 条，上限 %s", "en": "%s posted, limit %s" },
+  "pboard_summary": { "zh": "已发布 %s 条", "en": "%s posted" },
+  "pboard_forbidden_title": { "zh": "我发布的职位", "en": "My Job Posts" },
+  "pboard_forbidden_desc": { "zh": "发布、修改和下架需要支持者版。本版本暂未开放付费。", "en": "Posting, editing, and taking down job posts requires the Supporter tier. Payment is not yet available in this version." },
+  "pboard_forbidden_hint": { "zh": "开通支持者版之后，这里列出你发布的职位。候选人从某一条职位进入。", "en": "Once you have the Supporter tier, your job posts will be listed here. Candidates enter through one of your job posts." },
+  "pboard_empty": { "zh": "还没有发布的职位。", "en": "No job posts yet." },
+  "pboard_footer_note": { "zh": "发布、修改和下架这一版先不开放。", "en": "Posting, editing, and taking down are not available in this version." }
+}

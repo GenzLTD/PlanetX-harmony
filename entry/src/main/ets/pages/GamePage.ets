@@ -92,11 +92,11 @@ struct GamePage {
         Column() {
           Row() {
             Column() {
-              Text('母舰')
+              Text($r('app.string.game_title'))
                 .fontSize(Typography.FontDisplay)
                 .fontWeight(Typography.WeightBold)
                 .fontColor(Colors.TextPrimary)
-              Text('你的星际档案与冒险')
+              Text($r('app.string.game_subtitle'))
                 .fontSize(Typography.FontCaption)
                 .fontColor(Colors.TextTertiary)
                 .margin({ top: 2 })
@@ -154,7 +154,7 @@ struct GamePage {
           .layoutWeight(1)
           .margin({ left: Spacing.SpaceMD })
 
-          Text('查看结果 ›')
+          Text($r('app.string.game_view_result'))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.HarmonyBlue)
         }
@@ -165,7 +165,7 @@ struct GamePage {
 
         Row() {
           Blank()
-          Text('重新测试')
+          Text($r('app.string.game_retake'))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.HarmonyBlue)
             .onClick(() => {
@@ -177,11 +177,11 @@ struct GamePage {
 
         Column() {
           Row() {
-            Text(`距下一级还需 ${this.getXpToNextLabel()} XP`)
+            Text($r('app.string.game_xp_to_next', this.getXpToNextLabel()))
               .fontSize(Typography.FontSmall)
               .fontColor(Colors.TextTertiary)
             Blank()
-            Text(`信号传播 ${this.profile.spread_count} 人`)
+            Text($r('app.string.game_spread_count', this.profile.spread_count))
               .fontSize(Typography.FontSmall)
               .fontColor(Colors.TextTertiary)
           }
@@ -201,17 +201,17 @@ struct GamePage {
         Column() {
           Text('🪐')
             .fontSize(40)
-          Text('还未觉醒你的星际人格')
+          Text($r('app.string.game_quiz_empty_title'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)
             .margin({ top: Spacing.SpaceSM })
-          Text('8 道题，1 分钟，找到你的星球身份')
+          Text($r('app.string.game_quiz_empty_sub'))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.TextTertiary)
             .margin({ top: 4 })
 
-          Button('开始星际人格测评')
+          Button($r('app.string.game_btn_start_quiz'))
             .width('100%')
             .height(Spacing.ButtonHeight)
             .fontSize(Typography.FontTitle)
@@ -245,16 +245,16 @@ struct GamePage {
   @Builder
   buildFeatureEntries() {
     Column({ space: Spacing.SpaceMD }) {
-      this.featureEntry('🧠', '星海答题', 'HarmonyOS 知识挑战，答题赚经验', 'pages/QuizGamePage')
-      this.featureEntry('🚀', '我的舰队', '创建或加入舰队，结识星际伙伴', 'pages/FleetPage')
-      this.featureEntry('💫', '星域匹配', '按人格互补，1:1 匹配你的星际搭档', 'pages/MatchPage')
+      this.featureEntry('🧠', $r('app.string.game_entry_quiz_title'), $r('app.string.game_entry_quiz_sub'), 'pages/QuizGamePage')
+      this.featureEntry('🚀', $r('app.string.game_entry_fleet_title'), $r('app.string.game_entry_fleet_sub'), 'pages/FleetPage')
+      this.featureEntry('💫', $r('app.string.game_entry_match_title'), $r('app.string.game_entry_match_sub'), 'pages/MatchPage')
     }
     .width('100%')
     .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
   }
 
   @Builder
-  featureEntry(emoji: string, title: string, subtitle: string, targetUrl: string) {
+  featureEntry(emoji: string, title: Resource, subtitle: Resource, targetUrl: string) {
     Row() {
       Text(emoji)
         .fontSize(28)

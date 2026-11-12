@@ -6,17 +6,18 @@
  */
 
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 
 @Component
 export struct LmLoading {
   /** 是否显示 */
   @Prop visible: boolean = true;
   /** 加载文字 */
-  @Prop message: string = '加载中...';
+  @Prop message: string = Res.get($r('app.string.lmload_message'));
   /** 是否全屏覆盖模式 */
-  @Prop overlay: boolean = false;
+  @Prop isOverlay: boolean = false;
   /** 加载图标大小 */
-  @Prop size: number = 32;
+  @Prop iconSize: number = 32;
 
   build() {
     if (!this.visible) {
@@ -25,13 +26,13 @@ export struct LmLoading {
       return;
     }
 
-    if (this.overlay) {
+    if (this.isOverlay) {
       // 全屏遮罩模式
       Stack() {
         Column({ space: Spacing.SpaceMD }) {
           LoadingProgress()
-            .width(this.size)
-            .height(this.size)
+            .width(this.iconSize)
+            .height(this.iconSize)
             .color(Colors.Accent);
 
           if (this.message) {
@@ -52,8 +53,8 @@ export struct LmLoading {
       // 行内模式
       Column({ space: Spacing.SpaceMD }) {
         LoadingProgress()
-          .width(this.size)
-          .height(this.size)
+          .width(this.iconSize)
+          .height(this.iconSize)
           .color(Colors.Accent);
 
         if (this.message) {

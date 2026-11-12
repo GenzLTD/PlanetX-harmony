@@ -15,6 +15,7 @@ import { Colors, Spacing, Typography } from '../theme';
 import { AppTabBar } from '../components/AppTabBar';
 import { SseClient, SseCallbacks } from '../services/SseClient';
 import { Config } from '../common/Config';
+import { Res } from '../common/Res';
 
 // ──── 类型定义 ────
 
@@ -62,7 +63,7 @@ struct AiChatPage {
 
   private readonly welcomeMsg: ChatMessage = {
     role: 'assistant',
-    content: '你好！我是 PlanetX AI 助手 🤖\n\n我可以帮你：\n• 搜索和推荐岗位\n• 分析你的简历\n• 回答职业发展问题\n• 解释行业术语\n\n直接向我提问吧！',
+    content: Res.get($r('app.string.chat_welcome_msg')),
   };
 
   aboutToAppear(): void {
@@ -153,7 +154,7 @@ struct AiChatPage {
         if (granted) {
           resp = await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
         } else {
-          this.replaceLastAssistant('需要同意「AI 知识库问答」授权后才能提问。');
+          this.replaceLastAssistant(Res.get($r('app.string.chat_consent_required_msg')));
           return;
         }
       }
@@ -170,7 +171,7 @@ struct AiChatPage {
         this.scrollChatToBottom();
       } else {
         // 错误处理
-        const errMsg: string = resp.error?.message || '请求失败，请重试';
+        const errMsg: string = resp.error?.message || Res.get($r('app.string.chat_request_failed'));
         this.replaceLastAssistant(`❌ ${errMsg}`);
 
         // Tatha 配额超限：429 {detail: {code: "quota_exceeded"}}
@@ -179,7 +180,7 @@ struct AiChatPage {
         }
       }
     } catch (_) {
-      this.replaceLastAssistant('❌ 网络错误，请检查连接后重试');
+      this.replaceLastAssistant(Res.get($r('app.string.chat_network_error')));
     }
   }
 
@@ -195,7 +196,7 @@ struct AiChatPage {
     if (data.suggestions !== undefined && data.suggestions.length > 0) {
       return data.suggestions.join('\n');
     }
-    return '（无回答）';
+    return Res.get($r('app.string.chat_no_reply'));
   }
 
   /**
@@ -207,11 +208,11 @@ struct AiChatPage {
       return false;
     }
     const dialog = await promptAction.showDialog({
-      title: '需要授权',
-      message: '使用 AI 问答需要你同意「AI 知识库问答」授权。同意后即可开始提问。',
+      title: $r('app.string.chat_consent_dialog_title'),
+      message: $r('app.string.chat_consent_dialog_message'),
       buttons: [
-        { text: '暂不', color: '#6B7280' },
-        { text: '同意', color: '#2563EB' }
+        { text: $r('app.string.chat_consent_dialog_cancel'), color: '#6B7280' },
+        { text: $r('app.string.chat_consent_dialog_confirm'), color: '#2563EB' }
       ]
     });
     if (dialog.index !== 1) {
@@ -270,7 +271,7 @@ struct AiChatPage {
       // 配额提示
       if (!this.quotaRemaining) {
         Row() {
-          Text('⚠️ 今日配额已用完，明天再来吧')
+          Text($r('app.string.chat_quota_exhausted'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.Brand)
             .padding({ left: 16, right: 16, top: 8, bottom: 8 })
@@ -295,14 +296,14 @@ struct AiChatPage {
   @Builder
   buildHeader() {
     Row() {
-      Text('← 返回')
+      Text($r('app.string.chat_back'))
         .fontSize(Typography.FontBody)
         .fontColor(Colors.Purple)
         .onClick(() => { this.goBack(); })
 
       Blank()
 
-      Text('问答')
+      Text($r('app.string.chat_title'))
         .fontSize(Typography.FontSubtitle)
         .fontWeight(FontWeight.Bold)
         .fontColor(Colors.TextPrimary)
@@ -325,7 +326,7 @@ struct AiChatPage {
           Column() {
             // 角色标签
             Row() {
-              Text(msg.role === 'user' ? '👤 你' : '🤖 AI')
+              Text(msg.role === 'user' ? $r('app.string.chat_role_user') : $r('app.string.chat_role_ai'))
                 .fontSize(Typography.FontCaption)
                 .fontColor(msg.role === 'user' ? Colors.Purple : Colors.Success)
                 .fontWeight(FontWeight.Medium)
@@ -336,7 +337,7 @@ struct AiChatPage {
 
             // 消息气泡
             Column() {
-              Text(msg.content.length > 0 ? msg.content : '正在思考…')
+              Text(msg.content.length > 0 ? msg.content : Res.get($r('app.string.chat_thinking')))
                 .fontSize(Typography.FontBody)
                 .fontColor(Colors.TextPrimary)
                 .lineHeight(22)
@@ -358,14 +359,14 @@ struct AiChatPage {
               // 引用来源
               if (msg.sources && msg.sources.length > 0) {
                 Column() {
-                  Text('📚 参考来源')
+                  Text($r('app.string.chat_sources_title'))
                     .fontSize(Typography.FontCaption)
                     .fontColor(Colors.TextTertiary)
                     .fontWeight(FontWeight.Medium)
                     .margin({ top: 10, bottom: 4 })
 
                   ForEach(msg.sources, (src: ChatSource) => {
-                    Text(src.title || src.url || '未知来源')
+                     Text(src.title || src.url || Res.get($r('app.string.chat_source_unknown')))
                       .fontSize(Typography.FontCaption)
                       .fontColor(Colors.Purple)
                       .maxLines(1)
@@ -404,7 +405,7 @@ struct AiChatPage {
   @Builder
   buildInputBar() {
     Row() {
-      TextInput({ placeholder: '输入你的问题...', text: this.inputText })
+      TextInput({ placeholder: $r('app.string.chat_input_placeholder'), text: this.inputText })
         .fontSize(Typography.FontBody)
         .height(44)
         .layoutWeight(1)
@@ -419,7 +420,7 @@ struct AiChatPage {
           this.sendMessage();
         })
 
-      Button('发送')
+      Button($r('app.string.chat_btn_send'))
         .fontSize(Typography.FontBody)
         .fontWeight(FontWeight.Medium)
         .fontColor(Colors.TextInverse)

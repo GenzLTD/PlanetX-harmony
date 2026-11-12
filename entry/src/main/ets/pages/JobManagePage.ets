@@ -13,6 +13,7 @@ import { router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
+import { Res } from '../common/Res';
 
 // ──── 类型定义 ────
 
@@ -103,10 +104,10 @@ struct JobManagePage {
       if (resp.success && resp.data) {
         this.posts = resp.data.posts || [];
       } else {
-        this.errorMsg = resp.error?.message || '加载失败';
+        this.errorMsg = resp.error?.message || Res.get($r('app.string.jobmg_load_failed'));
       }
     } catch (_) {
-      this.errorMsg = '网络错误，请重试';
+      this.errorMsg = Res.get($r('app.string.jobmg_network_error'));
     } finally {
       this.isLoading = false;
     }
@@ -145,7 +146,7 @@ struct JobManagePage {
   async savePost(): Promise<void> {
     const title: string = this.formTitle.trim();
     if (!title) {
-      this.errorMsg = '请输入职位名称';
+      this.errorMsg = Res.get($r('app.string.jobmg_title_required'));
       return;
     }
 
@@ -174,14 +175,14 @@ struct JobManagePage {
       }
 
       if (resp.success) {
-        this.successMsg = this.isEditMode ? '职位已更新' : '职位已发布';
+        this.successMsg = this.isEditMode ? Res.get($r('app.string.jobmg_updated')) : Res.get($r('app.string.jobmg_published'));
         this.showForm = false;
         await this.loadPosts();
       } else {
-        this.errorMsg = resp.error?.message || '保存失败';
+        this.errorMsg = resp.error?.message || Res.get($r('app.string.jobmg_save_failed'));
       }
     } catch (_) {
-      this.errorMsg = '网络错误，请重试';
+      this.errorMsg = Res.get($r('app.string.jobmg_network_error'));
     } finally {
       this.isSaving = false;
     }
@@ -196,10 +197,10 @@ struct JobManagePage {
       const resp: ApiResponse<Object> = await this.networkAdapter.delete<Object>(`/v1/job-posts/${postId}`);
       if (resp.success) {
         this.posts = this.posts.filter((p: JobPostItem) => p.id !== postId);
-        this.successMsg = '职位已删除';
+        this.successMsg = Res.get($r('app.string.jobmg_deleted'));
       }
     } catch (_) {
-      this.errorMsg = '删除失败';
+      this.errorMsg = Res.get($r('app.string.jobmg_delete_failed'));
     }
   }
 
@@ -232,9 +233,9 @@ struct JobManagePage {
 
   getStatusLabel(status: string): string {
     switch (status) {
-      case 'active': return '🟢 招聘中';
-      case 'closed': return '🔴 已关闭';
-      case 'draft': return '📝 草稿';
+      case 'active': return Res.get($r('app.string.jobmg_status_active'));
+      case 'closed': return Res.get($r('app.string.jobmg_status_closed'));
+      case 'draft': return Res.get($r('app.string.jobmg_status_draft'));
       default: return status;
     }
   }
@@ -274,14 +275,14 @@ struct JobManagePage {
       if (this.isLoading) {
         Column() {
           LoadingProgress().width(36).height(36).color($r('app.color.harmony_blue'))
-          Text('加载职位列表...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.jobmg_loading_list')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
       } else if (this.posts.length === 0) {
         Column() {
           Text('📋').fontSize(48)
-          Text('暂无发布职位').fontSize(16).fontColor('#374151').margin({ top: 8 })
-          Text('点击下方按钮发布第一个职位').fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
+          Text($r('app.string.jobmg_empty_title')).fontSize(16).fontColor('#374151').margin({ top: 8 })
+          Text($r('app.string.jobmg_empty_hint')).fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
         }
         .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
       } else {
@@ -305,11 +306,11 @@ struct JobManagePage {
   @Builder
   buildListHeader() {
     Row() {
-      Text('← 返回')
+      Text($r('app.string.jobmg_back'))
         .fontSize(15).fontColor($r('app.color.harmony_blue'))
         .onClick(() => { this.goBack(); })
       Blank()
-      Text('职位管理')
+      Text($r('app.string.jobmg_title'))
         .fontSize(18).fontWeight(FontWeight.Bold).fontColor('#1F2937')
       Blank()
       Row().width(56)
@@ -352,18 +353,18 @@ struct JobManagePage {
 
       // 操作按钮行
       Row() {
-        Button('候选')
+        Button($r('app.string.jobmg_btn_candidates'))
           .fontSize(13).fontColor($r('app.color.harmony_blue')).backgroundColor($r('app.color.harmony_blue_soft'))
           .borderRadius(8).height(32).width(64)
           .onClick(() => { this.goCandidates(post); })
 
-        Button('编辑')
+        Button($r('app.string.jobmg_btn_edit'))
           .fontSize(13).fontColor('#F59E0B').backgroundColor('#FEF3C7')
           .borderRadius(8).height(32).width(64)
           .margin({ left: 8 })
           .onClick(() => { this.openEditForm(post); })
 
-        Button('删除')
+        Button($r('app.string.jobmg_btn_delete'))
           .fontSize(13).fontColor('#EF4444').backgroundColor('#FEE2E2')
           .borderRadius(8).height(32).width(64)
           .margin({ left: 8 })
@@ -386,11 +387,11 @@ struct JobManagePage {
     Column() {
       // 表单头部
       Row() {
-        Text('← 取消')
+        Text($r('app.string.jobmg_cancel'))
           .fontSize(15).fontColor($r('app.color.harmony_blue'))
           .onClick(() => { this.closeForm(); })
         Blank()
-        Text(this.isEditMode ? '编辑职位' : '发布新职位')
+        Text(this.isEditMode ? $r('app.string.jobmg_edit_title') : $r('app.string.jobmg_new_title'))
           .fontSize(18).fontWeight(FontWeight.Bold).fontColor('#1F2937')
         Blank()
         Row().width(56)
@@ -407,17 +408,17 @@ struct JobManagePage {
       // 表单字段
       Scroll() {
         Column() {
-          this.buildFormField('职位名称 *', this.formTitle, (v: string) => { this.formTitle = v; })
+          this.buildFormField($r('app.string.jobmg_label_title'), this.formTitle, (v: string) => { this.formTitle = v; })
 
-          this.buildFormField('工作地点', this.formLocation, (v: string) => { this.formLocation = v; })
+          this.buildFormField($r('app.string.jobmg_label_location'), this.formLocation, (v: string) => { this.formLocation = v; })
 
-          this.buildFormField('薪资范围', this.formSalary, (v: string) => { this.formSalary = v; })
+          this.buildFormField($r('app.string.jobmg_label_salary'), this.formSalary, (v: string) => { this.formSalary = v; })
 
           // 描述（多行）
-          this.buildTextareaField('职位描述', this.formDescription, (v: string) => { this.formDescription = v; })
+          this.buildTextareaField($r('app.string.jobmg_label_description'), this.formDescription, (v: string) => { this.formDescription = v; })
 
           // 要求（多行）
-          this.buildTextareaField('任职要求（每行一条）', this.formRequirements, (v: string) => { this.formRequirements = v; })
+          this.buildTextareaField($r('app.string.jobmg_label_requirements'), this.formRequirements, (v: string) => { this.formRequirements = v; })
         }
         .padding({ left: 20, right: 20, top: 16, bottom: 30 })
       }
@@ -426,7 +427,7 @@ struct JobManagePage {
 
       // 保存按钮
       Row() {
-        Button('保存发布')
+        Button($r('app.string.jobmg_btn_save'))
           .fontSize(16).fontWeight(FontWeight.Bold)
           .fontColor('#FFFFFF').backgroundColor($r('app.color.harmony_blue'))
           .borderRadius(14).height(50)
@@ -443,13 +444,13 @@ struct JobManagePage {
   }
 
   @Builder
-  buildFormField(label: string, value: string, onChange: (v: string) => void) {
+  buildFormField(label: Resource, value: string, onChange: (v: string) => void) {
     Column() {
       Text(label)
         .fontSize(14).fontColor('#6B7280').fontWeight(FontWeight.Medium)
         .width('100%').margin({ bottom: 6 })
 
-      TextInput({ text: value, placeholder: '请输入' + label })
+      TextInput({ text: value, placeholder: Res.getf($r('app.string.jobmg_input_placeholder'), Res.get(label)) })
         .fontSize(15).height(44)
         .borderRadius(10).backgroundColor('#FFFFFF')
         .border({ width: 1, color: '#E5E7EB' })
@@ -460,13 +461,13 @@ struct JobManagePage {
   }
 
   @Builder
-  buildTextareaField(label: string, value: string, onChange: (v: string) => void) {
+  buildTextareaField(label: Resource, value: string, onChange: (v: string) => void) {
     Column() {
       Text(label)
         .fontSize(14).fontColor('#6B7280').fontWeight(FontWeight.Medium)
         .width('100%').margin({ bottom: 6 })
 
-      TextArea({ text: value, placeholder: '请输入' + label })
+      TextArea({ text: value, placeholder: Res.getf($r('app.string.jobmg_input_placeholder'), Res.get(label)) })
         .fontSize(15).height(100)
         .borderRadius(10).backgroundColor('#FFFFFF')
         .border({ width: 1, color: '#E5E7EB' })

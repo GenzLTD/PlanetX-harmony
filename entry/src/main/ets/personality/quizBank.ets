@@ -1,9 +1,12 @@
 /**
- * 8 道星际人格测评题 — 测评页独用
+ * 8 道星际人格测评题 — 测评页独用（中英双语数据集）
  *
  * 与 planetx-miniprogram/packages/shared-core/src/constants/quiz.ts 人工对齐，
  * 这次不合并三份题库（ADR 0001）。人格表在 personalityBank.ets。
+ * 中英题库题数与 trait 分配严格一致，仅文案不同；按系统语言经 getQuizQuestions() 选择。
  */
+
+import { Res } from '../common/Res';
 
 export interface QuizOption {
   text: string;
@@ -91,3 +94,84 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
   },
 ];
+
+/** 英文题库 — 题数、题序、trait 分配与中文版严格一致 */
+const QUIZ_QUESTIONS_EN: QuizQuestion[] = [
+  {
+    q: 'What would you most want to do on a weekend afternoon?',
+    options: [
+      { text: 'Check out a new coffee shop with friends', trait: 'social' },
+      { text: 'Binge shows or play games at home alone', trait: 'introvert' },
+      { text: 'Sign up to learn a new skill', trait: 'growth' },
+      { text: 'Wander around with no plan', trait: 'wanderer' },
+    ],
+  },
+  {
+    q: 'When facing a brand-new task, your first instinct is to…',
+    options: [
+      { text: 'Make a plan before starting', trait: 'planner' },
+      { text: 'Dive in and adjust as you go', trait: 'action' },
+      { text: 'Ask someone with experience first', trait: 'social' },
+      { text: 'Think about whether it is worth doing', trait: 'thinker' },
+    ],
+  },
+  {
+    q: 'What frustrates you most at work?',
+    options: [
+      { text: 'Repetitive, boring tasks', trait: 'creative' },
+      { text: 'Not being understood or appreciated', trait: 'social' },
+      { text: 'No room to grow', trait: 'growth' },
+      { text: 'No life outside of work', trait: 'balance' },
+    ],
+  },
+  {
+    q: 'In a team project, which role would you want?',
+    options: [
+      { text: 'The idea person', trait: 'creative' },
+      { text: 'The one who organizes everyone', trait: 'leader' },
+      { text: 'The one who perfects the details', trait: 'perfectionist' },
+      { text: 'The one who helps wherever needed', trait: 'supporter' },
+    ],
+  },
+  {
+    q: 'When a friend comes to you upset, you usually…',
+    options: [
+      { text: 'Listen carefully and offer practical advice', trait: 'thinker' },
+      { text: 'Rant together — emotional resonance first', trait: 'social' },
+      { text: 'Take them out to clear their head', trait: 'action' },
+      { text: 'Share a poem or a song', trait: 'creative' },
+    ],
+  },
+  {
+    q: 'When everyone is buzzing about a trending topic, you…',
+    options: [
+      { text: 'Jump right into the discussion', trait: 'social' },
+      { text: 'Research it yourself before weighing in', trait: 'thinker' },
+      { text: 'Feel annoyed and scroll past', trait: 'introvert' },
+      { text: 'Turn it into a meme', trait: 'creative' },
+    ],
+  },
+  {
+    q: 'The last time you felt "I am amazing" was when…',
+    options: [
+      { text: 'You cracked a tricky technical problem', trait: 'thinker' },
+      { text: 'You helped a friend through a hard time', trait: 'supporter' },
+      { text: 'You finally finished something you had been putting off', trait: 'action' },
+      { text: 'You created something you were proud of', trait: 'creative' },
+    ],
+  },
+  {
+    q: 'How do you feel about hyper-competition?',
+    options: [
+      { text: 'You have to compete, but you want to do it smart', trait: 'planner' },
+      { text: 'Find your own rhythm and stop comparing', trait: 'balance' },
+      { text: 'Switch lanes instead of fighting on the same bridge', trait: 'creative' },
+      { text: 'Find like-minded people to push back together', trait: 'social' },
+    ],
+  },
+];
+
+/** 当前语言题库（中文系统 → 中文题，英文系统 → 英文题） */
+export function getQuizQuestions(): QuizQuestion[] {
+  return Res.isZh() ? QUIZ_QUESTIONS : QUIZ_QUESTIONS_EN;
+}

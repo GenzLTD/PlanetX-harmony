@@ -1,0 +1,20 @@
+{
+  "profile_user_default": { "zh": "用户", "en": "User" },
+  "profile_menu_resume": { "zh": "我的简历", "en": "My Resumes" },
+  "profile_menu_points": { "zh": "积分中心", "en": "Points" },
+  "profile_menu_reports": { "zh": "测评报告", "en": "Assessment Reports" },
+  "profile_menu_ai": { "zh": "AI 助手", "en": "AI Assistant" },
+  "profile_menu_settings": { "zh": "设置", "en": "Settings" },
+  "profile_loading": { "zh": "加载中...", "en": "Loading..." },
+  "profile_tier_supporter": { "zh": "支持者版", "en": "Supporter" },
+  "profile_tier_pro": { "zh": "专业版", "en": "Pro" },
+  "profile_tier_enterprise": { "zh": "企业版", "en": "Enterprise" },
+  "profile_tier_free": { "zh": "免费版", "en": "Free" },
+  "profile_stat_resume": { "zh": "简历", "en": "Resumes" },
+  "profile_stat_ask": { "zh": "问答余量", "en": "Chat quota" },
+  "profile_stat_report": { "zh": "报告", "en": "Reports" },
+  "profile_toast_coming": { "zh": "%s功能建设中，敬请期待", "en": "%s is coming soon" },
+  "profile_partner_title": { "zh": "合伙人", "en": "Partner" },
+  "profile_partner_jobs": { "zh": "我发布的职位", "en": "My Job Posts" },
+  "profile_logout": { "zh": "退出登录", "en": "Log Out" }
+}

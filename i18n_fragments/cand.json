@@ -1,0 +1,17 @@
+{
+  "cand_missing_id": { "zh": "缺少职位ID", "en": "Missing job ID" },
+  "cand_load_failed": { "zh": "加载失败", "en": "Failed to load" },
+  "cand_network_error": { "zh": "网络错误，请重试", "en": "Network error, please try again" },
+  "cand_peep_on": { "zh": "🔒 防窥保护已开启", "en": "🔒 Anti-peep protection on" },
+  "cand_peep_standby": { "zh": "🛡 防窥保护待命中", "en": "🛡 Anti-peep protection standby" },
+  "cand_not_tested": { "zh": "未测试", "en": "Not tested" },
+  "cand_loading": { "zh": "加载候选人...", "en": "Loading candidates..." },
+  "cand_retry": { "zh": "重试", "en": "Retry" },
+  "cand_empty_title": { "zh": "暂无匹配候选人", "en": "No matched candidates yet" },
+  "cand_empty_hint": { "zh": "候选人匹配将在这里展示", "en": "Matched candidates will appear here" },
+  "cand_back": { "zh": "← 返回", "en": "← Back" },
+  "cand_title": { "zh": "候选人管理", "en": "Candidates" },
+  "cand_match_count": { "zh": "%s 人匹配", "en": "%s matched" },
+  "cand_fallback_name": { "zh": "候选人", "en": "Candidate" },
+  "cand_match_score": { "zh": "匹配度", "en": "Match" }
+}

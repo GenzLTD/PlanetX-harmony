@@ -20,6 +20,7 @@ import { ResumeApi } from '../shared-core/api/resumeApi';
 import type { ResumeListItem, ResumeListResponse, ResumeUploadResult } from '../shared-core/types/resume';
 import { Colors, Spacing, Typography } from '../theme';
 import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
+import { Res } from '../common/Res';
 
 @Entry
 @Component
@@ -90,10 +91,10 @@ struct ResumePage {
       if (resp.success && resp.data) {
         this.resumes = resp.data.resumes || [];
       } else {
-        this.errorMsg = resp.error?.message || '加载失败';
+        this.errorMsg = resp.error?.message || Res.get($r('app.string.resume_load_failed'));
       }
     } catch (_) {
-      this.errorMsg = '网络错误，请重试';
+      this.errorMsg = Res.get($r('app.string.resume_network_error'));
     } finally {
       this.isLoading = false;
     }
@@ -123,7 +124,7 @@ struct ResumePage {
     } catch (err) {
       const errMsg: string = (err as Error).message || '';
       if (errMsg.length > 0 && !errMsg.includes('cancel')) {
-        promptAction.showToast({ message: `打开文件选择器失败: ${errMsg}`, duration: 2000 });
+        promptAction.showToast({ message: Res.getf($r('app.string.resume_picker_error'), errMsg), duration: 2000 });
       }
       return;
     }
@@ -153,20 +154,21 @@ struct ResumePage {
       };
       const resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
       if (resp.success) {
-        promptAction.showToast({ message: '上传成功', duration: 1500 });
+        promptAction.showToast({ message: $r('app.string.resume_upload_success'), duration: 1500 });
         this.isLoading = true;
         await this.loadResumes();
       } else {
         const errCode: string = resp.error?.code || '';
-        const errMsg: string = resp.error?.message || '上传失败，请重试';
+        const errMsg: string = resp.error?.message || Res.get($r('app.string.resume_upload_failed_retry'));
         if (errCode === 'convert_failed') {
-          promptAction.showToast({ message: '暂只支持纯文本简历（.txt / .md）', duration: 2500 });
+          promptAction.showToast({ message: $r('app.string.resume_txt_only'), duration: 2500 });
         } else {
-          promptAction.showToast({ message: `上传失败: ${errMsg}`, duration: 2500 });
+          promptAction.showToast({ message: Res.getf($r('app.string.resume_upload_error'), errMsg), duration: 2500 });
         }
       }
     } catch (err) {
-      promptAction.showToast({ message: `上传失败: ${(err as Error).message || '未知错误'}`, duration: 2500 });
+      const reason: string = (err as Error).message || Res.get($r('app.string.resume_unknown_error'));
+      promptAction.showToast({ message: Res.getf($r('app.string.resume_upload_error'), reason), duration: 2500 });
     } finally {
       // 4. 清理沙箱临时文件
       try {
@@ -236,7 +238,7 @@ struct ResumePage {
   buildPrivacyBanner() {
     if (this.antiPeepSupported) {
       Row() {
-        Text(this.antiPeepProtected ? '🔒 防窥保护已开启' : '🛡 防窥保护待命中')
+        Text(this.antiPeepProtected ? $r('app.string.resume_peep_on') : $r('app.string.resume_peep_idle'))
           .fontSize(11)
           .fontColor(this.antiPeepProtected ? '#22C55E' : '#9CA3AF')
       }
@@ -250,14 +252,14 @@ struct ResumePage {
   @Builder
   buildHeader() {
     Row() {
-      Text('← 返回')
+      Text($r('app.string.resume_back'))
         .fontSize(15)
         .fontColor($r('app.color.harmony_blue'))
         .onClick(() => { this.goBack(); })
 
       Blank()
 
-      Text('我的简历')
+      Text($r('app.string.resume_title'))
         .fontSize(18)
         .fontWeight(FontWeight.Bold)
         .fontColor('#1F2937')
@@ -266,7 +268,7 @@ struct ResumePage {
 
       // 列表非空时的上传入口（空态由 buildEmpty 提供按钮）
       if (this.resumes.length > 0) {
-        Text(this.isUploading ? '上传中…' : '＋ 上传')
+        Text(this.isUploading ? $r('app.string.resume_uploading') : $r('app.string.resume_upload_plus'))
           .fontSize(15)
           .fontColor(this.isUploading ? '#9CA3AF' : $r('app.color.harmony_blue'))
           .onClick(() => {
@@ -289,7 +291,7 @@ struct ResumePage {
         .width(40)
         .height(40)
         .color($r('app.color.harmony_blue'))
-      Text('加载简历列表...')
+      Text($r('app.string.resume_loading'))
         .fontSize(14)
         .fontColor('#9CA3AF')
         .margin({ top: 12 })
@@ -303,10 +305,10 @@ struct ResumePage {
   buildLoginPrompt() {
     Column() {
       Text('📄').fontSize(56)
-      Text('请先登录').fontSize(16).fontColor('#374151').margin({ top: 10 })
-      Text('登录后可管理你的简历').fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
+      Text($r('app.string.resume_login_required')).fontSize(16).fontColor('#374151').margin({ top: 10 })
+      Text($r('app.string.resume_login_hint')).fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
 
-      Button('去登录')
+      Button($r('app.string.resume_go_login'))
         .fontSize(15)
         .backgroundColor($r('app.color.harmony_blue'))
         .fontColor('#FFFFFF')
@@ -327,10 +329,10 @@ struct ResumePage {
   buildEmpty() {
     Column() {
       Text('📄').fontSize(56)
-      Text('暂无简历').fontSize(16).fontColor('#374151').margin({ top: 10 })
-      Text('上传你的第一份简历开始求职').fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
+      Text($r('app.string.resume_empty')).fontSize(16).fontColor('#374151').margin({ top: 10 })
+      Text($r('app.string.resume_empty_hint')).fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
 
-      Button(this.isUploading ? '上传中…' : '上传简历')
+      Button(this.isUploading ? $r('app.string.resume_uploading') : $r('app.string.resume_btn_upload'))
         .fontSize(15)
         .backgroundColor($r('app.color.harmony_blue'))
         .fontColor('#FFFFFF')
@@ -381,7 +383,7 @@ struct ResumePage {
 
         // 信息
         Column() {
-          Text(item.title || item.filename || '未命名简历')
+          Text(item.title || item.filename || Res.get($r('app.string.resume_unnamed')))
             .fontSize(16)
             .fontWeight(FontWeight.Medium)
             .fontColor('#1F2937')

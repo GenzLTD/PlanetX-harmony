@@ -21,7 +21,7 @@ export struct QuizProgressBar {
     Column({ space: 8 }) {
       // 题号 + 百分比
       Row() {
-        Text(`第 ${this.current} / ${this.total} 题`)
+        Text($r('app.string.qprog_counter', String(this.current), String(this.total)))
           .fontSize(13)
           .fontColor(TextSecondary)
 

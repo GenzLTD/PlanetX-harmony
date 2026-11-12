@@ -1,0 +1,7 @@
+{
+  "pquiz_toast_mission": { "zh": "🎉 任务完成 +%d XP", "en": "🎉 Mission complete +%d XP" },
+  "pquiz_view_result": { "zh": "查看结果", "en": "View Results" },
+  "pquiz_next": { "zh": "下一题", "en": "Next" },
+  "pquiz_back": { "zh": "← 返回", "en": "← Back" },
+  "pquiz_generating": { "zh": "正在生成你的星际人格…", "en": "Generating your interstellar personality…" }
+}

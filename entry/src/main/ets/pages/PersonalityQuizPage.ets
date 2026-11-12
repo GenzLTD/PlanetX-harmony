@@ -16,8 +16,9 @@ import { QuizProgressBar } from '../components/QuizProgressBar';
 import { PrimaryCTA } from '../components/PrimaryCTA';
 import { computePersonality } from '../personality/personalityBank';
 import type { PersonalityResult } from '../personality/personalityBank';
-import { QUIZ_QUESTIONS } from '../personality/quizBank';
+import { getQuizQuestions } from '../personality/quizBank';
 import type { QuizQuestion } from '../personality/quizBank';
+import { Res } from '../common/Res';
 
 @Entry
 @Component
@@ -57,7 +58,7 @@ struct PersonalityQuizPage {
    */
   private restoreProgress(): void {
     const counts: Map<string, number> | null = this.readCounts(this.countsJson);
-    const stepOk: boolean = this.step >= 0 && this.step < QUIZ_QUESTIONS.length && this.step === Math.floor(this.step);
+    const stepOk: boolean = this.step >= 0 && this.step < getQuizQuestions().length && this.step === Math.floor(this.step);
     if (!stepOk || counts === null) {
       this.clearProgress();
       return;
@@ -111,8 +112,8 @@ struct PersonalityQuizPage {
   }
 
   private currentQuestion(): QuizQuestion {
-    const idx: number = (this.step >= 0 && this.step < QUIZ_QUESTIONS.length) ? this.step : 0;
-    return QUIZ_QUESTIONS[idx];
+    const idx: number = (this.step >= 0 && this.step < getQuizQuestions().length) ? this.step : 0;
+    return getQuizQuestions()[idx];
   }
 
   private selectOption(idx: number): void {
@@ -133,7 +134,7 @@ struct PersonalityQuizPage {
     this.writeCounts();
 
     const nextStep: number = this.step + 1;
-    if (nextStep < QUIZ_QUESTIONS.length) {
+    if (nextStep < getQuizQuestions().length) {
       this.step = nextStep;
       this.answered = false;
       this.selectedIndex = -1;
@@ -174,7 +175,7 @@ struct PersonalityQuizPage {
       return null;
     }).then((missionResp) => {
       if (missionResp !== null && missionResp.success && missionResp.data) {
-        promptAction.showToast({ message: `🎉 任务完成 +${missionResp.data.xp_earned} XP`, duration: 2000 });
+        promptAction.showToast({ message: $r('app.string.pquiz_toast_mission', missionResp.data.xp_earned), duration: 2000 });
       }
       onDone();
     }).catch(() => {
@@ -189,7 +190,7 @@ struct PersonalityQuizPage {
 
         QuizProgressBar({
           current: this.step + 1,
-          total: QUIZ_QUESTIONS.length
+          total: getQuizQuestions().length
         })
 
         Column() {
@@ -249,7 +250,9 @@ struct PersonalityQuizPage {
         Blank()
 
         PrimaryCTA({
-          label: this.step + 1 >= QUIZ_QUESTIONS.length ? '查看结果' : '下一题',
+          label: this.step + 1 >= getQuizQuestions().length
+            ? Res.get($r('app.string.pquiz_view_result'))
+            : Res.get($r('app.string.pquiz_next')),
           canActivate: this.selectedIndex >= 0 && !this.answered,
           onConfirm: () => {
             this.confirmAnswer();
@@ -258,7 +261,7 @@ struct PersonalityQuizPage {
           .margin({ bottom: 16 })
 
         Row() {
-          Text('← 返回')
+          Text($r('app.string.pquiz_back'))
             .fontSize(13)
             .fontColor(Colors.TextTertiary)
             .onClick(() => {
@@ -278,7 +281,7 @@ struct PersonalityQuizPage {
           LoadingProgress()
             .size({ width: 36, height: 36 })
             .color(Colors.HarmonyBlue)
-          Text('正在生成你的星际人格…')
+          Text($r('app.string.pquiz_generating'))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.TextTertiary)
             .margin({ top: Spacing.SpaceSM })

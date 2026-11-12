@@ -1,0 +1,12 @@
+{
+  "sentry_search_hint": { "zh": "搜索服务…", "en": "Search services…" },
+  "sentry_xiaoyi_suggestion": { "zh": "小艺建议", "en": "Celia Suggests" },
+  "sentry_suggestion_text": { "zh": "· 发现适合你的星球测试", "en": "· Find your perfect planet test" },
+  "sentry_badge": { "zh": "职业测评", "en": "Career Test" },
+  "sentry_avatar_label": { "zh": "+128 人已测", "en": "+128 tested" },
+  "sentry_title": { "zh": "发现你的星球人格", "en": "Discover Your Planet Personality" },
+  "sentry_subtitle": { "zh": "基于心理学模型 · 3分钟完成", "en": "Built on psychology · Takes 3 minutes" },
+  "sentry_btn_start": { "zh": "立即测试", "en": "Start Now" },
+  "sentry_footer_fast": { "zh": "3 分钟出结果", "en": "Results in 3 minutes" },
+  "sentry_footer_secure": { "zh": "· 数据安全加密 · 云端同步", "en": "· Encrypted & secure · Cloud sync" }
+}

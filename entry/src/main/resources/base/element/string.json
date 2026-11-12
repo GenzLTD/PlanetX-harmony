@@ -27,6 +27,1618 @@
     {
       "name": "terms_of_service_url",
       "value": "https://genz.ltd/legal/terms.html"
+    },
+    {
+      "name": "cand_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "cand_empty_hint",
+      "value": "候选人匹配将在这里展示"
+    },
+    {
+      "name": "cand_empty_title",
+      "value": "暂无匹配候选人"
+    },
+    {
+      "name": "cand_fallback_name",
+      "value": "候选人"
+    },
+    {
+      "name": "cand_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "cand_loading",
+      "value": "加载候选人..."
+    },
+    {
+      "name": "cand_match_count",
+      "value": "%s 人匹配"
+    },
+    {
+      "name": "cand_match_score",
+      "value": "匹配度"
+    },
+    {
+      "name": "cand_missing_id",
+      "value": "缺少职位ID"
+    },
+    {
+      "name": "cand_network_error",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "cand_not_tested",
+      "value": "未测试"
+    },
+    {
+      "name": "cand_peep_on",
+      "value": "🔒 防窥保护已开启"
+    },
+    {
+      "name": "cand_peep_standby",
+      "value": "🛡 防窥保护待命中"
+    },
+    {
+      "name": "cand_retry",
+      "value": "重试"
+    },
+    {
+      "name": "cand_title",
+      "value": "候选人管理"
+    },
+    {
+      "name": "chat_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "chat_btn_send",
+      "value": "发送"
+    },
+    {
+      "name": "chat_consent_dialog_cancel",
+      "value": "暂不"
+    },
+    {
+      "name": "chat_consent_dialog_confirm",
+      "value": "同意"
+    },
+    {
+      "name": "chat_consent_dialog_message",
+      "value": "使用 AI 问答需要你同意「AI 知识库问答」授权。同意后即可开始提问。"
+    },
+    {
+      "name": "chat_consent_dialog_title",
+      "value": "需要授权"
+    },
+    {
+      "name": "chat_consent_required_msg",
+      "value": "需要同意「AI 知识库问答」授权后才能提问。"
+    },
+    {
+      "name": "chat_input_placeholder",
+      "value": "输入你的问题..."
+    },
+    {
+      "name": "chat_network_error",
+      "value": "❌ 网络错误，请检查连接后重试"
+    },
+    {
+      "name": "chat_no_reply",
+      "value": "（无回答）"
+    },
+    {
+      "name": "chat_quota_exhausted",
+      "value": "⚠️ 今日配额已用完，明天再来吧"
+    },
+    {
+      "name": "chat_request_failed",
+      "value": "请求失败，请重试"
+    },
+    {
+      "name": "chat_role_ai",
+      "value": "🤖 AI"
+    },
+    {
+      "name": "chat_role_user",
+      "value": "👤 你"
+    },
+    {
+      "name": "chat_source_unknown",
+      "value": "未知来源"
+    },
+    {
+      "name": "chat_sources_title",
+      "value": "📚 参考来源"
+    },
+    {
+      "name": "chat_thinking",
+      "value": "正在思考…"
+    },
+    {
+      "name": "chat_title",
+      "value": "问答"
+    },
+    {
+      "name": "chat_welcome_msg",
+      "value": "你好！我是 PlanetX AI 助手 🤖\n\n我可以帮你：\n• 搜索和推荐岗位\n• 分析你的简历\n• 回答职业发展问题\n• 解释行业术语\n\n直接向我提问吧！"
+    },
+    {
+      "name": "cta_next",
+      "value": "下一题"
+    },
+    {
+      "name": "fleet_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "fleet_btn_copy",
+      "value": "复制"
+    },
+    {
+      "name": "fleet_btn_create",
+      "value": "创建舰队"
+    },
+    {
+      "name": "fleet_btn_creating",
+      "value": "创建中…"
+    },
+    {
+      "name": "fleet_btn_join",
+      "value": "加入舰队"
+    },
+    {
+      "name": "fleet_btn_joining",
+      "value": "加入中…"
+    },
+    {
+      "name": "fleet_btn_leaving",
+      "value": "退出中…"
+    },
+    {
+      "name": "fleet_create_hint",
+      "value": "你是舰长，把邀请码分享给伙伴即可入队"
+    },
+    {
+      "name": "fleet_create_placeholder",
+      "value": "给舰队起个响亮的名字"
+    },
+    {
+      "name": "fleet_create_title",
+      "value": "创建新舰队"
+    },
+    {
+      "name": "fleet_dialog_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "fleet_dialog_leave",
+      "value": "退出"
+    },
+    {
+      "name": "fleet_dialog_leave_message",
+      "value": "确定退出「%s」吗？退出后需重新邀请才能回来。"
+    },
+    {
+      "name": "fleet_invite_code_label",
+      "value": "舰队邀请码"
+    },
+    {
+      "name": "fleet_join_hint",
+      "value": "输入伙伴分享的 8 位邀请码或舰队 ID"
+    },
+    {
+      "name": "fleet_join_placeholder",
+      "value": "邀请码 / 舰队 ID"
+    },
+    {
+      "name": "fleet_join_title",
+      "value": "加入现有舰队"
+    },
+    {
+      "name": "fleet_leave_fleet",
+      "value": "退出舰队"
+    },
+    {
+      "name": "fleet_member_fallback_name",
+      "value": "星际公民 %s"
+    },
+    {
+      "name": "fleet_member_line",
+      "value": "%s 名成员 · 你是%s"
+    },
+    {
+      "name": "fleet_members_title",
+      "value": "舰员"
+    },
+    {
+      "name": "fleet_role_captain",
+      "value": "舰长"
+    },
+    {
+      "name": "fleet_role_member",
+      "value": "舰员"
+    },
+    {
+      "name": "fleet_title",
+      "value": "我的舰队"
+    },
+    {
+      "name": "fleet_toast_already_in_fleet",
+      "value": "你已在一个舰队中"
+    },
+    {
+      "name": "fleet_toast_captain_cannot_leave",
+      "value": "你是舰长，不能退出舰队"
+    },
+    {
+      "name": "fleet_toast_copied",
+      "value": "邀请码 %s 已复制"
+    },
+    {
+      "name": "fleet_toast_create_failed",
+      "value": "创建失败，请重试"
+    },
+    {
+      "name": "fleet_toast_created",
+      "value": "🎉 舰队「%s」已成立，邀请码 %s"
+    },
+    {
+      "name": "fleet_toast_invite_code",
+      "value": "邀请码：%s"
+    },
+    {
+      "name": "fleet_toast_invite_not_found",
+      "value": "舰队邀请码不存在"
+    },
+    {
+      "name": "fleet_toast_join_code_required",
+      "value": "请输入舰队 ID 或邀请码"
+    },
+    {
+      "name": "fleet_toast_join_failed",
+      "value": "加入失败，请重试"
+    },
+    {
+      "name": "fleet_toast_joined",
+      "value": "🚀 已加入「%s」"
+    },
+    {
+      "name": "fleet_toast_leave_failed",
+      "value": "退出失败"
+    },
+    {
+      "name": "fleet_toast_left",
+      "value": "已退出舰队"
+    },
+    {
+      "name": "fleet_toast_name_required",
+      "value": "请给舰队起个名字"
+    },
+    {
+      "name": "fleet_toast_name_too_long",
+      "value": "舰队名最长 50 字"
+    },
+    {
+      "name": "fleet_toast_network_error",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "game_btn_start_quiz",
+      "value": "开始星际人格测评"
+    },
+    {
+      "name": "game_entry_fleet_sub",
+      "value": "创建或加入舰队，结识星际伙伴"
+    },
+    {
+      "name": "game_entry_fleet_title",
+      "value": "我的舰队"
+    },
+    {
+      "name": "game_entry_match_sub",
+      "value": "按人格互补，1:1 匹配你的星际搭档"
+    },
+    {
+      "name": "game_entry_match_title",
+      "value": "星域匹配"
+    },
+    {
+      "name": "game_entry_quiz_sub",
+      "value": "HarmonyOS 知识挑战，答题赚经验"
+    },
+    {
+      "name": "game_entry_quiz_title",
+      "value": "星海答题"
+    },
+    {
+      "name": "game_quiz_empty_sub",
+      "value": "8 道题，1 分钟，找到你的星球身份"
+    },
+    {
+      "name": "game_quiz_empty_title",
+      "value": "还未觉醒你的星际人格"
+    },
+    {
+      "name": "game_retake",
+      "value": "重新测试"
+    },
+    {
+      "name": "game_spread_count",
+      "value": "信号传播 %d 人"
+    },
+    {
+      "name": "game_subtitle",
+      "value": "你的星际档案与冒险"
+    },
+    {
+      "name": "game_title",
+      "value": "母舰"
+    },
+    {
+      "name": "game_view_result",
+      "value": "查看结果 ›"
+    },
+    {
+      "name": "game_xp_to_next",
+      "value": "距下一级还需 %s XP"
+    },
+    {
+      "name": "hero_avatar_label",
+      "value": "+128 人已测"
+    },
+    {
+      "name": "home_badge_assessment",
+      "value": "职场测评"
+    },
+    {
+      "name": "home_btn_resume",
+      "value": "我的简历"
+    },
+    {
+      "name": "home_empty_hint",
+      "value": "职位库为空，或尚未登录。"
+    },
+    {
+      "name": "home_error_load_failed",
+      "value": "职位库加载失败"
+    },
+    {
+      "name": "home_error_load_retry",
+      "value": "加载失败，请下拉重试"
+    },
+    {
+      "name": "home_job_unnamed",
+      "value": "未命名职位"
+    },
+    {
+      "name": "home_loading",
+      "value": "正在加载..."
+    },
+    {
+      "name": "home_section_jobs",
+      "value": "职位库"
+    },
+    {
+      "name": "home_subtitle",
+      "value": "简历和职位库"
+    },
+    {
+      "name": "home_title",
+      "value": "求职"
+    },
+    {
+      "name": "idx_badge_assessment",
+      "value": "职场测评"
+    },
+    {
+      "name": "idx_btn_agree",
+      "value": "同意并继续"
+    },
+    {
+      "name": "idx_btn_decline",
+      "value": "不同意"
+    },
+    {
+      "name": "idx_privacy_and",
+      "value": "与"
+    },
+    {
+      "name": "idx_privacy_body_lead",
+      "value": "我们非常重视你的个人信息与隐私保护。使用本应用前，请阅读并同意"
+    },
+    {
+      "name": "idx_privacy_body_tail",
+      "value": "。我们仅会依据隐私政策收集必要的信息（如账号邮箱、简历资料、测试答案），用于提供人格测评与求职服务。"
+    },
+    {
+      "name": "idx_privacy_decline_note",
+      "value": "不同意并退出，应用不会收集你的任何信息"
+    },
+    {
+      "name": "idx_privacy_policy",
+      "value": "《隐私政策》"
+    },
+    {
+      "name": "idx_privacy_terms",
+      "value": "《服务条款》"
+    },
+    {
+      "name": "idx_privacy_title",
+      "value": "欢迎使用 PlanetX"
+    },
+    {
+      "name": "idx_slogan",
+      "value": "3分钟测试，解锁职场潜能"
+    },
+    {
+      "name": "idx_status_connecting",
+      "value": "正在连接服务..."
+    },
+    {
+      "name": "idx_status_init_failed",
+      "value": "初始化失败: %s"
+    },
+    {
+      "name": "idx_status_initializing",
+      "value": "正在初始化..."
+    },
+    {
+      "name": "idx_status_loaded",
+      "value": "加载完成"
+    },
+    {
+      "name": "idx_status_timeout_offline",
+      "value": "初始化超时，进入离线模式"
+    },
+    {
+      "name": "idx_status_wait_privacy",
+      "value": "等待隐私协议确认"
+    },
+    {
+      "name": "jobdt_agree",
+      "value": "同意"
+    },
+    {
+      "name": "jobdt_apply",
+      "value": "立即投递"
+    },
+    {
+      "name": "jobdt_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "jobdt_consent_message",
+      "value": "允许基于企业名称查询工商与风险信息（优先企查查；不可用时可能降级为 AI 参考评估），用于岗位旁的企业风险参考，非正式个人征信报告。"
+    },
+    {
+      "name": "jobdt_consent_title",
+      "value": "需要授权：企业风险查询"
+    },
+    {
+      "name": "jobdt_credit_capital",
+      "value": "注册资本 %s"
+    },
+    {
+      "name": "jobdt_credit_check",
+      "value": "查企业信用"
+    },
+    {
+      "name": "jobdt_credit_checked",
+      "value": "已查信用"
+    },
+    {
+      "name": "jobdt_credit_checking",
+      "value": "查询中"
+    },
+    {
+      "name": "jobdt_credit_default_title",
+      "value": "企业信用"
+    },
+    {
+      "name": "jobdt_credit_established",
+      "value": "成立日期 %s"
+    },
+    {
+      "name": "jobdt_credit_executives",
+      "value": "高管 %s"
+    },
+    {
+      "name": "jobdt_credit_industry",
+      "value": "行业 %s"
+    },
+    {
+      "name": "jobdt_credit_legal",
+      "value": "法定代表人 %s"
+    },
+    {
+      "name": "jobdt_credit_need_consent",
+      "value": "需要授权后才能查企业信用"
+    },
+    {
+      "name": "jobdt_credit_status",
+      "value": "登记状态 %s"
+    },
+    {
+      "name": "jobdt_credit_unavailable",
+      "value": "企业信用暂时查不到"
+    },
+    {
+      "name": "jobdt_description",
+      "value": "职位描述"
+    },
+    {
+      "name": "jobdt_favorite",
+      "value": "❤ 收藏"
+    },
+    {
+      "name": "jobdt_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "jobdt_loading",
+      "value": "加载中..."
+    },
+    {
+      "name": "jobdt_missing_id",
+      "value": "缺少岗位ID"
+    },
+    {
+      "name": "jobdt_network_failed",
+      "value": "网络请求失败"
+    },
+    {
+      "name": "jobdt_peep_on",
+      "value": "🔒 防窥保护已开启"
+    },
+    {
+      "name": "jobdt_peep_standby",
+      "value": "🛡 防窥保护待命中"
+    },
+    {
+      "name": "jobdt_requirements",
+      "value": "任职要求"
+    },
+    {
+      "name": "jobdt_retry",
+      "value": "重试"
+    },
+    {
+      "name": "jobdt_source_ai",
+      "value": "AI 参考"
+    },
+    {
+      "name": "jobdt_source_qcc",
+      "value": "企查查"
+    },
+    {
+      "name": "jobdt_title",
+      "value": "岗位详情"
+    },
+    {
+      "name": "jobmg_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "jobmg_btn_candidates",
+      "value": "候选"
+    },
+    {
+      "name": "jobmg_btn_delete",
+      "value": "删除"
+    },
+    {
+      "name": "jobmg_btn_edit",
+      "value": "编辑"
+    },
+    {
+      "name": "jobmg_btn_save",
+      "value": "保存发布"
+    },
+    {
+      "name": "jobmg_cancel",
+      "value": "← 取消"
+    },
+    {
+      "name": "jobmg_delete_failed",
+      "value": "删除失败"
+    },
+    {
+      "name": "jobmg_deleted",
+      "value": "职位已删除"
+    },
+    {
+      "name": "jobmg_edit_title",
+      "value": "编辑职位"
+    },
+    {
+      "name": "jobmg_empty_hint",
+      "value": "点击下方按钮发布第一个职位"
+    },
+    {
+      "name": "jobmg_empty_title",
+      "value": "暂无发布职位"
+    },
+    {
+      "name": "jobmg_input_placeholder",
+      "value": "请输入%s"
+    },
+    {
+      "name": "jobmg_label_description",
+      "value": "职位描述"
+    },
+    {
+      "name": "jobmg_label_location",
+      "value": "工作地点"
+    },
+    {
+      "name": "jobmg_label_requirements",
+      "value": "任职要求（每行一条）"
+    },
+    {
+      "name": "jobmg_label_salary",
+      "value": "薪资范围"
+    },
+    {
+      "name": "jobmg_label_title",
+      "value": "职位名称 *"
+    },
+    {
+      "name": "jobmg_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "jobmg_loading_list",
+      "value": "加载职位列表..."
+    },
+    {
+      "name": "jobmg_network_error",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "jobmg_new_title",
+      "value": "发布新职位"
+    },
+    {
+      "name": "jobmg_published",
+      "value": "职位已发布"
+    },
+    {
+      "name": "jobmg_save_failed",
+      "value": "保存失败"
+    },
+    {
+      "name": "jobmg_status_active",
+      "value": "🟢 招聘中"
+    },
+    {
+      "name": "jobmg_status_closed",
+      "value": "🔴 已关闭"
+    },
+    {
+      "name": "jobmg_status_draft",
+      "value": "📝 草稿"
+    },
+    {
+      "name": "jobmg_title",
+      "value": "职位管理"
+    },
+    {
+      "name": "jobmg_title_required",
+      "value": "请输入职位名称"
+    },
+    {
+      "name": "jobmg_updated",
+      "value": "职位已更新"
+    },
+    {
+      "name": "lmbtn_label",
+      "value": "按钮"
+    },
+    {
+      "name": "lmload_message",
+      "value": "加载中..."
+    },
+    {
+      "name": "login_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "login_btn_huawei_authorizing",
+      "value": "授权中..."
+    },
+    {
+      "name": "login_btn_huawei_login",
+      "value": "华为账号登录"
+    },
+    {
+      "name": "login_btn_login",
+      "value": "登录"
+    },
+    {
+      "name": "login_btn_processing",
+      "value": "处理中..."
+    },
+    {
+      "name": "login_btn_register",
+      "value": "注册"
+    },
+    {
+      "name": "login_dialog_got_it",
+      "value": "知道了"
+    },
+    {
+      "name": "login_err_auth_not_ready",
+      "value": "认证服务未初始化，请重启应用"
+    },
+    {
+      "name": "login_err_email_required",
+      "value": "请输入邮箱地址"
+    },
+    {
+      "name": "login_err_huawei_cert_mismatch",
+      "value": "应用签名证书指纹校验失败，请在 AGC 配置证书指纹"
+    },
+    {
+      "name": "login_err_huawei_config_missing",
+      "value": "华为账号应用配置缺失（client_id 未配置或 Profile 无效），请在 AGC 检查"
+    },
+    {
+      "name": "login_err_huawei_login_failed",
+      "value": "华为登录失败"
+    },
+    {
+      "name": "login_err_hw_fail",
+      "value": "华为授权失败 (%s: %s)"
+    },
+    {
+      "name": "login_err_name_required",
+      "value": "请输入你的姓名"
+    },
+    {
+      "name": "login_err_network",
+      "value": "网络错误，请检查网络后重试"
+    },
+    {
+      "name": "login_err_no_auth_code",
+      "value": "授权失败，未能获取授权码"
+    },
+    {
+      "name": "login_err_operation_failed",
+      "value": "操作失败，请重试"
+    },
+    {
+      "name": "login_err_password_short",
+      "value": "密码至少需要8个字符"
+    },
+    {
+      "name": "login_err_server_unreachable",
+      "value": "无法连接服务器 (后端可能未启动)"
+    },
+    {
+      "name": "login_has_account",
+      "value": "已有账号？"
+    },
+    {
+      "name": "login_no_account",
+      "value": "还没有账号？"
+    },
+    {
+      "name": "login_or",
+      "value": "  或  "
+    },
+    {
+      "name": "login_placeholder_email",
+      "value": "邮箱地址"
+    },
+    {
+      "name": "login_placeholder_name",
+      "value": "姓名"
+    },
+    {
+      "name": "login_placeholder_password",
+      "value": "密码（至少8位）"
+    },
+    {
+      "name": "login_privacy_policy",
+      "value": "隐私政策"
+    },
+    {
+      "name": "login_subtitle_login",
+      "value": "登录后同步人格与求职数据"
+    },
+    {
+      "name": "login_subtitle_register",
+      "value": "创建你的求职账号"
+    },
+    {
+      "name": "login_success_huawei",
+      "value": "华为账号登录成功！"
+    },
+    {
+      "name": "login_success_login",
+      "value": "登录成功！正在返回..."
+    },
+    {
+      "name": "login_success_register",
+      "value": "注册成功！正在返回..."
+    },
+    {
+      "name": "login_terms_and",
+      "value": " 和 "
+    },
+    {
+      "name": "login_terms_of_service",
+      "value": "服务条款"
+    },
+    {
+      "name": "login_terms_prefix",
+      "value": "登录即表示你同意 PlanetX "
+    },
+    {
+      "name": "login_title_login",
+      "value": "欢迎回来"
+    },
+    {
+      "name": "login_title_register",
+      "value": "注册 PlanetX"
+    },
+    {
+      "name": "login_url_risk_message",
+      "value": "安全检测发现该链接存在风险（%s），已阻止打开。\n%s"
+    },
+    {
+      "name": "login_url_risk_title",
+      "value": "链接安全提醒"
+    },
+    {
+      "name": "match_ack_accepted",
+      "value": "已确认，等待对方回应"
+    },
+    {
+      "name": "match_ack_rejected",
+      "value": "已拒绝该共识"
+    },
+    {
+      "name": "match_ack_verified",
+      "value": "🎉 双向共识达成！可完成匹配任务领 XP"
+    },
+    {
+      "name": "match_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "match_btn_accept",
+      "value": "接受"
+    },
+    {
+      "name": "match_btn_complete_mission",
+      "value": "完成匹配任务 +50 XP"
+    },
+    {
+      "name": "match_btn_reject",
+      "value": "拒绝"
+    },
+    {
+      "name": "match_btn_rematch",
+      "value": "重新匹配"
+    },
+    {
+      "name": "match_btn_scanning",
+      "value": "扫描中…"
+    },
+    {
+      "name": "match_btn_start",
+      "value": "开始匹配"
+    },
+    {
+      "name": "match_btn_submitting",
+      "value": "提交中…"
+    },
+    {
+      "name": "match_consensus_confirmed",
+      "value": "已确认 · %s"
+    },
+    {
+      "name": "match_consensus_failed",
+      "value": "契合度未达共识阈值"
+    },
+    {
+      "name": "match_consensus_incoming",
+      "value": "收到匹配 · %s"
+    },
+    {
+      "name": "match_consensus_outgoing",
+      "value": "发起匹配 · %s"
+    },
+    {
+      "name": "match_consensus_passed",
+      "value": "契合度达标，等待对方确认"
+    },
+    {
+      "name": "match_consensus_score_pending",
+      "value": "契合度 %s 分 · 待确认"
+    },
+    {
+      "name": "match_consensus_section_title",
+      "value": "匹配共识"
+    },
+    {
+      "name": "match_consensus_verified",
+      "value": "双向共识已确认 ✅"
+    },
+    {
+      "name": "match_consensus_weak",
+      "value": "契合度偏弱，建议邀请更多舰员"
+    },
+    {
+      "name": "match_err_consensus_required",
+      "value": "需先达成双向共识"
+    },
+    {
+      "name": "match_err_fleet_required",
+      "value": "请先加入或创建舰队"
+    },
+    {
+      "name": "match_err_fleet_too_small",
+      "value": "舰队内暂无其他成员，先邀请伙伴入队吧"
+    },
+    {
+      "name": "match_err_match_failed",
+      "value": "匹配失败，请重试"
+    },
+    {
+      "name": "match_err_mission_failed",
+      "value": "任务提交失败"
+    },
+    {
+      "name": "match_err_network",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "match_err_operation_failed",
+      "value": "操作失败"
+    },
+    {
+      "name": "match_err_personality_required",
+      "value": "请先完成星际人格测评"
+    },
+    {
+      "name": "match_guard_fleet_btn",
+      "value": "去舰队"
+    },
+    {
+      "name": "match_guard_fleet_subtitle",
+      "value": "匹配在你的舰队成员中进行，先找到你的星际伙伴"
+    },
+    {
+      "name": "match_guard_fleet_title",
+      "value": "先加入或创建舰队"
+    },
+    {
+      "name": "match_guard_quiz_btn",
+      "value": "去测评"
+    },
+    {
+      "name": "match_guard_quiz_subtitle",
+      "value": "匹配以人格互补为规则，先觉醒你的星球身份"
+    },
+    {
+      "name": "match_guard_quiz_title",
+      "value": "先完成星际人格测评"
+    },
+    {
+      "name": "match_match_headline",
+      "value": "人格互补 · 1:1 匹配"
+    },
+    {
+      "name": "match_match_score",
+      "value": "契合度 %s 分"
+    },
+    {
+      "name": "match_mission_complete_toast",
+      "value": "🎉 匹配任务完成 +%s XP"
+    },
+    {
+      "name": "match_mission_done_badge",
+      "value": "✅ 匹配任务已完成"
+    },
+    {
+      "name": "match_mission_done_toast",
+      "value": "任务已完成过啦"
+    },
+    {
+      "name": "match_my_profile",
+      "value": "我的人格：%s · 舰队 %s"
+    },
+    {
+      "name": "match_result_headline",
+      "value": "为你找到最佳星际搭档"
+    },
+    {
+      "name": "match_team_size",
+      "value": "%s 人"
+    },
+    {
+      "name": "match_title",
+      "value": "星域匹配"
+    },
+    {
+      "name": "pboard_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "pboard_empty",
+      "value": "还没有发布的职位。"
+    },
+    {
+      "name": "pboard_footer_note",
+      "value": "发布、修改和下架这一版先不开放。"
+    },
+    {
+      "name": "pboard_forbidden_desc",
+      "value": "发布、修改和下架需要支持者版。本版本暂未开放付费。"
+    },
+    {
+      "name": "pboard_forbidden_hint",
+      "value": "开通支持者版之后，这里列出你发布的职位。候选人从某一条职位进入。"
+    },
+    {
+      "name": "pboard_forbidden_title",
+      "value": "我发布的职位"
+    },
+    {
+      "name": "pboard_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "pboard_loading",
+      "value": "加载中..."
+    },
+    {
+      "name": "pboard_status_active",
+      "value": "展示中"
+    },
+    {
+      "name": "pboard_status_closed",
+      "value": "已下架"
+    },
+    {
+      "name": "pboard_status_draft",
+      "value": "草稿"
+    },
+    {
+      "name": "pboard_summary",
+      "value": "已发布 %s 条"
+    },
+    {
+      "name": "pboard_summary_with_limit",
+      "value": "已发布 %s 条，上限 %s"
+    },
+    {
+      "name": "pboard_title",
+      "value": "合伙人"
+    },
+    {
+      "name": "pboard_unnamed_job",
+      "value": "未命名职位"
+    },
+    {
+      "name": "pdash_default_name",
+      "value": "合伙人"
+    },
+    {
+      "name": "pdash_edit",
+      "value": "编辑"
+    },
+    {
+      "name": "pdash_enterprise_cta",
+      "value": "了解企业定制方案"
+    },
+    {
+      "name": "pdash_feature_analytics",
+      "value": "数据分析看板"
+    },
+    {
+      "name": "pdash_feature_candidates",
+      "value": "查看候选人"
+    },
+    {
+      "name": "pdash_feature_notify",
+      "value": "智能匹配通知"
+    },
+    {
+      "name": "pdash_feature_post",
+      "value": "发布职位"
+    },
+    {
+      "name": "pdash_feature_saas",
+      "value": "自定义 SaaS 定制"
+    },
+    {
+      "name": "pdash_load_error_retry",
+      "value": "加载失败，请下拉重试"
+    },
+    {
+      "name": "pdash_loading",
+      "value": "加载中..."
+    },
+    {
+      "name": "pdash_my_jobs",
+      "value": "我的职位"
+    },
+    {
+      "name": "pdash_no_jobs",
+      "value": "还没有发布职位"
+    },
+    {
+      "name": "pdash_post_first_job",
+      "value": "发布第一个职位"
+    },
+    {
+      "name": "pdash_publish_job",
+      "value": "+ 发布职位"
+    },
+    {
+      "name": "pdash_stat_active",
+      "value": "招聘中"
+    },
+    {
+      "name": "pdash_stat_candidates",
+      "value": "候选人"
+    },
+    {
+      "name": "pdash_stat_published",
+      "value": "发布职位"
+    },
+    {
+      "name": "pdash_status_active",
+      "value": "招聘中"
+    },
+    {
+      "name": "pdash_status_closed",
+      "value": "已关闭"
+    },
+    {
+      "name": "pdash_status_paused",
+      "value": "已暂停"
+    },
+    {
+      "name": "pdash_tag_contact",
+      "value": "联系我们"
+    },
+    {
+      "name": "pdash_tag_pro_only",
+      "value": "pro 专属"
+    },
+    {
+      "name": "pdash_tag_supporter_up",
+      "value": "supporter 起"
+    },
+    {
+      "name": "pdash_tier_pro",
+      "value": "PRO 合伙人"
+    },
+    {
+      "name": "pdash_tier_supporter",
+      "value": "SUPPORTER 合伙人"
+    },
+    {
+      "name": "pdash_title",
+      "value": "🤝 Job合伙人"
+    },
+    {
+      "name": "pdash_upgrade_cta",
+      "value": "升级为 Supporter 合伙人"
+    },
+    {
+      "name": "pdash_upgrade_subtitle",
+      "value": "发布职位，寻找匹配的优秀候选人"
+    },
+    {
+      "name": "pdash_upgrade_title",
+      "value": "成为 Job合伙人"
+    },
+    {
+      "name": "pdash_view_candidates",
+      "value": "查看候选人 →"
+    },
+    {
+      "name": "pquiz_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "pquiz_generating",
+      "value": "正在生成你的星际人格…"
+    },
+    {
+      "name": "pquiz_next",
+      "value": "下一题"
+    },
+    {
+      "name": "pquiz_toast_mission",
+      "value": "🎉 任务完成 +%d XP"
+    },
+    {
+      "name": "pquiz_view_result",
+      "value": "查看结果"
+    },
+    {
+      "name": "profile_loading",
+      "value": "加载中..."
+    },
+    {
+      "name": "profile_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "profile_menu_ai",
+      "value": "AI 助手"
+    },
+    {
+      "name": "profile_menu_points",
+      "value": "积分中心"
+    },
+    {
+      "name": "profile_menu_reports",
+      "value": "测评报告"
+    },
+    {
+      "name": "profile_menu_resume",
+      "value": "我的简历"
+    },
+    {
+      "name": "profile_menu_settings",
+      "value": "设置"
+    },
+    {
+      "name": "profile_partner_jobs",
+      "value": "我发布的职位"
+    },
+    {
+      "name": "profile_partner_title",
+      "value": "合伙人"
+    },
+    {
+      "name": "profile_stat_ask",
+      "value": "问答余量"
+    },
+    {
+      "name": "profile_stat_report",
+      "value": "报告"
+    },
+    {
+      "name": "profile_stat_resume",
+      "value": "简历"
+    },
+    {
+      "name": "profile_tier_enterprise",
+      "value": "企业版"
+    },
+    {
+      "name": "profile_tier_free",
+      "value": "免费版"
+    },
+    {
+      "name": "profile_tier_pro",
+      "value": "专业版"
+    },
+    {
+      "name": "profile_tier_supporter",
+      "value": "支持者版"
+    },
+    {
+      "name": "profile_toast_coming",
+      "value": "%s功能建设中，敬请期待"
+    },
+    {
+      "name": "profile_user_default",
+      "value": "用户"
+    },
+    {
+      "name": "qprog_counter",
+      "value": "第 %s / %s 题"
+    },
+    {
+      "name": "quizgame_answer_correct",
+      "value": "✓ 答对了 +%s 分"
+    },
+    {
+      "name": "quizgame_answer_wrong",
+      "value": "✗ 答错了，本题 %s 分"
+    },
+    {
+      "name": "quizgame_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "quizgame_challenge_desc",
+      "value": "5 道题，答对赚积分，检验你的鸿蒙功底"
+    },
+    {
+      "name": "quizgame_challenge_title",
+      "value": "HarmonyOS 知识挑战"
+    },
+    {
+      "name": "quizgame_completed",
+      "value": "已完结"
+    },
+    {
+      "name": "quizgame_current_score",
+      "value": "当前 %s 分"
+    },
+    {
+      "name": "quizgame_history_empty",
+      "value": "还没有答题记录，来挑战第一局吧"
+    },
+    {
+      "name": "quizgame_history_score",
+      "value": "答对 %s/%s · %s 分"
+    },
+    {
+      "name": "quizgame_history_title",
+      "value": "答题历史"
+    },
+    {
+      "name": "quizgame_network_error",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "quizgame_next_question",
+      "value": "下一题"
+    },
+    {
+      "name": "quizgame_offline",
+      "value": "离线模式，暂不可答题"
+    },
+    {
+      "name": "quizgame_play_again",
+      "value": "再来一轮"
+    },
+    {
+      "name": "quizgame_progress",
+      "value": "第 %s / %s 题"
+    },
+    {
+      "name": "quizgame_result_fail",
+      "value": "结算失败"
+    },
+    {
+      "name": "quizgame_result_summary",
+      "value": "答对 %s/%s 题 · %s 分"
+    },
+    {
+      "name": "quizgame_resulting",
+      "value": "结算中…"
+    },
+    {
+      "name": "quizgame_start",
+      "value": "开始答题"
+    },
+    {
+      "name": "quizgame_start_fail_retry",
+      "value": "开始失败，请重试"
+    },
+    {
+      "name": "quizgame_starting",
+      "value": "正在出题…"
+    },
+    {
+      "name": "quizgame_submit_answer",
+      "value": "提交答案"
+    },
+    {
+      "name": "quizgame_submit_fail_retry",
+      "value": "提交失败，请重试"
+    },
+    {
+      "name": "quizgame_submitting",
+      "value": "提交中…"
+    },
+    {
+      "name": "quizgame_title",
+      "value": "星海答题"
+    },
+    {
+      "name": "quizgame_view_result",
+      "value": "查看结果"
+    },
+    {
+      "name": "result_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "result_back_fleet",
+      "value": "回到舰队"
+    },
+    {
+      "name": "result_back_hub",
+      "value": "回到母舰"
+    },
+    {
+      "name": "result_back_match",
+      "value": "回到匹配"
+    },
+    {
+      "name": "result_copy_failed",
+      "value": "复制失败，请长按文案手动复制"
+    },
+    {
+      "name": "result_copy_share",
+      "value": "复制分享文案"
+    },
+    {
+      "name": "result_copy_success",
+      "value": "已复制分享文案"
+    },
+    {
+      "name": "result_loading",
+      "value": "读取人格档案…"
+    },
+    {
+      "name": "result_missing_hint",
+      "value": "先回母舰做一次 8 道题的星际人格测评"
+    },
+    {
+      "name": "result_missing_title",
+      "value": "还没有人格结果"
+    },
+    {
+      "name": "result_retake",
+      "value": "重新测试"
+    },
+    {
+      "name": "result_share_brand",
+      "value": "PlanetX · 星际人格认证"
+    },
+    {
+      "name": "result_sync_hint",
+      "value": "数据可同步至 PlanetX 完整版"
+    },
+    {
+      "name": "resume_back",
+      "value": "← 返回"
+    },
+    {
+      "name": "resume_btn_upload",
+      "value": "上传简历"
+    },
+    {
+      "name": "resume_empty",
+      "value": "暂无简历"
+    },
+    {
+      "name": "resume_empty_hint",
+      "value": "上传你的第一份简历开始求职"
+    },
+    {
+      "name": "resume_go_login",
+      "value": "去登录"
+    },
+    {
+      "name": "resume_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "resume_loading",
+      "value": "加载简历列表..."
+    },
+    {
+      "name": "resume_login_hint",
+      "value": "登录后可管理你的简历"
+    },
+    {
+      "name": "resume_login_required",
+      "value": "请先登录"
+    },
+    {
+      "name": "resume_network_error",
+      "value": "网络错误，请重试"
+    },
+    {
+      "name": "resume_peep_idle",
+      "value": "🛡 防窥保护待命中"
+    },
+    {
+      "name": "resume_peep_on",
+      "value": "🔒 防窥保护已开启"
+    },
+    {
+      "name": "resume_picker_error",
+      "value": "打开文件选择器失败: %s"
+    },
+    {
+      "name": "resume_title",
+      "value": "我的简历"
+    },
+    {
+      "name": "resume_txt_only",
+      "value": "暂只支持纯文本简历（.txt / .md）"
+    },
+    {
+      "name": "resume_unknown_error",
+      "value": "未知错误"
+    },
+    {
+      "name": "resume_unnamed",
+      "value": "未命名简历"
+    },
+    {
+      "name": "resume_upload_error",
+      "value": "上传失败: %s"
+    },
+    {
+      "name": "resume_upload_failed_retry",
+      "value": "上传失败，请重试"
+    },
+    {
+      "name": "resume_upload_plus",
+      "value": "＋ 上传"
+    },
+    {
+      "name": "resume_upload_success",
+      "value": "上传成功"
+    },
+    {
+      "name": "resume_uploading",
+      "value": "上传中…"
+    },
+    {
+      "name": "sentry_avatar_label",
+      "value": "+128 人已测"
+    },
+    {
+      "name": "sentry_badge",
+      "value": "职业测评"
+    },
+    {
+      "name": "sentry_btn_start",
+      "value": "立即测试"
+    },
+    {
+      "name": "sentry_footer_fast",
+      "value": "3 分钟出结果"
+    },
+    {
+      "name": "sentry_footer_secure",
+      "value": "· 数据安全加密 · 云端同步"
+    },
+    {
+      "name": "sentry_search_hint",
+      "value": "搜索服务…"
+    },
+    {
+      "name": "sentry_subtitle",
+      "value": "基于心理学模型 · 3分钟完成"
+    },
+    {
+      "name": "sentry_suggestion_text",
+      "value": "· 发现适合你的星球测试"
+    },
+    {
+      "name": "sentry_title",
+      "value": "发现你的星球人格"
+    },
+    {
+      "name": "sentry_xiaoyi_suggestion",
+      "value": "小艺建议"
+    },
+    {
+      "name": "tab_ask",
+      "value": "问答"
+    },
+    {
+      "name": "tab_career",
+      "value": "求职"
+    },
+    {
+      "name": "tab_hub",
+      "value": "母舰"
+    },
+    {
+      "name": "tab_profile",
+      "value": "我的"
     }
   ]
 }

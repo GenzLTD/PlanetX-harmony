@@ -7,6 +7,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
 import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
+import { Res } from '../common/Res';
 
 // 岗位详情数据类型
 interface JobDetail {
@@ -80,7 +81,7 @@ struct JobDetailPage {
     this.networkAdapter = adapters.network;
 
     if (!this.jobId) {
-      this.errorMsg = '缺少岗位ID';
+      this.errorMsg = Res.get($r('app.string.jobdt_missing_id'));
       this.isLoading = false;
       return;
     }
@@ -95,10 +96,10 @@ struct JobDetailPage {
           this.job.salary = this.job.salary_range;
         }
       } else {
-        this.errorMsg = response.error?.message || '加载失败';
+        this.errorMsg = response.error?.message || Res.get($r('app.string.jobdt_load_failed'));
       }
     } catch (e) {
-      const msg = (e instanceof Error) ? e.message : '网络请求失败';
+      const msg = (e instanceof Error) ? e.message : Res.get($r('app.string.jobdt_network_failed'));
       this.errorMsg = msg;
     }
     this.isLoading = false;
@@ -124,11 +125,11 @@ struct JobDetailPage {
       }
     }
     const dialog = await promptAction.showDialog({
-      title: '需要授权：企业风险查询',
-      message: '允许基于企业名称查询工商与风险信息（优先企查查；不可用时可能降级为 AI 参考评估），用于岗位旁的企业风险参考，非正式个人征信报告。',
+      title: $r('app.string.jobdt_consent_title'),
+      message: $r('app.string.jobdt_consent_message'),
       buttons: [
-        { text: '取消', color: '#6B7280' },
-        { text: '同意', color: '#2563EB' }
+        { text: $r('app.string.jobdt_cancel'), color: '#6B7280' },
+        { text: $r('app.string.jobdt_agree'), color: '#2563EB' }
       ]
     });
     if (dialog.index !== 1) {
@@ -149,7 +150,7 @@ struct JobDetailPage {
     }
     const allowed = await this.ensureCreditConsent();
     if (!allowed) {
-      this.creditError = '需要授权后才能查企业信用';
+      this.creditError = Res.get($r('app.string.jobdt_credit_need_consent'));
       return;
     }
     this.creditLoading = true;
@@ -161,7 +162,7 @@ struct JobDetailPage {
     );
     this.creditLoading = false;
     if (!response.success || !response.data) {
-      this.creditError = response.error?.message || '企业信用暂时查不到';
+      this.creditError = response.error?.message || Res.get($r('app.string.jobdt_credit_unavailable'));
       return;
     }
     const body = response.data;
@@ -180,7 +181,7 @@ struct JobDetailPage {
     }
     const source = this.strField(body, 'source');
     this.creditReport = this.strField(extracted, 'report_type');
-    this.creditSource = (source === 'qcc' || extended) ? '企查查' : 'AI 参考';
+    this.creditSource = (source === 'qcc' || extended) ? Res.get($r('app.string.jobdt_source_qcc')) : Res.get($r('app.string.jobdt_source_ai'));
     this.creditRisk = this.strField(risk, 'level');
     this.creditLegal = this.strField(companyInfo, 'legal_person');
     this.creditCapital = this.strField(companyInfo, 'registered_capital');
@@ -204,7 +205,7 @@ struct JobDetailPage {
         .backgroundColor(Color.Transparent)
         .onClick(() => router.back())
 
-        Text('岗位详情')
+        Text($r('app.string.jobdt_title'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .layoutWeight(1)
@@ -224,7 +225,7 @@ struct JobDetailPage {
       if (this.isLoading) {
         Column() {
           LoadingProgress().width(36).height(36).color($r('app.color.harmony_blue'))
-          Text('加载中...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.jobdt_loading')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%')
         .layoutWeight(1)
@@ -235,7 +236,7 @@ struct JobDetailPage {
         Column() {
           Text('😵').fontSize(48)
           Text(this.errorMsg).fontSize(15).fontColor('#6B7280').margin({ top: 12 })
-          Button('重试').margin({ top: 16 }).onClick(() => {
+          Button($r('app.string.jobdt_retry')).margin({ top: 16 }).onClick(() => {
             this.isLoading = true;
             this.errorMsg = '';
             this.init();
@@ -269,7 +270,7 @@ struct JobDetailPage {
   buildPrivacyBanner() {
     if (this.antiPeepSupported) {
       Row() {
-        Text(this.antiPeepProtected ? '🔒 防窥保护已开启' : '🛡 防窥保护待命中')
+        Text(this.antiPeepProtected ? $r('app.string.jobdt_peep_on') : $r('app.string.jobdt_peep_standby'))
           .fontSize(11)
           .fontColor(this.antiPeepProtected ? '#22C55E' : '#9CA3AF')
       }
@@ -337,7 +338,7 @@ struct JobDetailPage {
       }
 
       if (this.job!.company) {
-        Button(this.creditLoading ? '查询中' : (this.creditSource ? '已查信用' : '查企业信用'))
+        Button(this.creditLoading ? $r('app.string.jobdt_credit_checking') : (this.creditSource ? $r('app.string.jobdt_credit_checked') : $r('app.string.jobdt_credit_check')))
           .fontSize(13)
           .margin({ top: 16 })
           .enabled(!this.creditLoading)
@@ -350,20 +351,20 @@ struct JobDetailPage {
         if (this.creditSource) {
           Column() {
             Row() {
-              Text(this.creditReport || '企业信用').fontSize(14).fontWeight(FontWeight.Bold)
+              Text(this.creditReport || Res.get($r('app.string.jobdt_credit_default_title'))).fontSize(14).fontWeight(FontWeight.Bold)
               Text(this.creditSource).fontSize(11).margin({ left: 8 })
               if (this.creditRisk) {
                 Text(this.creditRisk).fontSize(11).margin({ left: 8 })
               }
             }
             .width('100%')
-            if (this.creditLegal) { Text(`法定代表人 ${this.creditLegal}`).fontSize(12).margin({ top: 6 }) }
-            if (this.creditCapital) { Text(`注册资本 ${this.creditCapital}`).fontSize(12).margin({ top: 4 }) }
-            if (this.creditEstablished) { Text(`成立日期 ${this.creditEstablished}`).fontSize(12).margin({ top: 4 }) }
-            if (this.creditStatus) { Text(`登记状态 ${this.creditStatus}`).fontSize(12).margin({ top: 4 }) }
-            if (this.creditIndustry) { Text(`行业 ${this.creditIndustry}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditLegal) { Text(Res.getf($r('app.string.jobdt_credit_legal'), this.creditLegal)).fontSize(12).margin({ top: 6 }) }
+            if (this.creditCapital) { Text(Res.getf($r('app.string.jobdt_credit_capital'), this.creditCapital)).fontSize(12).margin({ top: 4 }) }
+            if (this.creditEstablished) { Text(Res.getf($r('app.string.jobdt_credit_established'), this.creditEstablished)).fontSize(12).margin({ top: 4 }) }
+            if (this.creditStatus) { Text(Res.getf($r('app.string.jobdt_credit_status'), this.creditStatus)).fontSize(12).margin({ top: 4 }) }
+            if (this.creditIndustry) { Text(Res.getf($r('app.string.jobdt_credit_industry'), this.creditIndustry)).fontSize(12).margin({ top: 4 }) }
             if (this.creditRiskSummary) { Text(this.creditRiskSummary).fontSize(12).margin({ top: 6 }) }
-            if (this.creditExecutives) { Text(`高管 ${this.creditExecutives}`).fontSize(12).margin({ top: 4 }) }
+            if (this.creditExecutives) { Text(Res.getf($r('app.string.jobdt_credit_executives'), this.creditExecutives)).fontSize(12).margin({ top: 4 }) }
             if (this.creditSummary) { Text(this.creditSummary).fontSize(12).margin({ top: 6 }) }
             if (this.creditWarning) { Text(this.creditWarning).fontSize(12).fontColor('#B45309').margin({ top: 6 }) }
           }
@@ -385,7 +386,7 @@ struct JobDetailPage {
   @Builder
   buildDescription() {
     Column() {
-      Text('职位描述')
+      Text($r('app.string.jobdt_description'))
         .fontSize(16).fontWeight(FontWeight.Bold).fontColor('#1F2937')
 
       if (this.job!.description) {
@@ -394,7 +395,7 @@ struct JobDetailPage {
       }
 
       if (this.job!.requirements && this.job!.requirements.length > 0) {
-        Text('任职要求')
+        Text($r('app.string.jobdt_requirements'))
           .fontSize(16).fontWeight(FontWeight.Bold).fontColor('#1F2937')
           .margin({ top: 20 })
 
@@ -420,7 +421,7 @@ struct JobDetailPage {
   @Builder
   buildBottomBar() {
     Row() {
-      Button('❤ 收藏')
+      Button($r('app.string.jobdt_favorite'))
         .fontSize(14)
         .backgroundColor('#F3F4F6')
         .fontColor('#374151')
@@ -428,7 +429,7 @@ struct JobDetailPage {
         .height(44)
         .width(100)
 
-      Button('立即投递')
+      Button($r('app.string.jobdt_apply'))
         .fontSize(15).fontWeight(FontWeight.Bold)
         .backgroundColor($r('app.color.harmony_blue'))
         .fontColor('#FFFFFF')

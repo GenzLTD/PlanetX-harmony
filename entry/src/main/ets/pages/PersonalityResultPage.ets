@@ -112,21 +112,21 @@ struct PersonalityResultPage {
     const text: string = this.getShareText();
     const data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, text);
     pasteboard.getSystemPasteboard().setData(data).then(() => {
-      promptAction.showToast({ message: '已复制分享文案', duration: 1500 });
+      promptAction.showToast({ message: $r('app.string.result_copy_success'), duration: 1500 });
     }).catch((_error: BusinessError) => {
-      promptAction.showToast({ message: '复制失败，请长按文案手动复制', duration: 2000 });
+      promptAction.showToast({ message: $r('app.string.result_copy_failed'), duration: 2000 });
     });
   }
 
   /** 主按钮文案由调用方决定，动作一律 back */
-  private getBackLabel(): string {
+  private getBackLabel(): ResourceStr {
     if (this.source === 'match') {
-      return '回到匹配';
+      return $r('app.string.result_back_match');
     }
     if (this.source === 'fleet') {
-      return '回到舰队';
+      return $r('app.string.result_back_fleet');
     }
-    return '回到母舰';
+    return $r('app.string.result_back_hub');
   }
 
   /**
@@ -154,7 +154,7 @@ struct PersonalityResultPage {
     Scroll() {
       Column() {
         Row() {
-          Text('← 返回')
+          Text($r('app.string.result_back'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextSecondary)
             .onClick((): void => {
@@ -170,7 +170,7 @@ struct PersonalityResultPage {
             LoadingProgress()
               .size({ width: 36, height: 36 })
               .color(Colors.HarmonyBlue)
-            Text('读取人格档案…')
+            Text($r('app.string.result_loading'))
               .fontSize(Typography.FontCaption)
               .fontColor(Colors.TextTertiary)
               .margin({ top: Spacing.SpaceSM })
@@ -183,16 +183,16 @@ struct PersonalityResultPage {
             Text('🪐')
               .fontSize(56)
               .margin({ bottom: Spacing.SpaceMS })
-            Text('还没有人格结果')
+            Text($r('app.string.result_missing_title'))
               .fontSize(Typography.FontTitle)
               .fontWeight(Typography.WeightBold)
               .fontColor(Colors.TextPrimary)
               .margin({ bottom: Spacing.SpaceSM })
-            Text('先回母舰做一次 8 道题的星际人格测评')
+            Text($r('app.string.result_missing_hint'))
               .fontSize(Typography.FontBody)
               .fontColor(Colors.TextSecondary)
               .margin({ bottom: Spacing.SpaceLG })
-            Button('回到母舰')
+            Button($r('app.string.result_back_hub'))
               .width('100%')
               .height(Spacing.ButtonHeight)
               .fontSize(Typography.FontTitle)
@@ -268,7 +268,7 @@ struct PersonalityResultPage {
                 .fontWeight(Typography.WeightBold)
                 .fontColor(Colors.TextPrimary)
                 .margin({ bottom: 4 })
-              Text('PlanetX · 星际人格认证')
+              Text($r('app.string.result_share_brand'))
                 .fontSize(Typography.FontCaption)
                 .fontColor(Colors.TextTertiary)
             }
@@ -279,7 +279,7 @@ struct PersonalityResultPage {
             .margin({ bottom: Spacing.SpaceLG })
 
             // 主 CTA：复制分享文案（写入剪贴板）
-            Button('复制分享文案')
+            Button($r('app.string.result_copy_share'))
               .width('100%')
               .height(Spacing.ButtonHeight)
               .fontSize(Typography.FontTitle)
@@ -298,7 +298,7 @@ struct PersonalityResultPage {
                 this.copyShareText();
               })
 
-            Button('重新测试')
+            Button($r('app.string.result_retake'))
               .width('100%')
               .height(Spacing.ButtonHeight)
               .fontSize(Typography.FontTitle)
@@ -340,7 +340,7 @@ struct PersonalityResultPage {
             offsetY: 4
           })
 
-          Text('数据可同步至 PlanetX 完整版')
+          Text($r('app.string.result_sync_hint'))
             .fontSize(Typography.FontSmall)
             .fontColor(Colors.TextTertiary)
             .margin({ top: Spacing.SpaceMD, bottom: Spacing.SpaceXL })

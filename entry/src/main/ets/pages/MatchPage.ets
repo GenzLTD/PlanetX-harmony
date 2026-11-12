@@ -13,6 +13,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import type { GameProfile, FleetMatchResponse, MatchConsensusItem } from '../shared-core/types/game';
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 
 @Entry
 @Component
@@ -96,7 +97,7 @@ struct MatchPage {
     this.gameApi.match().then((resp) => {
       this.matching = false;
       if (!resp.success || !resp.data) {
-        this.handleMatchError(resp.error?.code ?? '', resp.error?.message ?? '匹配失败，请重试');
+        this.handleMatchError(resp.error?.code ?? '', resp.error?.message ?? Res.get($r('app.string.match_err_match_failed')));
         return;
       }
       this.matchResult = resp.data;
@@ -104,23 +105,23 @@ struct MatchPage {
       this.loadConsensus();
     }).catch(() => {
       this.matching = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
   private handleMatchError(code: string, fallbackMsg: string): void {
     if (code === 'personality_required') {
-      promptAction.showToast({ message: '请先完成星际人格测评' });
+      promptAction.showToast({ message: $r('app.string.match_err_personality_required') });
       router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
       return;
     }
     if (code === 'fleet_required') {
-      promptAction.showToast({ message: '请先加入或创建舰队' });
+      promptAction.showToast({ message: $r('app.string.match_err_fleet_required') });
       router.pushUrl({ url: 'pages/FleetPage' });
       return;
     }
     if (code === 'fleet_too_small') {
-      promptAction.showToast({ message: '舰队内暂无其他成员，先邀请伙伴入队吧' });
+      promptAction.showToast({ message: $r('app.string.match_err_fleet_too_small') });
       return;
     }
     promptAction.showToast({ message: fallbackMsg });
@@ -136,20 +137,20 @@ struct MatchPage {
     this.gameApi.matchAcknowledge(consensusId, action).then((resp) => {
       this.acknowledgingId = '';
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || '操作失败' });
+        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_operation_failed')) });
         return;
       }
       if (action === 'reject') {
-        promptAction.showToast({ message: '已拒绝该共识' });
+        promptAction.showToast({ message: $r('app.string.match_ack_rejected') });
       } else if (resp.data.status === 'verified') {
-        promptAction.showToast({ message: '🎉 双向共识达成！可完成匹配任务领 XP' });
+        promptAction.showToast({ message: $r('app.string.match_ack_verified') });
       } else {
-        promptAction.showToast({ message: '已确认，等待对方回应' });
+        promptAction.showToast({ message: $r('app.string.match_ack_accepted') });
       }
       this.loadConsensus();
     }).catch(() => {
       this.acknowledgingId = '';
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
@@ -167,20 +168,20 @@ struct MatchPage {
         const code: string = resp.error?.code ?? '';
         if (code === 'already_completed') {
           this.missionDone = true;
-          promptAction.showToast({ message: '任务已完成过啦' });
+          promptAction.showToast({ message: $r('app.string.match_mission_done_toast') });
         } else if (code === 'consensus_required') {
-          promptAction.showToast({ message: '需先达成双向共识' });
+          promptAction.showToast({ message: $r('app.string.match_err_consensus_required') });
         } else {
-          promptAction.showToast({ message: resp.error?.message || '任务提交失败' });
+          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_mission_failed')) });
         }
         return;
       }
       this.missionDone = true;
-      promptAction.showToast({ message: `🎉 匹配任务完成 +${resp.data.xp_earned} XP`, duration: 2500 });
+      promptAction.showToast({ message: Res.getf($r('app.string.match_mission_complete_toast'), `${resp.data.xp_earned}`), duration: 2500 });
       this.loadGuard();
     }).catch(() => {
       this.missionCompleting = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
@@ -191,16 +192,16 @@ struct MatchPage {
   /** 共识状态 → 中文提示 */
   private getConsensusLabel(status: string): string {
     if (status === 'consensus_verified') {
-      return '双向共识已确认 ✅';
+      return Res.get($r('app.string.match_consensus_verified'));
     }
     if (status === 'consensus_passed') {
-      return '契合度达标，等待对方确认';
+      return Res.get($r('app.string.match_consensus_passed'));
     }
     if (status === 'consensus_weak') {
-      return '契合度偏弱，建议邀请更多舰员';
+      return Res.get($r('app.string.match_consensus_weak'));
     }
     if (status === 'consensus_failed') {
-      return '契合度未达共识阈值';
+      return Res.get($r('app.string.match_consensus_failed'));
     }
     return status;
   }
@@ -209,14 +210,14 @@ struct MatchPage {
     Column() {
       // 顶部导航
       Row() {
-        Text('← 返回')
+        Text($r('app.string.match_back'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.TextSecondary)
           .onClick(() => {
             this.goBack();
           })
         Blank()
-        Text('星域匹配')
+        Text($r('app.string.match_title'))
           .fontSize(Typography.FontTitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
@@ -262,12 +263,12 @@ struct MatchPage {
     Column() {
       // 前置：人格
       if (this.profile !== null && this.profile.personality_type.length === 0) {
-        this.buildGuardCard('🪐', '先完成星际人格测评', '匹配以人格互补为规则，先觉醒你的星球身份', '去测评', () => {
+        this.buildGuardCard('🪐', $r('app.string.match_guard_quiz_title'), $r('app.string.match_guard_quiz_subtitle'), $r('app.string.match_guard_quiz_btn'), () => {
           router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
         })
       } else if (this.profile !== null && this.profile.fleet === null) {
         // 前置：舰队
-        this.buildGuardCard('🚀', '先加入或创建舰队', '匹配在你的舰队成员中进行，先找到你的星际伙伴', '去舰队', () => {
+        this.buildGuardCard('🚀', $r('app.string.match_guard_fleet_title'), $r('app.string.match_guard_fleet_subtitle'), $r('app.string.match_guard_fleet_btn'), () => {
           router.pushUrl({ url: 'pages/FleetPage' });
         })
       } else {
@@ -275,19 +276,19 @@ struct MatchPage {
         Column() {
           Text('💫')
             .fontSize(44)
-          Text('人格互补 · 1:1 匹配')
+          Text($r('app.string.match_match_headline'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)
             .margin({ top: Spacing.SpaceSM })
           if (this.profile !== null) {
-            Text(`我的人格：${this.profile.personality_type} · 舰队 ${this.teamSizeLabel()}`)
+            Text($r('app.string.match_my_profile', this.profile.personality_type, this.teamSizeLabel()))
               .fontSize(Typography.FontCaption)
               .fontColor(Colors.TextTertiary)
               .margin({ top: 4 })
           }
 
-          Button(this.matching ? '扫描中…' : (this.matchResult === null ? '开始匹配' : '重新匹配'))
+          Button(this.matching ? $r('app.string.match_btn_scanning') : (this.matchResult === null ? $r('app.string.match_btn_start') : $r('app.string.match_btn_rematch')))
             .width('100%')
             .height(Spacing.ButtonHeight)
             .fontSize(Typography.FontTitle)
@@ -323,11 +324,11 @@ struct MatchPage {
     if (this.profile === null) {
       return '—';
     }
-    return `${this.profile.team_size} 人`;
+    return Res.getf($r('app.string.match_team_size'), `${this.profile.team_size}`);
   }
 
   @Builder
-  buildGuardCard(emoji: string, title: string, subtitle: string, buttonLabel: string, onJump: () => void) {
+  buildGuardCard(emoji: string, title: Resource, subtitle: Resource, buttonLabel: Resource, onJump: () => void) {
     Column() {
       Text(emoji)
         .fontSize(44)
@@ -370,7 +371,7 @@ struct MatchPage {
   buildMatchResult() {
     Column() {
       if (this.matchResult !== null) {
-        Text('为你找到最佳星际搭档')
+        Text($r('app.string.match_result_headline'))
           .fontSize(Typography.FontCaption)
           .fontColor(Colors.TextTertiary)
           .margin({ bottom: Spacing.SpaceMD })
@@ -390,7 +391,7 @@ struct MatchPage {
             .margin({ top: 2 })
 
           // 契合度
-          Text(`契合度 ${this.matchResult.match.match_score} 分`)
+          Text($r('app.string.match_match_score', `${this.matchResult.match.match_score}`))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.HarmonyBlue)
@@ -427,7 +428,7 @@ struct MatchPage {
 
         // 完成任务
         if (this.matchResult.can_complete_mission && !this.missionDone) {
-          Button(this.missionCompleting ? '提交中…' : '完成匹配任务 +50 XP')
+          Button(this.missionCompleting ? $r('app.string.match_btn_submitting') : $r('app.string.match_btn_complete_mission'))
             .width('100%')
             .height(Spacing.ButtonHeight)
             .fontSize(Typography.FontTitle)
@@ -441,7 +442,7 @@ struct MatchPage {
               this.completeMatchMission();
             })
         } else if (this.missionDone) {
-          Text('✅ 匹配任务已完成')
+          Text($r('app.string.match_mission_done_badge'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.Success)
             .margin({ top: Spacing.SpaceML })
@@ -476,7 +477,7 @@ struct MatchPage {
         .alignItems(HorizontalAlign.Center)
       } else if (this.pendingList.length > 0 || this.verifiedList.length > 0) {
         Column() {
-          Text('匹配共识')
+          Text($r('app.string.match_consensus_section_title'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)
@@ -486,11 +487,11 @@ struct MatchPage {
             Column() {
               Row() {
                 Column() {
-                  Text(`${item.is_incoming ? '收到' : '发起'}匹配 · ${item.candidate_name}`)
+                  Text(item.is_incoming ? $r('app.string.match_consensus_incoming', item.candidate_name) : $r('app.string.match_consensus_outgoing', item.candidate_name))
                     .fontSize(Typography.FontBody)
                     .fontWeight(Typography.WeightBold)
                     .fontColor(Colors.TextPrimary)
-                  Text(`契合度 ${item.match_score} 分 · 待确认`)
+                  Text($r('app.string.match_consensus_score_pending', `${item.match_score}`))
                     .fontSize(Typography.FontSmall)
                     .fontColor(Colors.Warning)
                     .margin({ top: 2 })
@@ -501,7 +502,7 @@ struct MatchPage {
               .width('100%')
 
               Row({ space: Spacing.SpaceMD }) {
-                Button('拒绝')
+                Button($r('app.string.match_btn_reject'))
                   .layoutWeight(1)
                   .height(38)
                   .fontSize(Typography.FontBody)
@@ -513,7 +514,7 @@ struct MatchPage {
                   .onClick(() => {
                     this.acknowledge(item.id, 'reject');
                   })
-                Button('接受')
+                Button($r('app.string.match_btn_accept'))
                   .layoutWeight(1)
                   .height(38)
                   .fontSize(Typography.FontBody)
@@ -536,11 +537,11 @@ struct MatchPage {
           ForEach(this.verifiedList, (item: MatchConsensusItem) => {
             Row() {
               Column() {
-                Text(`已确认 · ${item.candidate_name}`)
+                Text($r('app.string.match_consensus_confirmed', item.candidate_name))
                   .fontSize(Typography.FontBody)
                   .fontWeight(Typography.WeightBold)
                   .fontColor(Colors.TextPrimary)
-                Text(`契合度 ${item.match_score} 分`)
+                Text($r('app.string.match_match_score', `${item.match_score}`))
                   .fontSize(Typography.FontSmall)
                   .fontColor(Colors.TextSecondary)
                   .margin({ top: 2 })

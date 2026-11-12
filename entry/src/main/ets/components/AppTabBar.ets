@@ -10,10 +10,10 @@ export struct AppTabBar {
 
   build() {
     Row() {
-      this.tabItem('母舰', 'hub', 'pages/GamePage')
-      this.tabItem('问答', 'ask', 'pages/AiChatPage')
-      this.tabItem('求职', 'career', 'pages/HomePage')
-      this.tabItem('我的', 'profile', 'pages/ProfilePage')
+      this.tabItem($r('app.string.tab_hub'), 'hub', 'pages/GamePage')
+      this.tabItem($r('app.string.tab_ask'), 'ask', 'pages/AiChatPage')
+      this.tabItem($r('app.string.tab_career'), 'career', 'pages/HomePage')
+      this.tabItem($r('app.string.tab_profile'), 'profile', 'pages/ProfilePage')
     }
     .width('100%')
     .height(56)
@@ -22,7 +22,7 @@ export struct AppTabBar {
   }
 
   @Builder
-  tabItem(label: string, key: string, url: string) {
+  tabItem(label: Resource, key: string, url: string) {
     Column() {
       Text(label)
         .fontSize(Typography.FontSmall)

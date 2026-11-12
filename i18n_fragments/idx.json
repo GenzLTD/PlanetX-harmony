@@ -1,0 +1,19 @@
+{
+  "idx_status_initializing": { "zh": "正在初始化...", "en": "Initializing..." },
+  "idx_status_wait_privacy": { "zh": "等待隐私协议确认", "en": "Waiting for privacy confirmation" },
+  "idx_status_connecting": { "zh": "正在连接服务...", "en": "Connecting..." },
+  "idx_status_timeout_offline": { "zh": "初始化超时，进入离线模式", "en": "Init timed out, entering offline mode" },
+  "idx_status_loaded": { "zh": "加载完成", "en": "Ready" },
+  "idx_status_init_failed": { "zh": "初始化失败: %s", "en": "Init failed: %s" },
+  "idx_badge_assessment": { "zh": "职场测评", "en": "Career Assessment" },
+  "idx_slogan": { "zh": "3分钟测试，解锁职场潜能", "en": "A 3-minute test to unlock your career potential" },
+  "idx_privacy_title": { "zh": "欢迎使用 PlanetX", "en": "Welcome to PlanetX" },
+  "idx_privacy_body_lead": { "zh": "我们非常重视你的个人信息与隐私保护。使用本应用前，请阅读并同意", "en": "We take your personal information and privacy seriously. Before using this app, please read and agree to the" },
+  "idx_privacy_terms": { "zh": "《服务条款》", "en": "Terms of Service" },
+  "idx_privacy_and": { "zh": "与", "en": "and the" },
+  "idx_privacy_policy": { "zh": "《隐私政策》", "en": "Privacy Policy" },
+  "idx_privacy_body_tail": { "zh": "。我们仅会依据隐私政策收集必要的信息（如账号邮箱、简历资料、测试答案），用于提供人格测评与求职服务。", "en": ". We only collect necessary information (such as account email, resume data, and quiz answers) as described in the Privacy Policy, to provide personality assessment and job-seeking services." },
+  "idx_btn_agree": { "zh": "同意并继续", "en": "Agree and continue" },
+  "idx_btn_decline": { "zh": "不同意", "en": "Decline" },
+  "idx_privacy_decline_note": { "zh": "不同意并退出，应用不会收集你的任何信息", "en": "Decline and exit — the app will not collect any of your information" }
+}

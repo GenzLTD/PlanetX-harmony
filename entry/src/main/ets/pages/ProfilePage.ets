@@ -8,6 +8,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
 import type { AuthUser, ApiResponse } from '../platform-adapter/platform-types';
 import { AppTabBar } from '../components/AppTabBar';
+import { Res } from '../common/Res';
 
 // 后端 /v1/auth/profile 返回扁平用户对象
 interface ProfileResponse {
@@ -50,7 +51,7 @@ interface MenuItem {
 @Entry
 @Component
 struct ProfilePage {
-  @State userName: string = '用户';
+  @State userName: string = Res.get($r('app.string.profile_user_default'));
   @State userEmail: string = '';
   @State userTier: string = 'free';
   @State resumeCount: number = 0;
@@ -61,11 +62,11 @@ struct ProfilePage {
   private networkAdapter: INetworkAdapter | null = null;
 
   private menuItems: MenuItem[] = [
-    { icon: '📄', label: '我的简历', route: 'pages/ResumePage' },
-    { icon: '💰', label: '积分中心', route: '' },
-    { icon: '📊', label: '测评报告', route: '' },
-    { icon: '🤖', label: 'AI 助手', route: 'pages/AiChatPage' },
-    { icon: '⚙️', label: '设置', route: '' },
+    { icon: '📄', label: Res.get($r('app.string.profile_menu_resume')), route: 'pages/ResumePage' },
+    { icon: '💰', label: Res.get($r('app.string.profile_menu_points')), route: '' },
+    { icon: '📊', label: Res.get($r('app.string.profile_menu_reports')), route: '' },
+    { icon: '🤖', label: Res.get($r('app.string.profile_menu_ai')), route: 'pages/AiChatPage' },
+    { icon: '⚙️', label: Res.get($r('app.string.profile_menu_settings')), route: '' },
   ];
 
   aboutToAppear(): void {
@@ -84,7 +85,7 @@ struct ProfilePage {
         const curUser: AuthUser | null = await this.authAdapter.getCurrentUser();
         if (curUser && curUser.user) {
           const u: Record<string, Object> = curUser.user;
-          this.userName = (u['name'] as string) || (u['email'] as string) || '用户';
+          this.userName = (u['name'] as string) || (u['email'] as string) || Res.get($r('app.string.profile_user_default'));
           this.userEmail = (u['email'] as string) || '';
           this.userTier = (u['tier'] as string) || 'free';
         }
@@ -156,10 +157,10 @@ struct ProfilePage {
   }
 
   getTierLabel(tier: string): string {
-    if (tier === 'supporter') return '支持者版';
-    if (tier === 'pro' || tier === 'premium') return '专业版';
-    if (tier === 'enterprise') return '企业版';
-    return '免费版';
+    if (tier === 'supporter') return Res.get($r('app.string.profile_tier_supporter'));
+    if (tier === 'pro' || tier === 'premium') return Res.get($r('app.string.profile_tier_pro'));
+    if (tier === 'enterprise') return Res.get($r('app.string.profile_tier_enterprise'));
+    return Res.get($r('app.string.profile_tier_free'));
   }
 
   getTierColor(tier: string): string {
@@ -173,7 +174,7 @@ struct ProfilePage {
       if (this.isLoading) {
         Column() {
           LoadingProgress().width(36).height(36).color($r('app.color.harmony_blue'))
-          Text('加载中...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.profile_loading')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%')
         .layoutWeight(1)
@@ -247,11 +248,11 @@ struct ProfilePage {
   @Builder
   buildQuickActions() {
     Row() {
-      this.buildStatItem('简历', this.resumeCount)
+      this.buildStatItem($r('app.string.profile_stat_resume'), this.resumeCount)
       this.buildDivider()
-      this.buildStatItem('问答余量', this.askRemaining)
+      this.buildStatItem($r('app.string.profile_stat_ask'), this.askRemaining)
       this.buildDivider()
-      this.buildStatItem('报告', this.reportCount)
+      this.buildStatItem($r('app.string.profile_stat_report'), this.reportCount)
     }
     .width('100%')
     .height(88)
@@ -262,7 +263,7 @@ struct ProfilePage {
   }
 
   @Builder
-  buildStatItem(label: string, value: number) {
+  buildStatItem(label: Resource, value: number) {
     Column() {
       Text(`${value}`)
         .fontSize(22).fontWeight(FontWeight.Bold).fontColor('#1F2937')
@@ -312,7 +313,7 @@ struct ProfilePage {
           if (item.route) {
             router.pushUrl({ url: item.route });
           } else {
-            promptAction.showToast({ message: `${item.label}功能建设中，敬请期待`, duration: 1500 });
+            promptAction.showToast({ message: $r('app.string.profile_toast_coming', item.label), duration: 1500 });
           }
         })
 
@@ -332,7 +333,7 @@ struct ProfilePage {
   @Builder
   buildPartnerGroup() {
     Column() {
-      Text('合伙人')
+      Text($r('app.string.profile_partner_title'))
         .fontSize(13)
         .fontColor('#9CA3AF')
         .width('100%')
@@ -340,7 +341,7 @@ struct ProfilePage {
 
       Row() {
         Text('🤝').fontSize(20)
-        Text('我发布的职位')
+        Text($r('app.string.profile_partner_jobs'))
           .fontSize(15)
           .fontColor('#374151')
           .layoutWeight(1)
@@ -365,7 +366,7 @@ struct ProfilePage {
 
   @Builder
   buildLogoutButton() {
-    Button('退出登录')
+    Button($r('app.string.profile_logout'))
       .fontSize(15)
       .fontColor('#EF4444')
       .backgroundColor('#FFFFFF')

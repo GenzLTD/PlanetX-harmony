@@ -14,6 +14,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import type { FleetInfo, FleetMember } from '../shared-core/types/game';
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 
 @Entry
 @Component
@@ -85,11 +86,11 @@ struct FleetPage {
     }
     const name: string = this.fleetName.trim();
     if (name.length === 0) {
-      promptAction.showToast({ message: '请给舰队起个名字' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_name_required') });
       return;
     }
     if (name.length > 50) {
-      promptAction.showToast({ message: '舰队名最长 50 字' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_name_too_long') });
       return;
     }
     this.creating = true;
@@ -97,19 +98,19 @@ struct FleetPage {
       this.creating = false;
       if (!resp.success) {
         if (resp.error?.code === 'already_in_fleet') {
-          promptAction.showToast({ message: '你已在一个舰队中' });
+          promptAction.showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
           this.loadMyFleet();
         } else {
-          promptAction.showToast({ message: resp.error?.message || '创建失败，请重试' });
+          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_create_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: `🎉 舰队「${name}」已成立，邀请码 ${resp.data?.invite_code ?? ''}`, duration: 3000 });
+      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_created'), name, resp.data?.invite_code ?? ''), duration: 3000 });
       this.fleetName = '';
       this.loadMyFleet();
     }).catch(() => {
       this.creating = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -121,7 +122,7 @@ struct FleetPage {
     }
     const code: string = this.joinCode.trim();
     if (code.length === 0) {
-      promptAction.showToast({ message: '请输入舰队 ID 或邀请码' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_join_code_required') });
       return;
     }
     this.joining = true;
@@ -129,21 +130,21 @@ struct FleetPage {
       this.joining = false;
       if (!resp.success) {
         if (resp.error?.code === 'not_found') {
-          promptAction.showToast({ message: '舰队邀请码不存在' });
+          promptAction.showToast({ message: $r('app.string.fleet_toast_invite_not_found') });
         } else if (resp.error?.code === 'already_in_fleet') {
-          promptAction.showToast({ message: '你已在一个舰队中' });
+          promptAction.showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
           this.loadMyFleet();
         } else {
-          promptAction.showToast({ message: resp.error?.message || '加入失败，请重试' });
+          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_join_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: `🚀 已加入「${resp.data?.fleet_name ?? ''}」` });
+      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_joined'), resp.data?.fleet_name ?? '') });
       this.joinCode = '';
       this.loadMyFleet();
     }).catch(() => {
       this.joining = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -154,11 +155,11 @@ struct FleetPage {
       return;
     }
     const dialog = await promptAction.showDialog({
-      title: '退出舰队',
-      message: `确定退出「${this.fleet.name}」吗？退出后需重新邀请才能回来。`,
+      title: $r('app.string.fleet_leave_fleet'),
+      message: Res.getf($r('app.string.fleet_dialog_leave_message'), this.fleet.name),
       buttons: [
-        { text: '取消', color: '#6B7280' },
-        { text: '退出', color: '#EF4444' }
+        { text: $r('app.string.fleet_dialog_cancel'), color: '#6B7280' },
+        { text: $r('app.string.fleet_dialog_leave'), color: '#EF4444' }
       ]
     });
     if (dialog.index !== 1) {
@@ -169,17 +170,17 @@ struct FleetPage {
       this.leaving = false;
       if (!resp.success) {
         if (resp.error?.code === 'captain_cannot_leave') {
-          promptAction.showToast({ message: '你是舰长，不能退出舰队' });
+          promptAction.showToast({ message: $r('app.string.fleet_toast_captain_cannot_leave') });
         } else {
-          promptAction.showToast({ message: resp.error?.message || '退出失败' });
+          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_leave_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: '已退出舰队' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_left') });
       this.loadMyFleet();
     }).catch(() => {
       this.leaving = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -193,9 +194,9 @@ struct FleetPage {
     const inviteCode: string = fleet.invite_code;
     const data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, inviteCode);
     pasteboard.getSystemPasteboard().setData(data).then(() => {
-      promptAction.showToast({ message: `邀请码 ${inviteCode} 已复制` });
+      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_copied'), inviteCode) });
     }).catch((_error: BusinessError) => {
-      promptAction.showToast({ message: `邀请码：${inviteCode}` });
+      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_invite_code'), inviteCode) });
     });
   }
 
@@ -207,14 +208,14 @@ struct FleetPage {
     Column() {
       // 顶部导航
       Row() {
-        Text('← 返回')
+        Text($r('app.string.fleet_back'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.TextSecondary)
           .onClick(() => {
             this.goBack();
           })
         Blank()
-        Text('我的舰队')
+        Text($r('app.string.fleet_title'))
           .fontSize(Typography.FontTitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
@@ -268,7 +269,7 @@ struct FleetPage {
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
           .margin({ top: Spacing.SpaceSM })
-        Text(`${this.teamSize} 名成员 · 你是${this.isCaptain() ? '舰长' : '舰员'}`)
+        Text(Res.getf($r('app.string.fleet_member_line'), `${this.teamSize}`, this.isCaptain() ? Res.get($r('app.string.fleet_role_captain')) : Res.get($r('app.string.fleet_role_member'))))
           .fontSize(Typography.FontCaption)
           .fontColor(Colors.TextTertiary)
           .margin({ top: 4 })
@@ -276,7 +277,7 @@ struct FleetPage {
         // 邀请码
         Row() {
           Column() {
-            Text('舰队邀请码')
+            Text($r('app.string.fleet_invite_code_label'))
               .fontSize(Typography.FontSmall)
               .fontColor(Colors.TextTertiary)
             Text(this.fleet?.invite_code ?? '')
@@ -288,7 +289,7 @@ struct FleetPage {
           .alignItems(HorizontalAlign.Start)
           .layoutWeight(1)
 
-          Button('复制')
+          Button($r('app.string.fleet_btn_copy'))
             .height(36)
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextInverse)
@@ -314,7 +315,7 @@ struct FleetPage {
 
       // 成员列表
       Column() {
-        Text('舰员')
+        Text($r('app.string.fleet_members_title'))
           .fontSize(Typography.FontSubtitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
@@ -335,7 +336,7 @@ struct FleetPage {
             .margin({ left: Spacing.SpaceMD })
 
             if (this.isCaptainOf(member)) {
-              Text('舰长')
+              Text($r('app.string.fleet_role_captain'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.Warning)
                 .padding({ left: 10, right: 10, top: 3, bottom: 3 })
@@ -357,7 +358,7 @@ struct FleetPage {
       .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD })
 
       // 退出
-      Button(this.leaving ? '退出中…' : '退出舰队')
+      Button(this.leaving ? $r('app.string.fleet_btn_leaving') : $r('app.string.fleet_leave_fleet'))
         .width('100%')
         .height(Spacing.ButtonHeight)
         .fontSize(Typography.FontTitle)
@@ -382,17 +383,17 @@ struct FleetPage {
       Column() {
         Text('🛠️')
           .fontSize(36)
-        Text('创建新舰队')
+        Text($r('app.string.fleet_create_title'))
           .fontSize(Typography.FontSubtitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
           .margin({ top: Spacing.SpaceSM })
-        Text('你是舰长，把邀请码分享给伙伴即可入队')
+        Text($r('app.string.fleet_create_hint'))
           .fontSize(Typography.FontCaption)
           .fontColor(Colors.TextTertiary)
           .margin({ top: 4 })
 
-        TextInput({ placeholder: '给舰队起个响亮的名字', text: this.fleetName })
+        TextInput({ placeholder: $r('app.string.fleet_create_placeholder'), text: this.fleetName })
           .width('100%')
           .height(44)
           .fontSize(Typography.FontBody)
@@ -403,7 +404,7 @@ struct FleetPage {
             this.fleetName = value;
           })
 
-        Button(this.creating ? '创建中…' : '创建舰队')
+        Button(this.creating ? $r('app.string.fleet_btn_creating') : $r('app.string.fleet_btn_create'))
           .width('100%')
           .height(Spacing.ButtonHeight)
           .fontSize(Typography.FontTitle)
@@ -429,17 +430,17 @@ struct FleetPage {
       Column() {
         Text('🤝')
           .fontSize(36)
-        Text('加入现有舰队')
+        Text($r('app.string.fleet_join_title'))
           .fontSize(Typography.FontSubtitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
           .margin({ top: Spacing.SpaceSM })
-        Text('输入伙伴分享的 8 位邀请码或舰队 ID')
+        Text($r('app.string.fleet_join_hint'))
           .fontSize(Typography.FontCaption)
           .fontColor(Colors.TextTertiary)
           .margin({ top: 4 })
 
-        TextInput({ placeholder: '邀请码 / 舰队 ID', text: this.joinCode })
+        TextInput({ placeholder: $r('app.string.fleet_join_placeholder'), text: this.joinCode })
           .width('100%')
           .height(44)
           .fontSize(Typography.FontBody)
@@ -450,7 +451,7 @@ struct FleetPage {
             this.joinCode = value;
           })
 
-        Button(this.joining ? '加入中…' : '加入舰队')
+        Button(this.joining ? $r('app.string.fleet_btn_joining') : $r('app.string.fleet_btn_join'))
           .width('100%')
           .height(Spacing.ButtonHeight)
           .fontSize(Typography.FontTitle)
@@ -489,6 +490,6 @@ struct FleetPage {
     if (name.length > 0) {
       return name;
     }
-    return `星际公民 ${member.user_id.substring(0, 4)}`;
+    return Res.getf($r('app.string.fleet_member_fallback_name'), member.user_id.substring(0, 4));
   }
 }

@@ -21,6 +21,7 @@ import {
   TextInverse
 } from '../tokens/BrandTokens';
 import { AvatarStack } from '../components/PlanetHero';
+import { Res } from '../common/Res';
 
 @Entry
 @Component
@@ -54,7 +55,7 @@ struct ServiceEntryPage {
       Text('🔍')
         .fontSize(16)
 
-      Text('搜索服务…')
+      Text($r('app.string.sentry_search_hint'))
         .fontSize(15)
         .fontColor(SearchTextColor)
         .layoutWeight(1)
@@ -77,11 +78,11 @@ struct ServiceEntryPage {
         .height(20)
         .fill(BluePrimary)
 
-      Text('小艺建议')
+      Text($r('app.string.sentry_xiaoyi_suggestion'))
         .fontSize(13)
         .fontColor(TextSecondary)
 
-      Text('· 发现适合你的星球测试')
+      Text($r('app.string.sentry_suggestion_text'))
         .fontSize(13)
         .fontColor(BluePrimary)
         .maxLines(1)
@@ -113,7 +114,7 @@ struct ServiceEntryPage {
         // 第一行：元服务徽章 + 头像堆叠
         Row() {
           Badge({
-            value: '职业测评',
+            value: Res.get($r('app.string.sentry_badge')),
             style: {
               badgeColor: BluePrimary,
               badgeSize: 14,
@@ -128,7 +129,7 @@ struct ServiceEntryPage {
 
           Blank()
 
-          AvatarStack({ count: 4, label: '+128 人已测' })
+          AvatarStack({ count: 4, label: Res.get($r('app.string.sentry_avatar_label')) })
         }
         .width('100%')
         .padding({ left: 16, right: 16, top: 12 })
@@ -138,12 +139,12 @@ struct ServiceEntryPage {
         // 底部标题 + CTA
         Row() {
           Column({ space: 4 }) {
-            Text('发现你的星球人格')
+            Text($r('app.string.sentry_title'))
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
               .fontColor(TextPrimary)
 
-            Text('基于心理学模型 · 3分钟完成')
+            Text($r('app.string.sentry_subtitle'))
               .fontSize(13)
               .fontColor(TextTertiary)
           }
@@ -152,7 +153,7 @@ struct ServiceEntryPage {
           Blank()
 
           // 强 CTA — 鸿蒙蓝（系统服务主操作）
-          Button('立即测试')
+          Button($r('app.string.sentry_btn_start'))
             .fontSize(15)
             .fontWeight(FontWeight.Medium)
             .backgroundColor(BluePrimary)
@@ -182,12 +183,12 @@ struct ServiceEntryPage {
         .fontSize(14)
         .fontColor(BluePrimary)
 
-      Text('3 分钟出结果')
+      Text($r('app.string.sentry_footer_fast'))
         .fontSize(12)
         .fontColor(BluePrimary)
         .margin({ left: 4 })
 
-      Text('· 数据安全加密 · 云端同步')
+      Text($r('app.string.sentry_footer_secure'))
         .fontSize(12)
         .fontColor(TextTertiary)
         .margin({ left: 8 })

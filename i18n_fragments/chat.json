@@ -1,0 +1,78 @@
+{
+  "chat_welcome_msg": {
+    "zh": "你好！我是 PlanetX AI 助手 🤖\n\n我可以帮你：\n• 搜索和推荐岗位\n• 分析你的简历\n• 回答职业发展问题\n• 解释行业术语\n\n直接向我提问吧！",
+    "en": "Hi! I'm the PlanetX AI assistant 🤖\n\nI can help you:\n• Search and recommend jobs\n• Analyze your resume\n• Answer career development questions\n• Explain industry terms\n\nGo ahead and ask me anything!"
+  },
+  "chat_consent_required_msg": {
+    "zh": "需要同意「AI 知识库问答」授权后才能提问。",
+    "en": "You need to grant the \"AI Knowledge Base Q&A\" consent before asking."
+  },
+  "chat_request_failed": {
+    "zh": "请求失败，请重试",
+    "en": "Request failed, please try again"
+  },
+  "chat_network_error": {
+    "zh": "❌ 网络错误，请检查连接后重试",
+    "en": "❌ Network error. Check your connection and try again"
+  },
+  "chat_no_reply": {
+    "zh": "（无回答）",
+    "en": "(No reply)"
+  },
+  "chat_consent_dialog_title": {
+    "zh": "需要授权",
+    "en": "Consent Required"
+  },
+  "chat_consent_dialog_message": {
+    "zh": "使用 AI 问答需要你同意「AI 知识库问答」授权。同意后即可开始提问。",
+    "en": "To use AI Q&A, you need to grant the \"AI Knowledge Base Q&A\" consent. Once granted, you can start asking."
+  },
+  "chat_consent_dialog_cancel": {
+    "zh": "暂不",
+    "en": "Not Now"
+  },
+  "chat_consent_dialog_confirm": {
+    "zh": "同意",
+    "en": "Agree"
+  },
+  "chat_quota_exhausted": {
+    "zh": "⚠️ 今日配额已用完，明天再来吧",
+    "en": "⚠️ Today's quota is used up. Come back tomorrow!"
+  },
+  "chat_back": {
+    "zh": "← 返回",
+    "en": "← Back"
+  },
+  "chat_title": {
+    "zh": "问答",
+    "en": "Chat"
+  },
+  "chat_role_user": {
+    "zh": "👤 你",
+    "en": "👤 You"
+  },
+  "chat_role_ai": {
+    "zh": "🤖 AI",
+    "en": "🤖 AI"
+  },
+  "chat_thinking": {
+    "zh": "正在思考…",
+    "en": "Thinking…"
+  },
+  "chat_sources_title": {
+    "zh": "📚 参考来源",
+    "en": "📚 References"
+  },
+  "chat_source_unknown": {
+    "zh": "未知来源",
+    "en": "Unknown source"
+  },
+  "chat_input_placeholder": {
+    "zh": "输入你的问题...",
+    "en": "Type your question..."
+  },
+  "chat_btn_send": {
+    "zh": "发送",
+    "en": "Send"
+  }
+}

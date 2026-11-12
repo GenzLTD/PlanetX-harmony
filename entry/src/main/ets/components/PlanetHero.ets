@@ -9,10 +9,11 @@ import {
   TextTertiary,
   TextInverse
 } from '../tokens/BrandTokens';
+import { Res } from '../common/Res';
 
 @Component
 export struct PlanetHero {
-  @Prop imageUrl: Resource = $r('app.media.app_icon');
+  @Prop imageUrl: Resource = $r('app.media.icon');
   @Prop heroHeight: number = 220;
 
   build() {
@@ -54,7 +55,7 @@ export struct PlanetHero {
 @Component
 export struct AvatarStack {
   @Prop count: number = 4;
-  @Prop label: string = '+128 人已测';
+  @Prop label: string = Res.get($r('app.string.hero_avatar_label'));
   private avatarSize: number = 28;
   private overlapSpacing: number = -8;
 

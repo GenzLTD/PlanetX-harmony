@@ -14,10 +14,11 @@ import {
   BtnEnabledText,
   ShadowCTA
 } from '../tokens/BrandTokens';
+import { Res } from '../common/Res';
 
 @Component
 export struct PrimaryCTA {
-  @Prop label: string = '下一题';
+  @Prop label: string = Res.get($r('app.string.cta_next'));
   @Prop canActivate: boolean = false;
   onConfirm?: () => void;
 

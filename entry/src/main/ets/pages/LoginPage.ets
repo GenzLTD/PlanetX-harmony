@@ -10,6 +10,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
 import type { AuthResponse } from '../platform-adapter/platform-types';
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
 
 const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
@@ -40,7 +41,7 @@ struct LoginPage {
   build() {
     Column() {
       Row() {
-        Button('← 返回')
+        Button($r('app.string.login_back'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.HarmonyBlue)
           .backgroundColor(Color.Transparent)
@@ -52,14 +53,14 @@ struct LoginPage {
       .padding({ left: Spacing.SpaceMD, top: Spacing.SpaceMS })
 
       Column() {
-        Text(this.isRegisterMode ? '注册 PlanetX' : '欢迎回来')
+        Text(this.isRegisterMode ? $r('app.string.login_title_register') : $r('app.string.login_title_login'))
           .fontSize(Typography.FontDisplay)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
           .lineHeight(Typography.LineDisplay)
           .margin({ top: Spacing.SpaceXL, bottom: Spacing.SpaceSM })
 
-        Text(this.isRegisterMode ? '创建你的求职账号' : '登录后同步人格与求职数据')
+        Text(this.isRegisterMode ? $r('app.string.login_subtitle_register') : $r('app.string.login_subtitle_login'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.TextTertiary)
           .lineHeight(Typography.LineBody)
@@ -70,7 +71,7 @@ struct LoginPage {
 
       Column() {
         if (this.isRegisterMode) {
-          TextInput({ placeholder: '姓名', text: this.name })
+          TextInput({ placeholder: $r('app.string.login_placeholder_name'), text: this.name })
             .width('100%')
             .height(Spacing.InputHeight)
             .fontSize(Typography.FontTitle)
@@ -82,7 +83,7 @@ struct LoginPage {
             })
         }
 
-        TextInput({ placeholder: '邮箱地址', text: this.email })
+        TextInput({ placeholder: $r('app.string.login_placeholder_email'), text: this.email })
           .width('100%')
           .height(Spacing.InputHeight)
           .fontSize(Typography.FontTitle)
@@ -94,7 +95,7 @@ struct LoginPage {
             this.email = value;
           })
 
-        TextInput({ placeholder: '密码（至少8位）', text: this.password })
+        TextInput({ placeholder: $r('app.string.login_placeholder_password'), text: this.password })
           .width('100%')
           .height(Spacing.InputHeight)
           .fontSize(Typography.FontTitle)
@@ -122,7 +123,7 @@ struct LoginPage {
             .width('100%')
         }
 
-        Button(this.isLoading ? '处理中...' : (this.isRegisterMode ? '注册' : '登录'))
+        Button(this.isLoading ? $r('app.string.login_btn_processing') : (this.isRegisterMode ? $r('app.string.login_btn_register') : $r('app.string.login_btn_login')))
           .width('100%')
           .height(Spacing.ButtonHeight)
           .fontSize(Typography.FontTitle)
@@ -137,11 +138,11 @@ struct LoginPage {
           })
 
         Row() {
-          Text(this.isRegisterMode ? '已有账号？' : '还没有账号？')
+          Text(this.isRegisterMode ? $r('app.string.login_has_account') : $r('app.string.login_no_account'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextTertiary)
 
-          Text(this.isRegisterMode ? '登录' : '注册')
+          Text(this.isRegisterMode ? $r('app.string.login_btn_login') : $r('app.string.login_btn_register'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.HarmonyBlue)
             .fontWeight(Typography.WeightMedium)
@@ -164,7 +165,7 @@ struct LoginPage {
             .strokeWidth(1)
             .color(Colors.BorderLight)
             .layoutWeight(1)
-          Text('  或  ')
+          Text($r('app.string.login_or'))
             .fontSize(Typography.FontSmall)
             .fontColor(Colors.TextTertiary)
           Divider()
@@ -175,7 +176,7 @@ struct LoginPage {
         .width('80%')
         .margin({ top: Spacing.SpaceLG })
 
-        Button(this.isHuaweiLoading ? '授权中...' : '华为账号登录')
+        Button(this.isHuaweiLoading ? $r('app.string.login_btn_huawei_authorizing') : $r('app.string.login_btn_huawei_login'))
           .width('100%')
           .height(Spacing.ButtonHeight)
           .fontSize(Typography.FontTitle)
@@ -196,19 +197,19 @@ struct LoginPage {
 
       // 隐私政策 / 服务条款可点击（提审硬要求）
       Text() {
-        Span('登录即表示你同意 PlanetX ')
+        Span($r('app.string.login_terms_prefix'))
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.TextTertiary)
-        Span('服务条款')
+        Span($r('app.string.login_terms_of_service'))
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.HarmonyBlue)
           .onClick((): void => {
             this.openExternalUrl(TERMS_URL);
           })
-        Span(' 和 ')
+        Span($r('app.string.login_terms_and'))
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.TextTertiary)
-        Span('隐私政策')
+        Span($r('app.string.login_privacy_policy'))
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.HarmonyBlue)
           .onClick((): void => {
@@ -227,10 +228,10 @@ struct LoginPage {
     const result: UrlSafetyResult = await UrlSafety.check(url);
     if (result.verdict === UrlSafetyVerdict.RISK) {
       AlertDialog.show({
-        title: '链接安全提醒',
-        message: `安全检测发现该链接存在风险（${result.threatLabel}），已阻止打开。\n${url}`,
+        title: $r('app.string.login_url_risk_title'),
+        message: Res.getf($r('app.string.login_url_risk_message'), result.threatLabel, url),
         primaryButton: {
-          value: '知道了',
+          value: $r('app.string.login_dialog_got_it'),
           action: (): void => {
           }
         }
@@ -250,20 +251,20 @@ struct LoginPage {
     this.successMsg = '';
 
     if (!this.email || this.email.trim().length === 0) {
-      this.errorMsg = '请输入邮箱地址';
+      this.errorMsg = Res.get($r('app.string.login_err_email_required'));
       return;
     }
     if (!this.password || this.password.length < 8) {
-      this.errorMsg = '密码至少需要8个字符';
+      this.errorMsg = Res.get($r('app.string.login_err_password_short'));
       return;
     }
     if (this.isRegisterMode && !this.name.trim()) {
-      this.errorMsg = '请输入你的姓名';
+      this.errorMsg = Res.get($r('app.string.login_err_name_required'));
       return;
     }
 
     if (!this.authAdapter) {
-      this.errorMsg = '认证服务未初始化，请重启应用';
+      this.errorMsg = Res.get($r('app.string.login_err_auth_not_ready'));
       return;
     }
 
@@ -275,15 +276,15 @@ struct LoginPage {
         : await this.authAdapter.loginWithEmail(this.email.trim(), this.password);
 
       if (response.success) {
-        this.successMsg = this.isRegisterMode ? '注册成功！正在返回...' : '登录成功！正在返回...';
+        this.successMsg = this.isRegisterMode ? Res.get($r('app.string.login_success_register')) : Res.get($r('app.string.login_success_login'));
         setTimeout(() => {
           router.replaceUrl({ url: 'pages/GamePage' });
         }, 1000);
       } else {
-        this.errorMsg = response.error || '操作失败，请重试';
+        this.errorMsg = response.error || Res.get($r('app.string.login_err_operation_failed'));
       }
     } catch (error) {
-      this.errorMsg = '无法连接服务器 (后端可能未启动)';
+      this.errorMsg = Res.get($r('app.string.login_err_server_unreachable'));
     } finally {
       this.isLoading = false;
     }
@@ -298,7 +299,7 @@ struct LoginPage {
     this.successMsg = '';
 
     if (!this.authAdapter) {
-      this.errorMsg = '认证服务未初始化，请重启应用';
+      this.errorMsg = Res.get($r('app.string.login_err_auth_not_ready'));
       return;
     }
 
@@ -315,7 +316,7 @@ struct LoginPage {
 
       const authorizationCode = response.data?.authorizationCode;
       if (!authorizationCode) {
-        this.errorMsg = '授权失败，未能获取授权码';
+        this.errorMsg = Res.get($r('app.string.login_err_no_auth_code'));
         return;
       }
 
@@ -328,12 +329,12 @@ struct LoginPage {
       );
 
       if (authResponse.success) {
-        this.successMsg = '华为账号登录成功！';
+        this.successMsg = Res.get($r('app.string.login_success_huawei'));
         setTimeout(() => {
           router.replaceUrl({ url: 'pages/GamePage' });
         }, 1000);
       } else {
-        this.errorMsg = authResponse.error || '华为登录失败';
+        this.errorMsg = authResponse.error || Res.get($r('app.string.login_err_huawei_login_failed'));
       }
     } catch (error) {
       const err = error as BusinessError;
@@ -341,13 +342,13 @@ struct LoginPage {
         // 1001502012 用户取消授权 / 1001502002 应用未授权，不展示错误
         this.errorMsg = '';
       } else if (err.code === 1001502003) {
-        this.errorMsg = '华为账号应用配置缺失（client_id 未配置或 Profile 无效），请在 AGC 检查';
+        this.errorMsg = Res.get($r('app.string.login_err_huawei_config_missing'));
       } else if (err.code === 1001500001) {
-        this.errorMsg = '应用签名证书指纹校验失败，请在 AGC 配置证书指纹';
+        this.errorMsg = Res.get($r('app.string.login_err_huawei_cert_mismatch'));
       } else if (err.code === 1001502005 || err.code === 1001600001) {
-        this.errorMsg = '网络错误，请检查网络后重试';
+        this.errorMsg = Res.get($r('app.string.login_err_network'));
       } else {
-        this.errorMsg = `华为授权失败 (${err.code}: ${err.message})`;
+        this.errorMsg = Res.getf($r('app.string.login_err_hw_fail'), `${err.code}`, `${err.message}`);
       }
     } finally {
       this.isHuaweiLoading = false;

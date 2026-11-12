@@ -1,0 +1,17 @@
+{
+  "game_title": { "zh": "母舰", "en": "Mothership" },
+  "game_subtitle": { "zh": "你的星际档案与冒险", "en": "Your space profile and adventures" },
+  "game_view_result": { "zh": "查看结果 ›", "en": "View result ›" },
+  "game_retake": { "zh": "重新测试", "en": "Retake quiz" },
+  "game_xp_to_next": { "zh": "距下一级还需 %s XP", "en": "%s XP to next level" },
+  "game_spread_count": { "zh": "信号传播 %d 人", "en": "Signal spread to %d people" },
+  "game_quiz_empty_title": { "zh": "还未觉醒你的星际人格", "en": "Your space personality hasn't awakened yet" },
+  "game_quiz_empty_sub": { "zh": "8 道题，1 分钟，找到你的星球身份", "en": "8 questions, 1 minute — discover your planet identity" },
+  "game_btn_start_quiz": { "zh": "开始星际人格测评", "en": "Start space personality quiz" },
+  "game_entry_quiz_title": { "zh": "星海答题", "en": "Star Quiz" },
+  "game_entry_quiz_sub": { "zh": "HarmonyOS 知识挑战，答题赚经验", "en": "HarmonyOS knowledge challenges, earn XP by answering" },
+  "game_entry_fleet_title": { "zh": "我的舰队", "en": "My Fleet" },
+  "game_entry_fleet_sub": { "zh": "创建或加入舰队，结识星际伙伴", "en": "Create or join a fleet, meet space companions" },
+  "game_entry_match_title": { "zh": "星域匹配", "en": "Star Match" },
+  "game_entry_match_sub": { "zh": "按人格互补，1:1 匹配你的星际搭档", "en": "Complementary personalities, 1:1 match with your space partner" }
+}

@@ -7,6 +7,7 @@
  */
 import { router } from '@kit.ArkUI';
 import { promptAction } from '@kit.ArkUI';
+import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import type { QuizQuestion, QuizOption, QuizResultResponse, QuizHistoryItem, QuizAnswerResponse } from '../shared-core/types/game';
@@ -74,14 +75,14 @@ struct QuizGamePage {
 
   private startSession(): void {
     if (this.gameApi === null) {
-      promptAction.showToast({ message: '离线模式，暂不可答题' });
+      promptAction.showToast({ message: $r('app.string.quizgame_offline') });
       return;
     }
     this.starting = true;
     this.gameApi.startQuiz().then((resp) => {
       this.starting = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || '开始失败，请重试' });
+        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_start_fail_retry')) });
         return;
       }
       this.sessionId = resp.data.session_id;
@@ -96,7 +97,7 @@ struct QuizGamePage {
       this.mode = 'question';
     }).catch(() => {
       this.starting = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
@@ -110,7 +111,7 @@ struct QuizGamePage {
     this.gameApi.answerQuiz(this.sessionId, this.currentQuestion.id, [this.selectedOptionId]).then((resp) => {
       this.answering = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || '提交失败，请重试' });
+        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_submit_fail_retry')) });
         return;
       }
       const answer: QuizAnswerResponse = resp.data;
@@ -118,7 +119,7 @@ struct QuizGamePage {
       this.sessionScore += answer.score;
     }).catch(() => {
       this.answering = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
@@ -153,7 +154,7 @@ struct QuizGamePage {
     this.gameApi.getQuizResult(this.sessionId).then((resp) => {
       this.resultLoading = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || '结算失败' });
+        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_result_fail')) });
         return;
       }
       this.result = resp.data;
@@ -161,7 +162,7 @@ struct QuizGamePage {
       this.loadHistory();
     }).catch(() => {
       this.resultLoading = false;
-      promptAction.showToast({ message: '网络错误，请重试' });
+      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
@@ -184,14 +185,14 @@ struct QuizGamePage {
     Column() {
       // 顶部导航
       Row() {
-        Text('← 返回')
+        Text($r('app.string.quizgame_back'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.TextSecondary)
           .onClick(() => {
             this.goBack();
           })
         Blank()
-        Text('星海答题')
+        Text($r('app.string.quizgame_title'))
           .fontSize(Typography.FontTitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
@@ -225,17 +226,17 @@ struct QuizGamePage {
         Column() {
           Text('🧠')
             .fontSize(48)
-          Text('HarmonyOS 知识挑战')
+          Text($r('app.string.quizgame_challenge_title'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)
             .margin({ top: Spacing.SpaceSM })
-          Text('5 道题，答对赚积分，检验你的鸿蒙功底')
+          Text($r('app.string.quizgame_challenge_desc'))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.TextTertiary)
             .margin({ top: 4 })
 
-          Button(this.starting ? '正在出题…' : '开始答题')
+          Button(this.starting ? $r('app.string.quizgame_starting') : $r('app.string.quizgame_start'))
             .width('100%')
             .height(Spacing.ButtonHeight)
             .fontSize(Typography.FontTitle)
@@ -259,7 +260,7 @@ struct QuizGamePage {
 
         // 历史记录
         Column() {
-          Text('答题历史')
+          Text($r('app.string.quizgame_history_title'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)
@@ -274,7 +275,7 @@ struct QuizGamePage {
             .padding({ top: Spacing.SpaceML, bottom: Spacing.SpaceML })
             .alignItems(HorizontalAlign.Center)
           } else if (this.history.length === 0) {
-            Text('还没有答题记录，来挑战第一局吧')
+            Text($r('app.string.quizgame_history_empty'))
               .fontSize(Typography.FontCaption)
               .fontColor(Colors.TextTertiary)
               .margin({ top: Spacing.SpaceML, bottom: Spacing.SpaceML })
@@ -282,7 +283,7 @@ struct QuizGamePage {
             ForEach(this.history, (item: QuizHistoryItem) => {
               Row() {
                 Column() {
-                  Text(`${item.result_type.length > 0 ? item.result_type : '已完结'}`)
+                  Text(`${item.result_type.length > 0 ? item.result_type : Res.get($r('app.string.quizgame_completed'))}`)
                     .fontSize(Typography.FontBody)
                     .fontWeight(Typography.WeightBold)
                     .fontColor(Colors.TextPrimary)
@@ -294,7 +295,7 @@ struct QuizGamePage {
                 .alignItems(HorizontalAlign.Start)
                 .layoutWeight(1)
 
-                Text(`答对 ${item.correct_count}/${item.total_questions} · ${item.total_score} 分`)
+                Text(Res.getf($r('app.string.quizgame_history_score'), item.correct_count.toString(), item.total_questions.toString(), item.total_score.toString()))
                   .fontSize(Typography.FontCaption)
                   .fontColor(Colors.TextSecondary)
               }
@@ -328,11 +329,11 @@ struct QuizGamePage {
       Column() {
         // 进度
         Row() {
-          Text(`第 ${this.currentIndex + 1} / ${this.totalQuestions} 题`)
+          Text(Res.getf($r('app.string.quizgame_progress'), (this.currentIndex + 1).toString(), this.totalQuestions.toString()))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.TextSecondary)
           Blank()
-          Text(`当前 ${this.sessionScore} 分`)
+          Text(Res.getf($r('app.string.quizgame_current_score'), this.sessionScore.toString()))
             .fontSize(Typography.FontCaption)
             .fontColor(Colors.HarmonyBlue)
         }
@@ -407,7 +408,7 @@ struct QuizGamePage {
         // 答题反馈
         if (this.lastAnswer !== null) {
           Column() {
-            Text(this.lastAnswer.correct ? `✓ 答对了 +${this.lastAnswer.score} 分` : `✗ 答错了，本题 ${this.lastAnswer.score} 分`)
+            Text(this.lastAnswer.correct ? Res.getf($r('app.string.quizgame_answer_correct'), this.lastAnswer.score.toString()) : Res.getf($r('app.string.quizgame_answer_wrong'), this.lastAnswer.score.toString()))
               .fontSize(Typography.FontSubtitle)
               .fontWeight(Typography.WeightBold)
               .fontColor(this.lastAnswer.correct ? Colors.Success : Colors.Danger)
@@ -454,14 +455,14 @@ struct QuizGamePage {
     .scrollBar(BarState.Off)
   }
 
-  private getActionButtonLabel(): string {
+  private getActionButtonLabel(): ResourceStr {
     if (this.answering || this.resultLoading) {
-      return '提交中…';
+      return $r('app.string.quizgame_submitting');
     }
     if (this.lastAnswer === null) {
-      return '提交答案';
+      return $r('app.string.quizgame_submit_answer');
     }
-    return this.lastAnswer.completed ? '查看结果' : '下一题';
+    return this.lastAnswer.completed ? $r('app.string.quizgame_view_result') : $r('app.string.quizgame_next_question');
   }
 
   private getActionButtonEnabled(): boolean {
@@ -491,7 +492,7 @@ struct QuizGamePage {
               .fontWeight(Typography.WeightBold)
               .fontColor(Colors.TextPrimary)
 
-            Text(`答对 ${this.result.correct_count}/${this.result.total_questions} 题 · ${this.result.total_score} 分`)
+            Text(Res.getf($r('app.string.quizgame_result_summary'), this.result.correct_count.toString(), this.result.total_questions.toString(), this.result.total_score.toString()))
               .fontSize(Typography.FontBody)
               .fontColor(Colors.TextSecondary)
               .margin({ top: Spacing.SpaceSM })
@@ -505,12 +506,12 @@ struct QuizGamePage {
             }
             .margin({ top: Spacing.SpaceML })
           } else {
-            Text('结算中…')
+            Text($r('app.string.quizgame_resulting'))
               .fontSize(Typography.FontBody)
               .fontColor(Colors.TextTertiary)
           }
 
-          Button('再来一轮')
+          Button($r('app.string.quizgame_play_again'))
             .width('100%')
             .height(Spacing.ButtonHeight)
             .fontSize(Typography.FontTitle)

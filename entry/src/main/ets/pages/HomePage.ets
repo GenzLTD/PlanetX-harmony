@@ -7,6 +7,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 import { AppTabBar } from '../components/AppTabBar';
 
 // 岗位数据类型
@@ -59,7 +60,7 @@ struct HomePage {
     try {
       await this.loadJobs();
     } catch (_e) {
-      this.errorMsg = '加载失败，请下拉重试';
+      this.errorMsg = Res.get($r('app.string.home_error_load_retry'));
     } finally {
       this.isLoading = false;
     }
@@ -73,7 +74,7 @@ struct HomePage {
 
     if (!this.networkAdapter) {
       this.jobs = [];
-      this.errorMsg = '职位库加载失败';
+      this.errorMsg = Res.get($r('app.string.home_error_load_failed'));
       this.isLoading = false;
       return;
     }
@@ -89,7 +90,7 @@ struct HomePage {
         const salaryText: string = job.salary && job.salary.length > 0 ? job.salary : (job.salary_range || '');
         const row: JobItem = {
           id: job.id || '',
-          title: job.title || '未命名职位',
+          title: job.title || Res.get($r('app.string.home_job_unnamed')),
           company: job.company || '',
           location: job.location || '',
           salary: salaryText,
@@ -104,7 +105,7 @@ struct HomePage {
       this.errorMsg = '';
     } else {
       this.jobs = [];
-      this.errorMsg = response.error ? response.error.message : '职位库加载失败';
+      this.errorMsg = response.error ? response.error.message : Res.get($r('app.string.home_error_load_failed'));
     }
     this.isLoading = false;
   }
@@ -128,7 +129,7 @@ struct HomePage {
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
 
-        Text('职场测评')
+        Text($r('app.string.home_badge_assessment'))
           .fontSize(Typography.FontSmall)
           .fontColor(Colors.Brand)
           .backgroundColor(Colors.TagBrandBg)
@@ -146,19 +147,19 @@ struct HomePage {
       .backgroundColor(Colors.BgCard)
 
       Column() {
-        Text('求职')
+        Text($r('app.string.home_title'))
           .fontSize(Typography.FontSubtitle)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextPrimary)
           .lineHeight(Typography.LineSubtitle)
 
-        Text('简历和职位库')
+        Text($r('app.string.home_subtitle'))
           .fontSize(Typography.FontBody)
           .fontColor(Colors.TextTertiary)
           .lineHeight(Typography.LineBody)
           .margin({ top: Spacing.SpaceXS })
 
-        Button('我的简历')
+        Button($r('app.string.home_btn_resume'))
           .fontSize(Typography.FontBody)
           .fontWeight(Typography.WeightBold)
           .fontColor(Colors.TextInverse)
@@ -189,7 +190,7 @@ struct HomePage {
             .width(40)
             .height(40)
             .color(Colors.HarmonyBlue)
-          Text('正在加载...')
+          Text($r('app.string.home_loading'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextTertiary)
             .margin({ top: Spacing.SpaceMS })
@@ -207,7 +208,7 @@ struct HomePage {
       }
 
       if (!this.isLoading && this.jobs.length === 0 && this.errorMsg.length === 0) {
-        Text('职位库为空，或尚未登录。')
+        Text($r('app.string.home_empty_hint'))
           .fontSize(Typography.FontCaption)
           .fontColor(Colors.TextTertiary)
           .padding({ left: Spacing.SpaceML, top: Spacing.SpaceSM })
@@ -215,7 +216,7 @@ struct HomePage {
 
       if (!this.isLoading) {
         Row() {
-          Text('职位库')
+          Text($r('app.string.home_section_jobs'))
             .fontSize(Typography.FontSubtitle)
             .fontWeight(Typography.WeightBold)
             .fontColor(Colors.TextPrimary)

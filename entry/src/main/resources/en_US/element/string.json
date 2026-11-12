@@ -1,0 +1,1644 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "PlanetX — a 3-minute galactic personality test to unlock your career potential"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Take the galactic personality test and explore your career personality and direction."
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "PlanetX"
+    },
+    {
+      "name": "internet_reason",
+      "value": "Accesses PlanetX cloud services to sync personality test and job-seeking data"
+    },
+    {
+      "name": "dlp_hide_status_reason",
+      "value": "Detects anti-peep status on sensitive pages such as resumes, candidates, and salaries; automatically applies a privacy shield to the window when someone else is looking"
+    },
+    {
+      "name": "privacy_policy_url",
+      "value": "https://genz.ltd/legal/privacy.html"
+    },
+    {
+      "name": "terms_of_service_url",
+      "value": "https://genz.ltd/legal/terms.html"
+    },
+    {
+      "name": "cand_back",
+      "value": "← Back"
+    },
+    {
+      "name": "cand_empty_hint",
+      "value": "Matched candidates will appear here"
+    },
+    {
+      "name": "cand_empty_title",
+      "value": "No matched candidates yet"
+    },
+    {
+      "name": "cand_fallback_name",
+      "value": "Candidate"
+    },
+    {
+      "name": "cand_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "cand_loading",
+      "value": "Loading candidates..."
+    },
+    {
+      "name": "cand_match_count",
+      "value": "%s matched"
+    },
+    {
+      "name": "cand_match_score",
+      "value": "Match"
+    },
+    {
+      "name": "cand_missing_id",
+      "value": "Missing job ID"
+    },
+    {
+      "name": "cand_network_error",
+      "value": "Network error, please try again"
+    },
+    {
+      "name": "cand_not_tested",
+      "value": "Not tested"
+    },
+    {
+      "name": "cand_peep_on",
+      "value": "🔒 Anti-peep protection on"
+    },
+    {
+      "name": "cand_peep_standby",
+      "value": "🛡 Anti-peep protection standby"
+    },
+    {
+      "name": "cand_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "cand_title",
+      "value": "Candidates"
+    },
+    {
+      "name": "chat_back",
+      "value": "← Back"
+    },
+    {
+      "name": "chat_btn_send",
+      "value": "Send"
+    },
+    {
+      "name": "chat_consent_dialog_cancel",
+      "value": "Not Now"
+    },
+    {
+      "name": "chat_consent_dialog_confirm",
+      "value": "Agree"
+    },
+    {
+      "name": "chat_consent_dialog_message",
+      "value": "To use AI Q&A, you need to grant the \"AI Knowledge Base Q&A\" consent. Once granted, you can start asking."
+    },
+    {
+      "name": "chat_consent_dialog_title",
+      "value": "Consent Required"
+    },
+    {
+      "name": "chat_consent_required_msg",
+      "value": "You need to grant the \"AI Knowledge Base Q&A\" consent before asking."
+    },
+    {
+      "name": "chat_input_placeholder",
+      "value": "Type your question..."
+    },
+    {
+      "name": "chat_network_error",
+      "value": "❌ Network error. Check your connection and try again"
+    },
+    {
+      "name": "chat_no_reply",
+      "value": "(No reply)"
+    },
+    {
+      "name": "chat_quota_exhausted",
+      "value": "⚠️ Today's quota is used up. Come back tomorrow!"
+    },
+    {
+      "name": "chat_request_failed",
+      "value": "Request failed, please try again"
+    },
+    {
+      "name": "chat_role_ai",
+      "value": "🤖 AI"
+    },
+    {
+      "name": "chat_role_user",
+      "value": "👤 You"
+    },
+    {
+      "name": "chat_source_unknown",
+      "value": "Unknown source"
+    },
+    {
+      "name": "chat_sources_title",
+      "value": "📚 References"
+    },
+    {
+      "name": "chat_thinking",
+      "value": "Thinking…"
+    },
+    {
+      "name": "chat_title",
+      "value": "Chat"
+    },
+    {
+      "name": "chat_welcome_msg",
+      "value": "Hi! I'm the PlanetX AI assistant 🤖\n\nI can help you:\n• Search and recommend jobs\n• Analyze your resume\n• Answer career development questions\n• Explain industry terms\n\nGo ahead and ask me anything!"
+    },
+    {
+      "name": "cta_next",
+      "value": "Next"
+    },
+    {
+      "name": "fleet_back",
+      "value": "← Back"
+    },
+    {
+      "name": "fleet_btn_copy",
+      "value": "Copy"
+    },
+    {
+      "name": "fleet_btn_create",
+      "value": "Create fleet"
+    },
+    {
+      "name": "fleet_btn_creating",
+      "value": "Creating…"
+    },
+    {
+      "name": "fleet_btn_join",
+      "value": "Join fleet"
+    },
+    {
+      "name": "fleet_btn_joining",
+      "value": "Joining…"
+    },
+    {
+      "name": "fleet_btn_leaving",
+      "value": "Leaving…"
+    },
+    {
+      "name": "fleet_create_hint",
+      "value": "As captain, share the invite code to bring friends aboard"
+    },
+    {
+      "name": "fleet_create_placeholder",
+      "value": "Give your fleet a catchy name"
+    },
+    {
+      "name": "fleet_create_title",
+      "value": "Create a new fleet"
+    },
+    {
+      "name": "fleet_dialog_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "fleet_dialog_leave",
+      "value": "Leave"
+    },
+    {
+      "name": "fleet_dialog_leave_message",
+      "value": "Are you sure you want to leave %s? You will need a new invite to rejoin."
+    },
+    {
+      "name": "fleet_invite_code_label",
+      "value": "Fleet invite code"
+    },
+    {
+      "name": "fleet_join_hint",
+      "value": "Enter an 8-character invite code or fleet ID shared by a friend"
+    },
+    {
+      "name": "fleet_join_placeholder",
+      "value": "Invite code / Fleet ID"
+    },
+    {
+      "name": "fleet_join_title",
+      "value": "Join an existing fleet"
+    },
+    {
+      "name": "fleet_leave_fleet",
+      "value": "Leave fleet"
+    },
+    {
+      "name": "fleet_member_fallback_name",
+      "value": "Citizen %s"
+    },
+    {
+      "name": "fleet_member_line",
+      "value": "%s members · You are %s"
+    },
+    {
+      "name": "fleet_members_title",
+      "value": "Members"
+    },
+    {
+      "name": "fleet_role_captain",
+      "value": "Captain"
+    },
+    {
+      "name": "fleet_role_member",
+      "value": "a crew member"
+    },
+    {
+      "name": "fleet_title",
+      "value": "My Fleet"
+    },
+    {
+      "name": "fleet_toast_already_in_fleet",
+      "value": "You are already in a fleet"
+    },
+    {
+      "name": "fleet_toast_captain_cannot_leave",
+      "value": "As the captain, you cannot leave the fleet"
+    },
+    {
+      "name": "fleet_toast_copied",
+      "value": "Invite code %s copied"
+    },
+    {
+      "name": "fleet_toast_create_failed",
+      "value": "Failed to create, please try again"
+    },
+    {
+      "name": "fleet_toast_created",
+      "value": "🎉 Fleet %s created! Invite code: %s"
+    },
+    {
+      "name": "fleet_toast_invite_code",
+      "value": "Invite code: %s"
+    },
+    {
+      "name": "fleet_toast_invite_not_found",
+      "value": "Fleet invite code not found"
+    },
+    {
+      "name": "fleet_toast_join_code_required",
+      "value": "Please enter a fleet ID or invite code"
+    },
+    {
+      "name": "fleet_toast_join_failed",
+      "value": "Failed to join, please try again"
+    },
+    {
+      "name": "fleet_toast_joined",
+      "value": "🚀 Joined %s"
+    },
+    {
+      "name": "fleet_toast_leave_failed",
+      "value": "Failed to leave"
+    },
+    {
+      "name": "fleet_toast_left",
+      "value": "You have left the fleet"
+    },
+    {
+      "name": "fleet_toast_name_required",
+      "value": "Please give your fleet a name"
+    },
+    {
+      "name": "fleet_toast_name_too_long",
+      "value": "Fleet name can be up to 50 characters"
+    },
+    {
+      "name": "fleet_toast_network_error",
+      "value": "Network error, please try again"
+    },
+    {
+      "name": "game_btn_start_quiz",
+      "value": "Start space personality quiz"
+    },
+    {
+      "name": "game_entry_fleet_sub",
+      "value": "Create or join a fleet, meet space companions"
+    },
+    {
+      "name": "game_entry_fleet_title",
+      "value": "My Fleet"
+    },
+    {
+      "name": "game_entry_match_sub",
+      "value": "Complementary personalities, 1:1 match with your space partner"
+    },
+    {
+      "name": "game_entry_match_title",
+      "value": "Star Match"
+    },
+    {
+      "name": "game_entry_quiz_sub",
+      "value": "HarmonyOS knowledge challenges, earn XP by answering"
+    },
+    {
+      "name": "game_entry_quiz_title",
+      "value": "Star Quiz"
+    },
+    {
+      "name": "game_quiz_empty_sub",
+      "value": "8 questions, 1 minute — discover your planet identity"
+    },
+    {
+      "name": "game_quiz_empty_title",
+      "value": "Your space personality hasn't awakened yet"
+    },
+    {
+      "name": "game_retake",
+      "value": "Retake quiz"
+    },
+    {
+      "name": "game_spread_count",
+      "value": "Signal spread to %d people"
+    },
+    {
+      "name": "game_subtitle",
+      "value": "Your space profile and adventures"
+    },
+    {
+      "name": "game_title",
+      "value": "Mothership"
+    },
+    {
+      "name": "game_view_result",
+      "value": "View result ›"
+    },
+    {
+      "name": "game_xp_to_next",
+      "value": "%s XP to next level"
+    },
+    {
+      "name": "hero_avatar_label",
+      "value": "+128 tested"
+    },
+    {
+      "name": "home_badge_assessment",
+      "value": "Career Assessment"
+    },
+    {
+      "name": "home_btn_resume",
+      "value": "My Resume"
+    },
+    {
+      "name": "home_empty_hint",
+      "value": "The job library is empty, or you are not signed in."
+    },
+    {
+      "name": "home_error_load_failed",
+      "value": "Failed to load the job library"
+    },
+    {
+      "name": "home_error_load_retry",
+      "value": "Failed to load, pull down to retry"
+    },
+    {
+      "name": "home_job_unnamed",
+      "value": "Untitled job"
+    },
+    {
+      "name": "home_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "home_section_jobs",
+      "value": "Job Library"
+    },
+    {
+      "name": "home_subtitle",
+      "value": "Resume and job library"
+    },
+    {
+      "name": "home_title",
+      "value": "Jobs"
+    },
+    {
+      "name": "idx_badge_assessment",
+      "value": "Career Assessment"
+    },
+    {
+      "name": "idx_btn_agree",
+      "value": "Agree and continue"
+    },
+    {
+      "name": "idx_btn_decline",
+      "value": "Decline"
+    },
+    {
+      "name": "idx_privacy_and",
+      "value": "and the"
+    },
+    {
+      "name": "idx_privacy_body_lead",
+      "value": "We take your personal information and privacy seriously. Before using this app, please read and agree to the"
+    },
+    {
+      "name": "idx_privacy_body_tail",
+      "value": ". We only collect necessary information (such as account email, resume data, and quiz answers) as described in the Privacy Policy, to provide personality assessment and job-seeking services."
+    },
+    {
+      "name": "idx_privacy_decline_note",
+      "value": "Decline and exit — the app will not collect any of your information"
+    },
+    {
+      "name": "idx_privacy_policy",
+      "value": "Privacy Policy"
+    },
+    {
+      "name": "idx_privacy_terms",
+      "value": "Terms of Service"
+    },
+    {
+      "name": "idx_privacy_title",
+      "value": "Welcome to PlanetX"
+    },
+    {
+      "name": "idx_slogan",
+      "value": "A 3-minute test to unlock your career potential"
+    },
+    {
+      "name": "idx_status_connecting",
+      "value": "Connecting..."
+    },
+    {
+      "name": "idx_status_init_failed",
+      "value": "Init failed: %s"
+    },
+    {
+      "name": "idx_status_initializing",
+      "value": "Initializing..."
+    },
+    {
+      "name": "idx_status_loaded",
+      "value": "Ready"
+    },
+    {
+      "name": "idx_status_timeout_offline",
+      "value": "Init timed out, entering offline mode"
+    },
+    {
+      "name": "idx_status_wait_privacy",
+      "value": "Waiting for privacy confirmation"
+    },
+    {
+      "name": "jobdt_agree",
+      "value": "Agree"
+    },
+    {
+      "name": "jobdt_apply",
+      "value": "Apply Now"
+    },
+    {
+      "name": "jobdt_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "jobdt_consent_message",
+      "value": "Allow company name-based lookups of business registration and risk info (Qichacha preferred; may fall back to an AI-based assessment). Shown as a company risk reference next to the job; not an official personal credit report."
+    },
+    {
+      "name": "jobdt_consent_title",
+      "value": "Authorization required: company risk check"
+    },
+    {
+      "name": "jobdt_credit_capital",
+      "value": "Registered capital: %s"
+    },
+    {
+      "name": "jobdt_credit_check",
+      "value": "Check company credit"
+    },
+    {
+      "name": "jobdt_credit_checked",
+      "value": "Credit checked"
+    },
+    {
+      "name": "jobdt_credit_checking",
+      "value": "Checking"
+    },
+    {
+      "name": "jobdt_credit_default_title",
+      "value": "Company credit"
+    },
+    {
+      "name": "jobdt_credit_established",
+      "value": "Established: %s"
+    },
+    {
+      "name": "jobdt_credit_executives",
+      "value": "Executives: %s"
+    },
+    {
+      "name": "jobdt_credit_industry",
+      "value": "Industry: %s"
+    },
+    {
+      "name": "jobdt_credit_legal",
+      "value": "Legal representative: %s"
+    },
+    {
+      "name": "jobdt_credit_need_consent",
+      "value": "Authorization required to check company credit"
+    },
+    {
+      "name": "jobdt_credit_status",
+      "value": "Status: %s"
+    },
+    {
+      "name": "jobdt_credit_unavailable",
+      "value": "Company credit info is temporarily unavailable"
+    },
+    {
+      "name": "jobdt_description",
+      "value": "Job Description"
+    },
+    {
+      "name": "jobdt_favorite",
+      "value": "❤ Save"
+    },
+    {
+      "name": "jobdt_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "jobdt_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "jobdt_missing_id",
+      "value": "Missing job ID"
+    },
+    {
+      "name": "jobdt_network_failed",
+      "value": "Network request failed"
+    },
+    {
+      "name": "jobdt_peep_on",
+      "value": "🔒 Anti-peep protection on"
+    },
+    {
+      "name": "jobdt_peep_standby",
+      "value": "🛡 Anti-peep protection standby"
+    },
+    {
+      "name": "jobdt_requirements",
+      "value": "Requirements"
+    },
+    {
+      "name": "jobdt_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "jobdt_source_ai",
+      "value": "AI reference"
+    },
+    {
+      "name": "jobdt_source_qcc",
+      "value": "Qichacha"
+    },
+    {
+      "name": "jobdt_title",
+      "value": "Job Details"
+    },
+    {
+      "name": "jobmg_back",
+      "value": "← Back"
+    },
+    {
+      "name": "jobmg_btn_candidates",
+      "value": "Candidates"
+    },
+    {
+      "name": "jobmg_btn_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "jobmg_btn_edit",
+      "value": "Edit"
+    },
+    {
+      "name": "jobmg_btn_save",
+      "value": "Save & Publish"
+    },
+    {
+      "name": "jobmg_cancel",
+      "value": "← Cancel"
+    },
+    {
+      "name": "jobmg_delete_failed",
+      "value": "Delete failed"
+    },
+    {
+      "name": "jobmg_deleted",
+      "value": "Job deleted"
+    },
+    {
+      "name": "jobmg_edit_title",
+      "value": "Edit Job"
+    },
+    {
+      "name": "jobmg_empty_hint",
+      "value": "Tap the button below to post your first job"
+    },
+    {
+      "name": "jobmg_empty_title",
+      "value": "No jobs posted yet"
+    },
+    {
+      "name": "jobmg_input_placeholder",
+      "value": "Enter %s"
+    },
+    {
+      "name": "jobmg_label_description",
+      "value": "Job description"
+    },
+    {
+      "name": "jobmg_label_location",
+      "value": "Location"
+    },
+    {
+      "name": "jobmg_label_requirements",
+      "value": "Requirements (one per line)"
+    },
+    {
+      "name": "jobmg_label_salary",
+      "value": "Salary range"
+    },
+    {
+      "name": "jobmg_label_title",
+      "value": "Job title *"
+    },
+    {
+      "name": "jobmg_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "jobmg_loading_list",
+      "value": "Loading jobs..."
+    },
+    {
+      "name": "jobmg_network_error",
+      "value": "Network error, please try again"
+    },
+    {
+      "name": "jobmg_new_title",
+      "value": "Post a Job"
+    },
+    {
+      "name": "jobmg_published",
+      "value": "Job published"
+    },
+    {
+      "name": "jobmg_save_failed",
+      "value": "Save failed"
+    },
+    {
+      "name": "jobmg_status_active",
+      "value": "🟢 Hiring"
+    },
+    {
+      "name": "jobmg_status_closed",
+      "value": "🔴 Closed"
+    },
+    {
+      "name": "jobmg_status_draft",
+      "value": "📝 Draft"
+    },
+    {
+      "name": "jobmg_title",
+      "value": "Job Management"
+    },
+    {
+      "name": "jobmg_title_required",
+      "value": "Please enter a job title"
+    },
+    {
+      "name": "jobmg_updated",
+      "value": "Job updated"
+    },
+    {
+      "name": "lmbtn_label",
+      "value": "Button"
+    },
+    {
+      "name": "lmload_message",
+      "value": "Loading..."
+    },
+    {
+      "name": "login_back",
+      "value": "← Back"
+    },
+    {
+      "name": "login_btn_huawei_authorizing",
+      "value": "Authorizing..."
+    },
+    {
+      "name": "login_btn_huawei_login",
+      "value": "Sign in with Huawei ID"
+    },
+    {
+      "name": "login_btn_login",
+      "value": "Log in"
+    },
+    {
+      "name": "login_btn_processing",
+      "value": "Processing..."
+    },
+    {
+      "name": "login_btn_register",
+      "value": "Sign up"
+    },
+    {
+      "name": "login_dialog_got_it",
+      "value": "Got it"
+    },
+    {
+      "name": "login_err_auth_not_ready",
+      "value": "Auth service not initialized. Please restart the app"
+    },
+    {
+      "name": "login_err_email_required",
+      "value": "Please enter your email address"
+    },
+    {
+      "name": "login_err_huawei_cert_mismatch",
+      "value": "App signing certificate fingerprint check failed. Please configure the fingerprint in AGC"
+    },
+    {
+      "name": "login_err_huawei_config_missing",
+      "value": "Huawei ID app config is missing (client_id not set or invalid profile). Please check AGC"
+    },
+    {
+      "name": "login_err_huawei_login_failed",
+      "value": "Huawei sign-in failed"
+    },
+    {
+      "name": "login_err_hw_fail",
+      "value": "Huawei auth failed (%s: %s)"
+    },
+    {
+      "name": "login_err_name_required",
+      "value": "Please enter your name"
+    },
+    {
+      "name": "login_err_network",
+      "value": "Network error. Please check your connection and try again"
+    },
+    {
+      "name": "login_err_no_auth_code",
+      "value": "Authorization failed. No authorization code received"
+    },
+    {
+      "name": "login_err_operation_failed",
+      "value": "Operation failed, please try again"
+    },
+    {
+      "name": "login_err_password_short",
+      "value": "Password must be at least 8 characters"
+    },
+    {
+      "name": "login_err_server_unreachable",
+      "value": "Cannot connect to server (backend may not be running)"
+    },
+    {
+      "name": "login_has_account",
+      "value": "Already have an account?"
+    },
+    {
+      "name": "login_no_account",
+      "value": "Don't have an account?"
+    },
+    {
+      "name": "login_or",
+      "value": "  or  "
+    },
+    {
+      "name": "login_placeholder_email",
+      "value": "Email address"
+    },
+    {
+      "name": "login_placeholder_name",
+      "value": "Name"
+    },
+    {
+      "name": "login_placeholder_password",
+      "value": "Password (at least 8 characters)"
+    },
+    {
+      "name": "login_privacy_policy",
+      "value": "Privacy Policy"
+    },
+    {
+      "name": "login_subtitle_login",
+      "value": "Sign in to sync your persona and job data"
+    },
+    {
+      "name": "login_subtitle_register",
+      "value": "Create your job-search account"
+    },
+    {
+      "name": "login_success_huawei",
+      "value": "Signed in with Huawei ID!"
+    },
+    {
+      "name": "login_success_login",
+      "value": "Signed in! Returning..."
+    },
+    {
+      "name": "login_success_register",
+      "value": "Registration successful! Returning..."
+    },
+    {
+      "name": "login_terms_and",
+      "value": " and "
+    },
+    {
+      "name": "login_terms_of_service",
+      "value": "Terms of Service"
+    },
+    {
+      "name": "login_terms_prefix",
+      "value": "By signing in, you agree to PlanetX "
+    },
+    {
+      "name": "login_title_login",
+      "value": "Welcome back"
+    },
+    {
+      "name": "login_title_register",
+      "value": "Sign up for PlanetX"
+    },
+    {
+      "name": "login_url_risk_message",
+      "value": "A security check flagged this link as risky (%s). Opening was blocked.\n%s"
+    },
+    {
+      "name": "login_url_risk_title",
+      "value": "Link security warning"
+    },
+    {
+      "name": "match_ack_accepted",
+      "value": "Confirmed, waiting for their response"
+    },
+    {
+      "name": "match_ack_rejected",
+      "value": "Consensus rejected"
+    },
+    {
+      "name": "match_ack_verified",
+      "value": "🎉 Mutual consensus reached! Complete the match mission to earn XP"
+    },
+    {
+      "name": "match_back",
+      "value": "← Back"
+    },
+    {
+      "name": "match_btn_accept",
+      "value": "Accept"
+    },
+    {
+      "name": "match_btn_complete_mission",
+      "value": "Complete match mission +50 XP"
+    },
+    {
+      "name": "match_btn_reject",
+      "value": "Reject"
+    },
+    {
+      "name": "match_btn_rematch",
+      "value": "Rematch"
+    },
+    {
+      "name": "match_btn_scanning",
+      "value": "Scanning…"
+    },
+    {
+      "name": "match_btn_start",
+      "value": "Start matching"
+    },
+    {
+      "name": "match_btn_submitting",
+      "value": "Submitting…"
+    },
+    {
+      "name": "match_consensus_confirmed",
+      "value": "Confirmed · %s"
+    },
+    {
+      "name": "match_consensus_failed",
+      "value": "Score below the consensus threshold"
+    },
+    {
+      "name": "match_consensus_incoming",
+      "value": "Incoming match · %s"
+    },
+    {
+      "name": "match_consensus_outgoing",
+      "value": "Outgoing match · %s"
+    },
+    {
+      "name": "match_consensus_passed",
+      "value": "Score reached, waiting for their confirmation"
+    },
+    {
+      "name": "match_consensus_score_pending",
+      "value": "Match score: %s · Pending"
+    },
+    {
+      "name": "match_consensus_section_title",
+      "value": "Match consensus"
+    },
+    {
+      "name": "match_consensus_verified",
+      "value": "Mutual consensus confirmed ✅"
+    },
+    {
+      "name": "match_consensus_weak",
+      "value": "Score is a bit weak — invite more crew members"
+    },
+    {
+      "name": "match_err_consensus_required",
+      "value": "Mutual consensus is required first"
+    },
+    {
+      "name": "match_err_fleet_required",
+      "value": "Please join or create a fleet first"
+    },
+    {
+      "name": "match_err_fleet_too_small",
+      "value": "No other members in your fleet yet — invite some partners first"
+    },
+    {
+      "name": "match_err_match_failed",
+      "value": "Match failed, please try again"
+    },
+    {
+      "name": "match_err_mission_failed",
+      "value": "Mission submission failed"
+    },
+    {
+      "name": "match_err_network",
+      "value": "Network error, please try again"
+    },
+    {
+      "name": "match_err_operation_failed",
+      "value": "Operation failed"
+    },
+    {
+      "name": "match_err_personality_required",
+      "value": "Please complete the personality quiz first"
+    },
+    {
+      "name": "match_guard_fleet_btn",
+      "value": "Go to fleet"
+    },
+    {
+      "name": "match_guard_fleet_subtitle",
+      "value": "Matching happens within your fleet — find your space crew first"
+    },
+    {
+      "name": "match_guard_fleet_title",
+      "value": "Join or create a fleet first"
+    },
+    {
+      "name": "match_guard_quiz_btn",
+      "value": "Take the quiz"
+    },
+    {
+      "name": "match_guard_quiz_subtitle",
+      "value": "Matching pairs complementary personalities — awaken your planet identity first"
+    },
+    {
+      "name": "match_guard_quiz_title",
+      "value": "Complete the personality quiz first"
+    },
+    {
+      "name": "match_match_headline",
+      "value": "Complementary personalities · 1:1 match"
+    },
+    {
+      "name": "match_match_score",
+      "value": "Match score: %s"
+    },
+    {
+      "name": "match_mission_complete_toast",
+      "value": "🎉 Match mission complete +%s XP"
+    },
+    {
+      "name": "match_mission_done_badge",
+      "value": "✅ Match mission completed"
+    },
+    {
+      "name": "match_mission_done_toast",
+      "value": "Mission already completed"
+    },
+    {
+      "name": "match_my_profile",
+      "value": "My personality: %s · Fleet %s"
+    },
+    {
+      "name": "match_result_headline",
+      "value": "Your best space partner is here"
+    },
+    {
+      "name": "match_team_size",
+      "value": "%s members"
+    },
+    {
+      "name": "match_title",
+      "value": "Galaxy Match"
+    },
+    {
+      "name": "pboard_back",
+      "value": "← Back"
+    },
+    {
+      "name": "pboard_empty",
+      "value": "No job posts yet."
+    },
+    {
+      "name": "pboard_footer_note",
+      "value": "Posting, editing, and taking down are not available in this version."
+    },
+    {
+      "name": "pboard_forbidden_desc",
+      "value": "Posting, editing, and taking down job posts requires the Supporter tier. Payment is not yet available in this version."
+    },
+    {
+      "name": "pboard_forbidden_hint",
+      "value": "Once you have the Supporter tier, your job posts will be listed here. Candidates enter through one of your job posts."
+    },
+    {
+      "name": "pboard_forbidden_title",
+      "value": "My Job Posts"
+    },
+    {
+      "name": "pboard_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "pboard_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "pboard_status_active",
+      "value": "Live"
+    },
+    {
+      "name": "pboard_status_closed",
+      "value": "Removed"
+    },
+    {
+      "name": "pboard_status_draft",
+      "value": "Draft"
+    },
+    {
+      "name": "pboard_summary",
+      "value": "%s posted"
+    },
+    {
+      "name": "pboard_summary_with_limit",
+      "value": "%s posted, limit %s"
+    },
+    {
+      "name": "pboard_title",
+      "value": "Partner"
+    },
+    {
+      "name": "pboard_unnamed_job",
+      "value": "Untitled Job"
+    },
+    {
+      "name": "pdash_default_name",
+      "value": "Partner"
+    },
+    {
+      "name": "pdash_edit",
+      "value": "Edit"
+    },
+    {
+      "name": "pdash_enterprise_cta",
+      "value": "Learn About Enterprise Plans"
+    },
+    {
+      "name": "pdash_feature_analytics",
+      "value": "Analytics Dashboard"
+    },
+    {
+      "name": "pdash_feature_candidates",
+      "value": "View Candidates"
+    },
+    {
+      "name": "pdash_feature_notify",
+      "value": "Smart Match Alerts"
+    },
+    {
+      "name": "pdash_feature_post",
+      "value": "Post Jobs"
+    },
+    {
+      "name": "pdash_feature_saas",
+      "value": "Custom SaaS Solutions"
+    },
+    {
+      "name": "pdash_load_error_retry",
+      "value": "Failed to load, pull down to retry"
+    },
+    {
+      "name": "pdash_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "pdash_my_jobs",
+      "value": "My Jobs"
+    },
+    {
+      "name": "pdash_no_jobs",
+      "value": "No jobs posted yet"
+    },
+    {
+      "name": "pdash_post_first_job",
+      "value": "Post Your First Job"
+    },
+    {
+      "name": "pdash_publish_job",
+      "value": "+ Post Job"
+    },
+    {
+      "name": "pdash_stat_active",
+      "value": "Active"
+    },
+    {
+      "name": "pdash_stat_candidates",
+      "value": "Candidates"
+    },
+    {
+      "name": "pdash_stat_published",
+      "value": "Jobs Posted"
+    },
+    {
+      "name": "pdash_status_active",
+      "value": "Hiring"
+    },
+    {
+      "name": "pdash_status_closed",
+      "value": "Closed"
+    },
+    {
+      "name": "pdash_status_paused",
+      "value": "Paused"
+    },
+    {
+      "name": "pdash_tag_contact",
+      "value": "Contact Us"
+    },
+    {
+      "name": "pdash_tag_pro_only",
+      "value": "Pro Only"
+    },
+    {
+      "name": "pdash_tag_supporter_up",
+      "value": "From Supporter"
+    },
+    {
+      "name": "pdash_tier_pro",
+      "value": "PRO Partner"
+    },
+    {
+      "name": "pdash_tier_supporter",
+      "value": "SUPPORTER Partner"
+    },
+    {
+      "name": "pdash_title",
+      "value": "🤝 Job Partner"
+    },
+    {
+      "name": "pdash_upgrade_cta",
+      "value": "Upgrade to Supporter Partner"
+    },
+    {
+      "name": "pdash_upgrade_subtitle",
+      "value": "Post jobs and find great matched candidates"
+    },
+    {
+      "name": "pdash_upgrade_title",
+      "value": "Become a Job Partner"
+    },
+    {
+      "name": "pdash_view_candidates",
+      "value": "View Candidates →"
+    },
+    {
+      "name": "pquiz_back",
+      "value": "← Back"
+    },
+    {
+      "name": "pquiz_generating",
+      "value": "Generating your interstellar personality…"
+    },
+    {
+      "name": "pquiz_next",
+      "value": "Next"
+    },
+    {
+      "name": "pquiz_toast_mission",
+      "value": "🎉 Mission complete +%d XP"
+    },
+    {
+      "name": "pquiz_view_result",
+      "value": "View Results"
+    },
+    {
+      "name": "profile_loading",
+      "value": "Loading..."
+    },
+    {
+      "name": "profile_logout",
+      "value": "Log Out"
+    },
+    {
+      "name": "profile_menu_ai",
+      "value": "AI Assistant"
+    },
+    {
+      "name": "profile_menu_points",
+      "value": "Points"
+    },
+    {
+      "name": "profile_menu_reports",
+      "value": "Assessment Reports"
+    },
+    {
+      "name": "profile_menu_resume",
+      "value": "My Resumes"
+    },
+    {
+      "name": "profile_menu_settings",
+      "value": "Settings"
+    },
+    {
+      "name": "profile_partner_jobs",
+      "value": "My Job Posts"
+    },
+    {
+      "name": "profile_partner_title",
+      "value": "Partner"
+    },
+    {
+      "name": "profile_stat_ask",
+      "value": "Chat quota"
+    },
+    {
+      "name": "profile_stat_report",
+      "value": "Reports"
+    },
+    {
+      "name": "profile_stat_resume",
+      "value": "Resumes"
+    },
+    {
+      "name": "profile_tier_enterprise",
+      "value": "Enterprise"
+    },
+    {
+      "name": "profile_tier_free",
+      "value": "Free"
+    },
+    {
+      "name": "profile_tier_pro",
+      "value": "Pro"
+    },
+    {
+      "name": "profile_tier_supporter",
+      "value": "Supporter"
+    },
+    {
+      "name": "profile_toast_coming",
+      "value": "%s is coming soon"
+    },
+    {
+      "name": "profile_user_default",
+      "value": "User"
+    },
+    {
+      "name": "qprog_counter",
+      "value": "Question %s / %s"
+    },
+    {
+      "name": "quizgame_answer_correct",
+      "value": "✓ Correct! +%s pts"
+    },
+    {
+      "name": "quizgame_answer_wrong",
+      "value": "✗ Wrong. %s pts for this question"
+    },
+    {
+      "name": "quizgame_back",
+      "value": "← Back"
+    },
+    {
+      "name": "quizgame_challenge_desc",
+      "value": "5 questions. Earn points and test your HarmonyOS skills."
+    },
+    {
+      "name": "quizgame_challenge_title",
+      "value": "HarmonyOS Knowledge Challenge"
+    },
+    {
+      "name": "quizgame_completed",
+      "value": "Completed"
+    },
+    {
+      "name": "quizgame_current_score",
+      "value": "Score: %s pts"
+    },
+    {
+      "name": "quizgame_history_empty",
+      "value": "No quiz history yet. Take your first challenge!"
+    },
+    {
+      "name": "quizgame_history_score",
+      "value": "%s/%s correct · %s pts"
+    },
+    {
+      "name": "quizgame_history_title",
+      "value": "Quiz History"
+    },
+    {
+      "name": "quizgame_network_error",
+      "value": "Network error. Please try again."
+    },
+    {
+      "name": "quizgame_next_question",
+      "value": "Next Question"
+    },
+    {
+      "name": "quizgame_offline",
+      "value": "Offline mode. Quiz is unavailable."
+    },
+    {
+      "name": "quizgame_play_again",
+      "value": "Play Again"
+    },
+    {
+      "name": "quizgame_progress",
+      "value": "Question %s / %s"
+    },
+    {
+      "name": "quizgame_result_fail",
+      "value": "Failed to load results"
+    },
+    {
+      "name": "quizgame_result_summary",
+      "value": "%s/%s correct · %s pts"
+    },
+    {
+      "name": "quizgame_resulting",
+      "value": "Calculating…"
+    },
+    {
+      "name": "quizgame_start",
+      "value": "Start Quiz"
+    },
+    {
+      "name": "quizgame_start_fail_retry",
+      "value": "Failed to start. Please try again."
+    },
+    {
+      "name": "quizgame_starting",
+      "value": "Preparing questions…"
+    },
+    {
+      "name": "quizgame_submit_answer",
+      "value": "Submit Answer"
+    },
+    {
+      "name": "quizgame_submit_fail_retry",
+      "value": "Failed to submit. Please try again."
+    },
+    {
+      "name": "quizgame_submitting",
+      "value": "Submitting…"
+    },
+    {
+      "name": "quizgame_title",
+      "value": "Sea of Stars Quiz"
+    },
+    {
+      "name": "quizgame_view_result",
+      "value": "View Result"
+    },
+    {
+      "name": "result_back",
+      "value": "← Back"
+    },
+    {
+      "name": "result_back_fleet",
+      "value": "Back to Fleet"
+    },
+    {
+      "name": "result_back_hub",
+      "value": "Back to Mothership"
+    },
+    {
+      "name": "result_back_match",
+      "value": "Back to Match"
+    },
+    {
+      "name": "result_copy_failed",
+      "value": "Copy failed. Press and hold the text to copy manually"
+    },
+    {
+      "name": "result_copy_share",
+      "value": "Copy Share Text"
+    },
+    {
+      "name": "result_copy_success",
+      "value": "Share text copied"
+    },
+    {
+      "name": "result_loading",
+      "value": "Loading personality profile…"
+    },
+    {
+      "name": "result_missing_hint",
+      "value": "Head back to the mothership and take the 8-question personality quiz first"
+    },
+    {
+      "name": "result_missing_title",
+      "value": "No personality result yet"
+    },
+    {
+      "name": "result_retake",
+      "value": "Retake Quiz"
+    },
+    {
+      "name": "result_share_brand",
+      "value": "PlanetX · Personality Certified"
+    },
+    {
+      "name": "result_sync_hint",
+      "value": "Data can be synced to the full PlanetX version"
+    },
+    {
+      "name": "resume_back",
+      "value": "← Back"
+    },
+    {
+      "name": "resume_btn_upload",
+      "value": "Upload Resume"
+    },
+    {
+      "name": "resume_empty",
+      "value": "No resumes yet"
+    },
+    {
+      "name": "resume_empty_hint",
+      "value": "Upload your first resume to start job hunting"
+    },
+    {
+      "name": "resume_go_login",
+      "value": "Log In"
+    },
+    {
+      "name": "resume_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "resume_loading",
+      "value": "Loading resumes..."
+    },
+    {
+      "name": "resume_login_hint",
+      "value": "Log in to manage your resumes"
+    },
+    {
+      "name": "resume_login_required",
+      "value": "Please log in first"
+    },
+    {
+      "name": "resume_network_error",
+      "value": "Network error, please try again"
+    },
+    {
+      "name": "resume_peep_idle",
+      "value": "🛡 Anti-peep protection on standby"
+    },
+    {
+      "name": "resume_peep_on",
+      "value": "🔒 Anti-peep protection on"
+    },
+    {
+      "name": "resume_picker_error",
+      "value": "Failed to open file picker: %s"
+    },
+    {
+      "name": "resume_title",
+      "value": "My Resumes"
+    },
+    {
+      "name": "resume_txt_only",
+      "value": "Only plain text resumes (.txt / .md) are supported"
+    },
+    {
+      "name": "resume_unknown_error",
+      "value": "Unknown error"
+    },
+    {
+      "name": "resume_unnamed",
+      "value": "Untitled Resume"
+    },
+    {
+      "name": "resume_upload_error",
+      "value": "Upload failed: %s"
+    },
+    {
+      "name": "resume_upload_failed_retry",
+      "value": "Upload failed, please try again"
+    },
+    {
+      "name": "resume_upload_plus",
+      "value": "＋ Upload"
+    },
+    {
+      "name": "resume_upload_success",
+      "value": "Uploaded successfully"
+    },
+    {
+      "name": "resume_uploading",
+      "value": "Uploading…"
+    },
+    {
+      "name": "sentry_avatar_label",
+      "value": "+128 tested"
+    },
+    {
+      "name": "sentry_badge",
+      "value": "Career Test"
+    },
+    {
+      "name": "sentry_btn_start",
+      "value": "Start Now"
+    },
+    {
+      "name": "sentry_footer_fast",
+      "value": "Results in 3 minutes"
+    },
+    {
+      "name": "sentry_footer_secure",
+      "value": "· Encrypted & secure · Cloud sync"
+    },
+    {
+      "name": "sentry_search_hint",
+      "value": "Search services…"
+    },
+    {
+      "name": "sentry_subtitle",
+      "value": "Built on psychology · Takes 3 minutes"
+    },
+    {
+      "name": "sentry_suggestion_text",
+      "value": "· Find your perfect planet test"
+    },
+    {
+      "name": "sentry_title",
+      "value": "Discover Your Planet Personality"
+    },
+    {
+      "name": "sentry_xiaoyi_suggestion",
+      "value": "Celia Suggests"
+    },
+    {
+      "name": "tab_ask",
+      "value": "Chat"
+    },
+    {
+      "name": "tab_career",
+      "value": "Jobs"
+    },
+    {
+      "name": "tab_hub",
+      "value": "Home"
+    },
+    {
+      "name": "tab_profile",
+      "value": "Me"
+    }
+  ]
+}

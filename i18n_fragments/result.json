@@ -1,0 +1,15 @@
+{
+  "result_back": { "zh": "← 返回", "en": "← Back" },
+  "result_loading": { "zh": "读取人格档案…", "en": "Loading personality profile…" },
+  "result_missing_title": { "zh": "还没有人格结果", "en": "No personality result yet" },
+  "result_missing_hint": { "zh": "先回母舰做一次 8 道题的星际人格测评", "en": "Head back to the mothership and take the 8-question personality quiz first" },
+  "result_back_hub": { "zh": "回到母舰", "en": "Back to Mothership" },
+  "result_back_match": { "zh": "回到匹配", "en": "Back to Match" },
+  "result_back_fleet": { "zh": "回到舰队", "en": "Back to Fleet" },
+  "result_share_brand": { "zh": "PlanetX · 星际人格认证", "en": "PlanetX · Personality Certified" },
+  "result_copy_share": { "zh": "复制分享文案", "en": "Copy Share Text" },
+  "result_retake": { "zh": "重新测试", "en": "Retake Quiz" },
+  "result_copy_success": { "zh": "已复制分享文案", "en": "Share text copied" },
+  "result_copy_failed": { "zh": "复制失败，请长按文案手动复制", "en": "Copy failed. Press and hold the text to copy manually" },
+  "result_sync_hint": { "zh": "数据可同步至 PlanetX 完整版", "en": "Data can be synced to the full PlanetX version" }
+}

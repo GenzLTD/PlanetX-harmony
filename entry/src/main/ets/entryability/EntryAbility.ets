@@ -3,6 +3,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { DEFAULT_CONFIG } from '../shared-core/api/config';
+import { Res } from '../common/Res';
 
 const DOMAIN = 0x0000;
 
@@ -16,6 +17,9 @@ export default class EntryAbility extends UIAbility {
 
     // 首启隐私门：隐私政策同意状态持久化，未同意前应用不发任何网络请求
     PersistentStorage.persistProp('px_privacy_agreed', false);
+
+    // i18n：逻辑代码经 Res.get($r(...)) 读取字符串资源
+    Res.init(this.context);
 
     // 初始化平台适配器，传入海外生产环境 baseUrl
     PlatformAdapterFactory.initialize(this.context, DEFAULT_CONFIG.baseUrl).then(() => {

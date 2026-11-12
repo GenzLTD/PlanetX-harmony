@@ -3,6 +3,7 @@
  * 免费档 forbidden 时沿用付费关闭说明。不提供发布、候选人和例子职位。
  */
 import { router } from '@kit.ArkUI';
+import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -44,13 +45,13 @@ struct PartnerBoardPage {
 
   statusText(status: string): string {
     if (status === 'active') {
-      return '展示中';
+      return Res.get($r('app.string.pboard_status_active'));
     }
     if (status === 'closed') {
-      return '已下架';
+      return Res.get($r('app.string.pboard_status_closed'));
     }
     if (status === 'draft') {
-      return '草稿';
+      return Res.get($r('app.string.pboard_status_draft'));
     }
     return '';
   }
@@ -61,7 +62,7 @@ struct PartnerBoardPage {
     this.posts = [];
     if (!this.networkAdapter) {
       this.phase = 'error';
-      this.errorMsg = '加载失败';
+      this.errorMsg = Res.get($r('app.string.pboard_load_failed'));
       return;
     }
     const response: ApiResponse<JobPostListBody> =
@@ -79,7 +80,7 @@ struct PartnerBoardPage {
         const titleRaw: string = (raw.title || '').trim();
         const row: JobPostRow = {
           id: id,
-          title: titleRaw.length > 0 ? titleRaw : '未命名职位',
+          title: titleRaw.length > 0 ? titleRaw : Res.get($r('app.string.pboard_unnamed_job')),
           company: (raw.company || '').trim(),
           statusLabel: this.statusText(raw.status || '')
         };
@@ -87,9 +88,9 @@ struct PartnerBoardPage {
       }
       const count: number = typeof body.count === 'number' ? body.count : mapped.length;
       if (typeof body.limit === 'number') {
-        this.summary = '已发布 ' + count.toString() + ' 条，上限 ' + body.limit.toString();
+        this.summary = Res.getf($r('app.string.pboard_summary_with_limit'), count.toString(), body.limit.toString());
       } else {
-        this.summary = '已发布 ' + count.toString() + ' 条';
+        this.summary = Res.getf($r('app.string.pboard_summary'), count.toString());
       }
       this.posts = mapped;
       this.phase = 'ready';
@@ -101,20 +102,20 @@ struct PartnerBoardPage {
       return;
     }
     this.phase = 'error';
-    this.errorMsg = response.error ? response.error.message : '加载失败';
+    this.errorMsg = response.error ? response.error.message : Res.get($r('app.string.pboard_load_failed'));
   }
 
   build() {
     Column() {
       Row() {
-        Text('← 返回')
+        Text($r('app.string.pboard_back'))
           .fontSize(15)
           .fontColor('#6B3FA0')
           .onClick(() => {
             router.back();
           })
         Blank()
-        Text('合伙人')
+        Text($r('app.string.pboard_title'))
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
           .fontColor('#1F2937')
@@ -129,23 +130,23 @@ struct PartnerBoardPage {
       if (this.phase === 'loading') {
         Column() {
           LoadingProgress().width(36).height(36)
-          Text('加载中...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.pboard_loading')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%')
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
       } else if (this.phase === 'forbidden') {
         Column() {
-          Text('我发布的职位')
+          Text($r('app.string.pboard_forbidden_title'))
             .fontSize(16)
             .fontColor('#6B7280')
             .width('100%')
-          Text('发布、修改和下架需要支持者版。本版本暂未开放付费。')
+          Text($r('app.string.pboard_forbidden_desc'))
             .fontSize(14)
             .fontColor('#6B7280')
             .margin({ top: 12 })
             .width('100%')
-          Text('开通支持者版之后，这里列出你发布的职位。候选人从某一条职位进入。')
+          Text($r('app.string.pboard_forbidden_hint'))
             .fontSize(14)
             .fontColor('#374151')
             .margin({ top: 16 })
@@ -171,7 +172,7 @@ struct PartnerBoardPage {
               .fontColor('#6B7280')
               .width('100%')
             if (this.posts.length === 0) {
-              Text('还没有发布的职位。')
+              Text($r('app.string.pboard_empty'))
                 .fontSize(15)
                 .fontColor('#374151')
                 .width('100%')
@@ -210,7 +211,7 @@ struct PartnerBoardPage {
                 .borderRadius(14)
               }, (post: JobPostRow) => post.id)
             }
-            Text('发布、修改和下架这一版先不开放。')
+            Text($r('app.string.pboard_footer_note'))
               .fontSize(12)
               .fontColor('#9CA3AF')
               .margin({ top: 16 })

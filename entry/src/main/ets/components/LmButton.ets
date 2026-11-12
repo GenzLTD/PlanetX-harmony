@@ -7,6 +7,7 @@
  */
 
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 
 /** 按钮样式 */
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text';
@@ -16,11 +17,11 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 @Component
 export struct LmButton {
   /** 按钮文字 */
-  @Prop label: string = '按钮';
+  @Prop label: string = Res.get($r('app.string.lmbtn_label'));
   /** 样式变体 */
   @Prop variant: ButtonVariant = 'primary';
   /** 按钮尺寸 */
-  @Prop size: ButtonSize = 'md';
+  @Prop buttonSize: ButtonSize = 'md';
   /** 是否禁用 */
   @Prop disabled: boolean = false;
   /** 是否加载中 */
@@ -28,7 +29,7 @@ export struct LmButton {
   /** 是否撑满宽度 */
   @Prop fullWidth: boolean = true;
   /** 点击回调 */
-  onClick?: () => void;
+  onTap?: () => void;
 
   /** 根据变体获取背景色 — primary 用鸿蒙蓝（主 CTA）；橙留给选中/点缀 */
   private getBgColor(): string {
@@ -70,7 +71,7 @@ export struct LmButton {
 
   /** 根据尺寸获取高度 */
   private getHeight(): number {
-    switch (this.size) {
+    switch (this.buttonSize) {
       case 'sm':
         return 36;
       case 'md':
@@ -84,7 +85,7 @@ export struct LmButton {
 
   /** 根据尺寸获取字号 */
   private getFontSize(): number {
-    switch (this.size) {
+    switch (this.buttonSize) {
       case 'sm':
         return Typography.FontCaption;
       case 'md':
@@ -126,8 +127,8 @@ export struct LmButton {
         : { width: 0 }
     )
     .onClick(() => {
-      if (this.onClick) {
-        this.onClick();
+      if (this.onTap) {
+        this.onTap();
       }
     })
   }

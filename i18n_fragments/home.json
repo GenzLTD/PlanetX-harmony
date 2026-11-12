@@ -1,0 +1,12 @@
+{
+  "home_badge_assessment": { "zh": "职场测评", "en": "Career Assessment" },
+  "home_title": { "zh": "求职", "en": "Jobs" },
+  "home_subtitle": { "zh": "简历和职位库", "en": "Resume and job library" },
+  "home_btn_resume": { "zh": "我的简历", "en": "My Resume" },
+  "home_loading": { "zh": "正在加载...", "en": "Loading..." },
+  "home_empty_hint": { "zh": "职位库为空，或尚未登录。", "en": "The job library is empty, or you are not signed in." },
+  "home_section_jobs": { "zh": "职位库", "en": "Job Library" },
+  "home_error_load_retry": { "zh": "加载失败，请下拉重试", "en": "Failed to load, pull down to retry" },
+  "home_error_load_failed": { "zh": "职位库加载失败", "en": "Failed to load the job library" },
+  "home_job_unnamed": { "zh": "未命名职位", "en": "Untitled job" }
+}

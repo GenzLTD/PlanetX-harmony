@@ -11,6 +11,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
 import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
+import { Res } from '../common/Res';
 
 // ──── 类型定义 ────
 
@@ -92,7 +93,7 @@ struct CandidateListPage {
     this.networkAdapter = adapters.network;
 
     if (!this.jobId) {
-      this.errorMsg = '缺少职位ID';
+      this.errorMsg = Res.get($r('app.string.cand_missing_id'));
       this.isLoading = false;
       return;
     }
@@ -114,10 +115,10 @@ struct CandidateListPage {
         this.jobPost = resp.data.job_post;
         this.matches = resp.data.matches || [];
       } else {
-        this.errorMsg = resp.error?.message || '加载失败';
+        this.errorMsg = resp.error?.message || Res.get($r('app.string.cand_load_failed'));
       }
     } catch (_) {
-      this.errorMsg = '网络错误，请重试';
+      this.errorMsg = Res.get($r('app.string.cand_network_error'));
     } finally {
       this.isLoading = false;
     }
@@ -131,7 +132,7 @@ struct CandidateListPage {
   buildPrivacyBanner() {
     if (this.antiPeepSupported) {
       Row() {
-        Text(this.antiPeepProtected ? '🔒 防窥保护已开启' : '🛡 防窥保护待命中')
+        Text(this.antiPeepProtected ? $r('app.string.cand_peep_on') : $r('app.string.cand_peep_standby'))
           .fontSize(11)
           .fontColor(this.antiPeepProtected ? '#22C55E' : '#9CA3AF')
       }
@@ -155,7 +156,7 @@ struct CandidateListPage {
   }
 
   getPersonalityType(data?: ProfileData): string {
-    return data?.personality_type || '未测试';
+    return data?.personality_type || Res.get($r('app.string.cand_not_tested'));
   }
 
   // ── 构建 ──
@@ -169,14 +170,14 @@ struct CandidateListPage {
       if (this.isLoading) {
         Column() {
           LoadingProgress().width(36).height(36).color($r('app.color.harmony_blue'))
-          Text('加载候选人...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.cand_loading')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
       } else if (this.errorMsg) {
         Column() {
           Text('😵').fontSize(48)
           Text(this.errorMsg).fontSize(15).fontColor('#6B7280').margin({ top: 12 })
-          Button('重试').margin({ top: 16 }).onClick(() => {
+          Button($r('app.string.cand_retry')).margin({ top: 16 }).onClick(() => {
             this.isLoading = true;
             this.errorMsg = '';
             this.init();
@@ -186,8 +187,8 @@ struct CandidateListPage {
       } else if (this.matches.length === 0) {
         Column() {
           Text('📋').fontSize(48)
-          Text('暂无匹配候选人').fontSize(16).fontColor('#374151').margin({ top: 8 })
-          Text('候选人匹配将在这里展示').fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
+          Text($r('app.string.cand_empty_title')).fontSize(16).fontColor('#374151').margin({ top: 8 })
+          Text($r('app.string.cand_empty_hint')).fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
         }
         .width('100%').layoutWeight(1).justifyContent(FlexAlign.Center)
       } else {
@@ -201,11 +202,11 @@ struct CandidateListPage {
   buildHeader() {
     Column() {
       Row() {
-        Text('← 返回')
+        Text($r('app.string.cand_back'))
           .fontSize(15).fontColor($r('app.color.harmony_blue'))
           .onClick(() => { this.goBack(); })
         Blank()
-        Text('候选人管理')
+        Text($r('app.string.cand_title'))
           .fontSize(18).fontWeight(FontWeight.Bold).fontColor('#1F2937')
         Blank()
         Row().width(56)
@@ -217,7 +218,7 @@ struct CandidateListPage {
           Text('📌 ' + this.jobPost.title)
             .fontSize(14).fontColor('#4B5563').fontWeight(FontWeight.Medium)
           Blank()
-          Text(this.matches.length + ' 人匹配')
+          Text(Res.getf($r('app.string.cand_match_count'), String(this.matches.length)))
             .fontSize(13).fontColor('#9CA3AF')
         }
         .width('100%')
@@ -259,7 +260,7 @@ struct CandidateListPage {
 
         // 基本信息
         Column() {
-          Text(item.candidate.name || '候选人')
+          Text(item.candidate.name || Res.get($r('app.string.cand_fallback_name')))
             .fontSize(16).fontWeight(FontWeight.Medium).fontColor('#1F2937')
 
           Row() {
@@ -290,7 +291,7 @@ struct CandidateListPage {
             .fontWeight(FontWeight.Bold)
             .fontColor(this.getScoreColor(item.match_score))
 
-          Text('匹配度')
+          Text($r('app.string.cand_match_score'))
             .fontSize(11)
             .fontColor('#9CA3AF')
             .margin({ top: 2 })

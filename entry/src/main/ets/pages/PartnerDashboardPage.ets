@@ -15,6 +15,7 @@
  *     user_id, created_at, updated_at
  */
 import { router } from '@kit.ArkUI';
+import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -76,7 +77,7 @@ struct PartnerDashboardPage {
         const curUser = await this.authAdapter.getCurrentUser();
         if (curUser && curUser.user) {
           const userObj: Record<string, Object> = curUser.user;
-          this.userName = (userObj['name'] as string) || (userObj['email'] as string) || '合伙人';
+          this.userName = (userObj['name'] as string) || (userObj['email'] as string) || Res.get($r('app.string.pdash_default_name'));
           this.userTier = (userObj['tier'] as string) || 'free';
           this.isFreeUser = (this.userTier === 'free');
         }
@@ -130,7 +131,7 @@ struct PartnerDashboardPage {
         this.jobs = mapped;
       }
     } catch (_e) {
-      this.errorMsg = '加载失败，请下拉重试';
+      this.errorMsg = Res.get($r('app.string.pdash_load_error_retry'));
       // Mock fallback
       const m1: PartnerJob = { id: '1', title: '前端开发工程师', company: '示例公司', status: 'active', created_at: '2026-07-01' };
       const m2: PartnerJob = { id: '2', title: '产品经理', company: '示例公司', status: 'active', created_at: '2026-07-05' };
@@ -165,9 +166,9 @@ struct PartnerDashboardPage {
   }
 
   getStatusLabel(status: string): string {
-    if (status === 'active') return '招聘中';
-    if (status === 'paused') return '已暂停';
-    return '已关闭';
+    if (status === 'active') return Res.get($r('app.string.pdash_status_active'));
+    if (status === 'paused') return Res.get($r('app.string.pdash_status_paused'));
+    return Res.get($r('app.string.pdash_status_closed'));
   }
 
   getStatusColor(status: string): string {
@@ -177,8 +178,8 @@ struct PartnerDashboardPage {
   }
 
   getTierLabel(): string {
-    if (this.userTier === 'pro') return 'PRO 合伙人';
-    if (this.userTier === 'supporter') return 'SUPPORTER 合伙人';
+    if (this.userTier === 'pro') return Res.get($r('app.string.pdash_tier_pro'));
+    if (this.userTier === 'supporter') return Res.get($r('app.string.pdash_tier_supporter'));
     return '';
   }
 
@@ -188,7 +189,7 @@ struct PartnerDashboardPage {
     Column() {
       // 顶部标题
       Row() {
-        Text('🤝 Job合伙人')
+        Text($r('app.string.pdash_title'))
           .fontSize(22)
           .fontWeight(FontWeight.Bold)
           .fontColor($r('app.color.harmony_blue'))
@@ -201,7 +202,7 @@ struct PartnerDashboardPage {
       if (this.isLoading) {
         Column() {
           LoadingProgress().width(40).height(40).color($r('app.color.harmony_blue'))
-          Text('加载中...').fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
+          Text($r('app.string.pdash_loading')).fontSize(14).fontColor('#9CA3AF').margin({ top: 12 })
         }
         .width('100%')
         .layoutWeight(1)
@@ -227,14 +228,14 @@ struct PartnerDashboardPage {
 
         // 职位列表标题 + 发布按钮
         Row() {
-          Text('我的职位')
+          Text($r('app.string.pdash_my_jobs'))
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .fontColor('#1F2937')
 
           Blank()
 
-          Button('+ 发布职位')
+          Button($r('app.string.pdash_publish_job'))
             .fontSize(13)
             .backgroundColor($r('app.color.harmony_blue'))
             .borderRadius(20)
@@ -261,8 +262,8 @@ struct PartnerDashboardPage {
         } else {
           Column() {
             Text('📭').fontSize(48)
-            Text('还没有发布职位').fontSize(15).fontColor('#9CA3AF').margin({ top: 8 })
-            Button('发布第一个职位')
+            Text($r('app.string.pdash_no_jobs')).fontSize(15).fontColor('#9CA3AF').margin({ top: 8 })
+            Button($r('app.string.pdash_post_first_job'))
               .fontSize(14)
               .backgroundColor($r('app.color.harmony_blue'))
               .borderRadius(20)
@@ -310,7 +311,7 @@ struct PartnerDashboardPage {
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.harmony_blue'))
-          Text('发布职位')
+          Text($r('app.string.pdash_stat_published'))
             .fontSize(12)
             .fontColor('#6B7280')
             .margin({ top: 4 })
@@ -329,7 +330,7 @@ struct PartnerDashboardPage {
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor('#10B981')
-          Text('候选人')
+          Text($r('app.string.pdash_stat_candidates'))
             .fontSize(12)
             .fontColor('#6B7280')
             .margin({ top: 4 })
@@ -347,7 +348,7 @@ struct PartnerDashboardPage {
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor('#F59E0B')
-          Text('招聘中')
+          Text($r('app.string.pdash_stat_active'))
             .fontSize(12)
             .fontColor('#6B7280')
             .margin({ top: 4 })
@@ -405,14 +406,14 @@ struct PartnerDashboardPage {
 
       // 快捷操作行
       Row() {
-        Text('查看候选人 →')
+        Text($r('app.string.pdash_view_candidates'))
           .fontSize(13)
           .fontColor($r('app.color.harmony_blue'))
           .onClick(() => this.goCandidates(job.id))
 
         Blank()
 
-        Text('编辑')
+        Text($r('app.string.pdash_edit'))
           .fontSize(13)
           .fontColor('#3B82F6')
       }
@@ -435,24 +436,24 @@ struct PartnerDashboardPage {
             .fontSize(56)
             .margin({ top: 32 })
 
-          Text('成为 Job合伙人')
+          Text($r('app.string.pdash_upgrade_title'))
             .fontSize(24)
             .fontWeight(FontWeight.Bold)
             .fontColor('#1F2937')
             .margin({ top: 16 })
 
-          Text('发布职位，寻找匹配的优秀候选人')
+          Text($r('app.string.pdash_upgrade_subtitle'))
             .fontSize(14)
             .fontColor('#6B7280')
             .margin({ top: 8 })
 
           // 功能对比
           Column() {
-            this.buildFeatureRow('📝', '发布职位', 'supporter 起')
-            this.buildFeatureRow('👥', '查看候选人', 'supporter 起')
-            this.buildFeatureRow('📊', '数据分析看板', 'pro 专属')
-            this.buildFeatureRow('🔔', '智能匹配通知', 'pro 专属')
-            this.buildFeatureRow('📈', '自定义 SaaS 定制', '联系我们')
+            this.buildFeatureRow('📝', $r('app.string.pdash_feature_post'), $r('app.string.pdash_tag_supporter_up'))
+            this.buildFeatureRow('👥', $r('app.string.pdash_feature_candidates'), $r('app.string.pdash_tag_supporter_up'))
+            this.buildFeatureRow('📊', $r('app.string.pdash_feature_analytics'), $r('app.string.pdash_tag_pro_only'))
+            this.buildFeatureRow('🔔', $r('app.string.pdash_feature_notify'), $r('app.string.pdash_tag_pro_only'))
+            this.buildFeatureRow('📈', $r('app.string.pdash_feature_saas'), $r('app.string.pdash_tag_contact'))
           }
           .width('100%')
           .padding(20)
@@ -461,7 +462,7 @@ struct PartnerDashboardPage {
           .margin({ top: 24, left: 20, right: 20 })
 
           // CTA 按钮
-          Button('升级为 Supporter 合伙人')
+          Button($r('app.string.pdash_upgrade_cta'))
             .fontSize(16)
             .fontWeight(FontWeight.Medium)
             .backgroundColor($r('app.color.harmony_blue'))
@@ -470,7 +471,7 @@ struct PartnerDashboardPage {
             .width('100%')
             .margin({ top: 24 })
 
-          Button('了解企业定制方案')
+          Button($r('app.string.pdash_enterprise_cta'))
             .fontSize(14)
             .fontColor($r('app.color.harmony_blue'))
             .backgroundColor('#EEF2FF')
@@ -491,7 +492,7 @@ struct PartnerDashboardPage {
   }
 
   @Builder
-  buildFeatureRow(icon: string, label: string, tag: string) {
+  buildFeatureRow(icon: string, label: Resource, tag: Resource) {
     Row() {
       Text(icon).fontSize(20)
       Text(label)

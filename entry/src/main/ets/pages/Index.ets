@@ -9,6 +9,7 @@ import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
 import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
 import { Colors, Spacing, Typography } from '../theme';
+import { Res } from '../common/Res';
 
 const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
 const TERMS_URL = 'https://genz.ltd/legal/terms.html';
@@ -16,7 +17,7 @@ const TERMS_URL = 'https://genz.ltd/legal/terms.html';
 @Entry
 @Component
 struct Index {
-  @State statusText: string = '正在初始化...';
+  @State statusText: string = Res.get($r('app.string.idx_status_initializing'));
   @State showPrivacyGate: boolean = false;
   @StorageLink('px_privacy_agreed') privacyAgreed: boolean = false;
   private authAdapter: IAuthAdapter | null = null;
@@ -25,7 +26,7 @@ struct Index {
     if (this.privacyAgreed) {
       this.bootstrap();
     } else {
-      this.statusText = '等待隐私协议确认';
+      this.statusText = Res.get($r('app.string.idx_status_wait_privacy'));
       this.showPrivacyGate = true;
     }
   }
@@ -61,7 +62,7 @@ struct Index {
 
   async bootstrap(): Promise<void> {
     try {
-      this.statusText = '正在连接服务...';
+      this.statusText = Res.get($r('app.string.idx_status_connecting'));
 
       let retries = 0;
       while (true) {
@@ -73,14 +74,14 @@ struct Index {
           await new Promise<void>(r => setTimeout(r, 200));
           retries++;
           if (retries >= 30) {
-            this.statusText = '初始化超时，进入离线模式';
+            this.statusText = Res.get($r('app.string.idx_status_timeout_offline'));
             setTimeout(() => { router.replaceUrl({ url: 'pages/GamePage' }); }, 800);
             return;
           }
         }
       }
 
-      this.statusText = '加载完成';
+      this.statusText = Res.get($r('app.string.idx_status_loaded'));
 
       // 检查登录态：已登录 → 首页，未登录 → 登录页
       const isLoggedIn = this.authAdapter ? await this.authAdapter.isLoggedIn() : false;
@@ -90,7 +91,7 @@ struct Index {
         router.replaceUrl({ url: targetPage });
       }, 500);
     } catch (error) {
-      this.statusText = '初始化失败: ' + String(error);
+      this.statusText = Res.getf($r('app.string.idx_status_init_failed'), String(error));
       setTimeout(() => {
         router.replaceUrl({ url: 'pages/GamePage' });
       }, 2000);
@@ -116,7 +117,7 @@ struct Index {
             .lineHeight(Typography.LineDisplay)
             .margin({ top: Spacing.SpaceMD })
 
-          Text('职场测评')
+          Text($r('app.string.idx_badge_assessment'))
             .fontSize(Typography.FontSmall)
             .fontColor(Colors.Brand)
             .backgroundColor(Colors.TagBrandBg)
@@ -129,7 +130,7 @@ struct Index {
             })
             .margin({ top: Spacing.SpaceSM })
 
-          Text('3分钟测试，解锁职场潜能')
+          Text($r('app.string.idx_slogan'))
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextTertiary)
             .lineHeight(Typography.LineBody)
@@ -162,38 +163,38 @@ struct Index {
       if (this.showPrivacyGate) {
         Column() {
           Column() {
-            Text('欢迎使用 PlanetX')
+            Text($r('app.string.idx_privacy_title'))
               .fontSize(Typography.FontTitle)
               .fontWeight(Typography.WeightBold)
               .fontColor(Colors.TextPrimary)
 
             Text() {
-              Span('我们非常重视你的个人信息与隐私保护。使用本应用前，请阅读并同意')
+              Span($r('app.string.idx_privacy_body_lead'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.TextTertiary)
-              Span('《服务条款》')
+              Span($r('app.string.idx_privacy_terms'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.HarmonyBlue)
                 .onClick((): void => {
                   this.openExternalUrl(TERMS_URL);
                 })
-              Span('与')
+              Span($r('app.string.idx_privacy_and'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.TextTertiary)
-              Span('《隐私政策》')
+              Span($r('app.string.idx_privacy_policy'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.HarmonyBlue)
                 .onClick((): void => {
                   this.openExternalUrl(PRIVACY_URL);
                 })
-              Span('。我们仅会依据隐私政策收集必要的信息（如账号邮箱、简历资料、测试答案），用于提供人格测评与求职服务。')
+              Span($r('app.string.idx_privacy_body_tail'))
                 .fontSize(Typography.FontSmall)
                 .fontColor(Colors.TextTertiary)
             }
             .lineHeight(Typography.LineBody)
             .margin({ top: Spacing.SpaceMD })
 
-            Button('同意并继续')
+            Button($r('app.string.idx_btn_agree'))
               .width('100%')
               .height(Spacing.ButtonHeight)
               .fontSize(Typography.FontTitle)
@@ -206,7 +207,7 @@ struct Index {
                 this.onAgree();
               })
 
-            Button('不同意')
+            Button($r('app.string.idx_btn_decline'))
               .width('100%')
               .height(Spacing.ButtonHeight)
               .fontSize(Typography.FontBody)
@@ -218,7 +219,7 @@ struct Index {
                 this.onDecline();
               })
 
-            Text('不同意并退出，应用不会收集你的任何信息')
+            Text($r('app.string.idx_privacy_decline_note'))
               .fontSize(Typography.FontCaption)
               .fontColor(Colors.TextTertiary)
               .margin({ top: Spacing.SpaceMS })
