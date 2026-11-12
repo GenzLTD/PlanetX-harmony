@@ -32,6 +32,14 @@ export interface ApiMeta {
 /** HTTP 方法 */
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
 
+/** 文件上传请求（multipart）——传入 INetworkAdapter.upload 的 formData 形态 */
+export interface UploadFileRequest {
+  /** 本地文件路径：internal://cache/... 或应用沙箱 cacheDir 内绝对路径 */
+  filePath: string;
+  /** multipart 文件名（可选，默认 resume.txt） */
+  fileName?: string;
+}
+
 /** 请求配置 */
 export interface RequestConfig {
   method: HttpMethod;

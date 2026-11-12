@@ -3,16 +3,21 @@
  *
  * 对接后端端点:
  *   GET    /v1/resume/list         → 我的简历列表
+ *   POST   /v1/resume/upload       → multipart 上传（字段名 file，仅 UTF-8 纯文本）
  *   删除与小程序、iOS 一样先不放出来。
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.5 规范实现
  */
 import { promptAction, router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
+import { picker } from '@kit.CoreFileKit';
+import fs from '@ohos.file.fs';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
+import type { UploadFileRequest } from '../platform-adapter/platform-types';
 import { ResumeApi } from '../shared-core/api/resumeApi';
-import type { ResumeListItem, ResumeListResponse } from '../shared-core/types/resume';
+import type { ResumeListItem, ResumeListResponse, ResumeUploadResult } from '../shared-core/types/resume';
 import { Colors, Spacing, Typography } from '../theme';
 import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
 
@@ -23,6 +28,7 @@ struct ResumePage {
   @State isLoading: boolean = true;
   @State isLoggedIn: boolean = false;
   @State errorMsg: string = '';
+  @State isUploading: boolean = false;
   @State antiPeepSupported: boolean = false;
   @State antiPeepProtected: boolean = false;
 
@@ -90,6 +96,86 @@ struct ResumePage {
       this.errorMsg = '网络错误，请重试';
     } finally {
       this.isLoading = false;
+    }
+  }
+
+  // ── 上传 ──
+
+  /**
+   * 选择文档 → 拷入沙箱 cache → multipart 上传 /v1/resume/upload → 刷新列表。
+   * 服务端仅接受 UTF-8 纯文本（PDF/DOCX 返回 convert_failed），故选择器过滤 .txt/.md。
+   */
+  async pickAndUpload(): Promise<void> {
+    if (this.isUploading || !this.resumeApi) {
+      return;
+    }
+
+    const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+
+    // 1. 文档选择器（仅纯文本，对齐服务端 MarkItDown 未接入的现状）
+    let uris: Array<string> = [];
+    try {
+      const docPicker: picker.DocumentViewPicker = new picker.DocumentViewPicker(ctx);
+      uris = await docPicker.select({
+        fileSuffixFilters: ['.txt', '.md'],
+        maxSelectNumber: 1
+      });
+    } catch (err) {
+      const errMsg: string = (err as Error).message || '';
+      if (errMsg.length > 0 && !errMsg.includes('cancel')) {
+        promptAction.showToast({ message: `打开文件选择器失败: ${errMsg}`, duration: 2000 });
+      }
+      return;
+    }
+    if (uris.length === 0) {
+      return;
+    }
+
+    const srcUri: string = uris[0];
+    const rawName: string = srcUri.substring(srcUri.lastIndexOf('/') + 1);
+    const fileName: string = decodeURIComponent(rawName) || 'resume.txt';
+    const destPath: string = `${ctx.cacheDir}/resume_upload_${Date.now()}_${fileName}`;
+
+    this.isUploading = true;
+    try {
+      // 2. picker URI（file://docs）→ 拷贝到应用沙箱 cache（request.uploadFile 仅支持 internal://cache/）
+      const srcFile: fs.File = fs.openSync(srcUri, fs.OpenMode.READ_ONLY);
+      try {
+        fs.copyFileSync(srcFile.fd, destPath);
+      } finally {
+        fs.closeSync(srcFile);
+      }
+
+      // 3. multipart 上传（internal://cache/ 相对路径）
+      const uploadReq: UploadFileRequest = {
+        filePath: `internal://cache/${destPath.substring(destPath.lastIndexOf('/') + 1)}`,
+        fileName: fileName
+      };
+      const resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
+      if (resp.success) {
+        promptAction.showToast({ message: '上传成功', duration: 1500 });
+        this.isLoading = true;
+        await this.loadResumes();
+      } else {
+        const errCode: string = resp.error?.code || '';
+        const errMsg: string = resp.error?.message || '上传失败，请重试';
+        if (errCode === 'convert_failed') {
+          promptAction.showToast({ message: '暂只支持纯文本简历（.txt / .md）', duration: 2500 });
+        } else {
+          promptAction.showToast({ message: `上传失败: ${errMsg}`, duration: 2500 });
+        }
+      }
+    } catch (err) {
+      promptAction.showToast({ message: `上传失败: ${(err as Error).message || '未知错误'}`, duration: 2500 });
+    } finally {
+      // 4. 清理沙箱临时文件
+      try {
+        fs.accessSync(destPath);
+        fs.unlinkSync(destPath);
+      } catch (_) {
+        // 临时文件不存在则忽略
+      }
+      this.isUploading = false;
     }
   }
 
@@ -178,7 +264,17 @@ struct ResumePage {
 
       Blank()
 
-      Row().width(56) // 占位保持居中
+      // 列表非空时的上传入口（空态由 buildEmpty 提供按钮）
+      if (this.resumes.length > 0) {
+        Text(this.isUploading ? '上传中…' : '＋ 上传')
+          .fontSize(15)
+          .fontColor(this.isUploading ? '#9CA3AF' : $r('app.color.harmony_blue'))
+          .onClick(() => {
+            this.pickAndUpload();
+          })
+      } else {
+        Row().width(56) // 占位保持居中
+      }
     }
     .width('100%')
     .height(48)
@@ -234,7 +330,7 @@ struct ResumePage {
       Text('暂无简历').fontSize(16).fontColor('#374151').margin({ top: 10 })
       Text('上传你的第一份简历开始求职').fontSize(13).fontColor('#9CA3AF').margin({ top: 4 })
 
-      Button('上传简历')
+      Button(this.isUploading ? '上传中…' : '上传简历')
         .fontSize(15)
         .backgroundColor($r('app.color.harmony_blue'))
         .fontColor('#FFFFFF')
@@ -242,8 +338,9 @@ struct ResumePage {
         .height(44)
         .width(160)
         .margin({ top: 20 })
+        .enabled(!this.isUploading)
         .onClick(() => {
-          promptAction.showToast({ message: '上传功能建设中，敬请期待', duration: 1500 });
+          this.pickAndUpload();
         })
     }
     .width('100%')

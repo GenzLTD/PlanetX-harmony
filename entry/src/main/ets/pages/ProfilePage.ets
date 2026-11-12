@@ -102,36 +102,50 @@ struct ProfilePage {
         }
 
         // 3. 统计数据：简历数 / 今日问答余量 / 报告数
-        const resumeResp: ApiResponse<ResumeTotalResponse> =
-          await this.networkAdapter.get<ResumeTotalResponse>('/v1/resume/list');
-        if (resumeResp.success && resumeResp.data) {
-          this.resumeCount = resumeResp.data.total || 0;
-        }
-
-        const quotaResp: ApiResponse<QuotaResponse> =
-          await this.networkAdapter.get<QuotaResponse>('/v1/quota');
-        if (quotaResp.success && quotaResp.data) {
-          const records: QuotaRecord[] = quotaResp.data.records || [];
-          for (let i = 0; i < records.length; i++) {
-            if (records[i].resource === 'ask') {
-              const remaining: number = (records[i].daily_limit || 0) - (records[i].used || 0);
-              this.askRemaining = remaining > 0 ? remaining : 0;
-              break;
-            }
-          }
-        }
-
-        const reportsResp: ApiResponse<ReportsTotalResponse> =
-          await this.networkAdapter.get<ReportsTotalResponse>('/v1/reports/list');
-        if (reportsResp.success && reportsResp.data) {
-          this.reportCount = reportsResp.data.total || 0;
-        }
+        await this.refreshStats();
       }
     } catch (_e) {
       // 用本地缓存的用户信息兜底，避免停在加载中
     } finally {
       this.isLoading = false;
     }
+  }
+
+  /** 拉取统计数据（简历数 / 问答余量 / 报告数）；返回本页时由 onPageShow 重复调用以同步计数 */
+  async refreshStats(): Promise<void> {
+    if (!this.networkAdapter) {
+      return;
+    }
+
+    const resumeResp: ApiResponse<ResumeTotalResponse> =
+      await this.networkAdapter.get<ResumeTotalResponse>('/v1/resume/list');
+    if (resumeResp.success && resumeResp.data) {
+      this.resumeCount = resumeResp.data.total || 0;
+    }
+
+    const quotaResp: ApiResponse<QuotaResponse> =
+      await this.networkAdapter.get<QuotaResponse>('/v1/quota');
+    if (quotaResp.success && quotaResp.data) {
+      const records: QuotaRecord[] = quotaResp.data.records || [];
+      for (let i = 0; i < records.length; i++) {
+        if (records[i].resource === 'ask') {
+          const remaining: number = (records[i].daily_limit || 0) - (records[i].used || 0);
+          this.askRemaining = remaining > 0 ? remaining : 0;
+          break;
+        }
+      }
+    }
+
+    const reportsResp: ApiResponse<ReportsTotalResponse> =
+      await this.networkAdapter.get<ReportsTotalResponse>('/v1/reports/list');
+    if (reportsResp.success && reportsResp.data) {
+      this.reportCount = reportsResp.data.total || 0;
+    }
+  }
+
+  onPageShow(): void {
+    // 从简历页等子页返回时刷新统计（首次进入由 init 兜底，此时 networkAdapter 可能未就绪）
+    this.refreshStats();
   }
 
   handleLogout(): void {

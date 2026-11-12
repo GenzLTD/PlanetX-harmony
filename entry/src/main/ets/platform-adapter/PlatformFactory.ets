@@ -34,8 +34,8 @@ export class PlatformAdapterFactory {
       return PlatformAdapterFactory.instance;
     }
 
-    // 创建网络适配器
-    const network = new HarmonyNetworkAdapter(baseUrl);
+    // 创建网络适配器（context 供 multipart 上传 request.uploadFile 使用）
+    const network = new HarmonyNetworkAdapter(baseUrl, context);
 
     // 创建存储适配器
     const storage = await createStorageAdapter(context);

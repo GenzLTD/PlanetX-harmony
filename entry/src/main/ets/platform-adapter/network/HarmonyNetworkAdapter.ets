@@ -4,23 +4,28 @@
  */
 
 import http from '@ohos.net.http';
+import request from '@ohos.request';
+import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import type { ApiResponse, RequestOptions } from '../../shared-core/types';
 import { ApiClientError, ERROR_CODES, createError } from '../../shared-core/api/errors';
 import type { INetworkAdapter } from '../interfaces';
+import type { UploadFileRequest } from '../platform-types';
 
 const DOMAIN = 0x0001;
 
 /**
- * 鸿蒙网络适配器实现
+ * 鸿蒙平台网络适配器实现
  */
 export class HarmonyNetworkAdapter implements INetworkAdapter {
   private baseUrl: string;
   private authToken: string | null = null;
+  private context: common.Context | undefined;
   private timeout: number = 90000;
 
-  constructor(baseUrl: string = 'https://api.genz.ltd') {
+  constructor(baseUrl: string = 'https://api.genz.ltd', context?: common.Context) {
     this.baseUrl = baseUrl;
+    this.context = context;
   }
 
   /**
@@ -117,9 +122,100 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
 
   /**
    * 文件上传
+   * - formData 为 UploadFileRequest（含 filePath）时：走 @ohos.request.uploadFile 真实 multipart 上传
+   * - 其他形态：维持 JSON POST 兼容旧行为
    */
   async upload<T>(url: string, formData: Object): Promise<ApiResponse<T>> {
+    const fileReq: UploadFileRequest | null = asUploadFileRequest(formData);
+    if (fileReq !== null) {
+      return this.uploadMultipart<T>(url, fileReq);
+    }
     return this.request<T>(url, { method: 'POST', body: formData });
+  }
+
+  /**
+   * multipart 文件上传（@ohos.request.uploadFile）
+   * 目标服务端契约：multipart 字段名 file（resume-service :3003 /v1/resume/upload 等）
+   */
+  private async uploadMultipart<T>(url: string, fileReq: UploadFileRequest): Promise<ApiResponse<T>> {
+    if (!this.context) {
+      const noCtx: ApiResponse<T> = {
+        success: false,
+        error: createError(ERROR_CODES.NETWORK_ERROR, 'Upload unavailable: context not initialized')
+      };
+      return noCtx;
+    }
+
+    const fullUrl: string = url.startsWith('http') ? url : `${this.baseUrl}${url}`;
+    const fileName: string = fileReq.fileName && fileReq.fileName.length > 0 ? fileReq.fileName : 'resume.txt';
+
+    // uri 规则：internal:// 原样；沙箱 cacheDir 绝对路径转 internal://cache/ 相对路径
+    let fileUri: string = fileReq.filePath;
+    if (!fileUri.startsWith('internal://')) {
+      const cacheDir: string = this.context.cacheDir;
+      if (fileUri.startsWith(cacheDir + '/')) {
+        fileUri = 'internal://cache/' + fileUri.substring(cacheDir.length + 1);
+      } else {
+        fileUri = 'internal://cache/' + fileUri.substring(fileUri.lastIndexOf('/') + 1);
+      }
+    }
+
+    // 请求头：Bearer 透传（Content-Type 由平台自动设为 multipart/form-data + boundary）
+    const header: Record<string, string> = {};
+    if (this.authToken) {
+      header['Authorization'] = `Bearer ${this.authToken}`;
+    }
+
+    const uploadConfig: request.UploadConfig = {
+      url: fullUrl,
+      header: header,
+      method: 'POST',
+      files: [{
+        filename: fileName,
+        name: 'file',
+        uri: fileUri,
+        type: 'application/octet-stream'
+      }],
+      data: []
+    };
+
+    hilog.info(DOMAIN, 'HTTP', 'UPLOAD %{public}s → %{public}s (%{public}s)', fileName, fullUrl, fileUri);
+
+    try {
+      const taskStates: Array<request.TaskState> = await new Promise<Array<request.TaskState>>(
+        (resolve, reject) => {
+          request.uploadFile(this.context!, uploadConfig).then((uploadTask: request.UploadTask) => {
+            uploadTask.on('complete', (states: Array<request.TaskState>) => {
+              resolve(states);
+            });
+            uploadTask.on('fail', (states: Array<request.TaskState>) => {
+              reject(new UploadTaskFailError(states));
+            });
+          }).catch((err: Error) => {
+            reject(err);
+          });
+        }
+      );
+
+      // complete：message 为服务端响应体
+      const state: request.TaskState = taskStates.length > 0
+        ? taskStates[0]
+        : { path: '', responseCode: 0, message: '' };
+      return parseBodyResponse<T>(200, state.message || '');
+    } catch (error) {
+      if (error instanceof UploadTaskFailError) {
+        // fail：message 通常为服务端错误响应体（如 {"error":"convert_failed",...}），按错误状态解析
+        const msg: string = error.taskStates.length > 0 ? (error.taskStates[0].message || '') : '';
+        return parseBodyResponse<T>(400, msg);
+      }
+      const errMsg: string = (error as Error).message || 'Upload failed';
+      hilog.error(DOMAIN, 'HTTP', 'UPLOAD FAILED: %{public}s', errMsg);
+      const result: ApiResponse<T> = {
+        success: false,
+        error: createError(ERROR_CODES.NETWORK_ERROR, errMsg)
+      };
+      return result;
+    }
   }
 
   /**
@@ -188,58 +284,7 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
    * 处理响应
    */
   private handleResponse<T>(response: http.HttpResponse): ApiResponse<T> {
-    const statusCode: number = response.responseCode;
-
-    // 成功响应
-    if (statusCode >= 200 && statusCode < 300) {
-      try {
-        const data: T | null = response.result ? JSON.parse(response.result as string) as T : null;
-        const result: ApiResponse<T> = {
-          success: true,
-          data: data as T
-        };
-        return result;
-      } catch (e) {
-        const result: ApiResponse<T> = {
-          success: false,
-          error: createError(ERROR_CODES.INTERNAL_ERROR, 'Failed to parse response')
-        };
-        return result;
-      }
-    }
-
-    // 错误响应 — Looma 后端格式 {error: "code", message: "msg", ...extra}
-    try {
-      const parsedError: Record<string, Object> = response.result
-        ? JSON.parse(response.result as string) as Record<string, Object>
-        : {} as Record<string, Object>;
-
-      // 保留后端附加字段（如 consent_required 的 required_scope / action）供调用方恢复处理
-      const extraDetails: Record<string, Object> = {};
-      const parsedKeys: string[] = Object.keys(parsedError);
-      for (let i = 0; i < parsedKeys.length; i++) {
-        const parsedKey: string = parsedKeys[i];
-        if (parsedKey !== 'error' && parsedKey !== 'code' && parsedKey !== 'message') {
-          extraDetails[parsedKey] = parsedError[parsedKey];
-        }
-      }
-
-      const result: ApiResponse<T> = {
-        success: false,
-        error: {
-          code: (parsedError['error'] as string) || (parsedError['code'] as string) || 'UNKNOWN_ERROR',
-          message: (parsedError['message'] as string) || 'Request failed',
-          details: extraDetails
-        }
-      };
-      return result;
-    } catch (e) {
-      const result: ApiResponse<T> = {
-        success: false,
-        error: createError(ERROR_CODES.INTERNAL_ERROR, 'Request failed')
-      };
-      return result;
-    }
+    return parseBodyResponse<T>(response.responseCode, (response.result as string) || '');
   }
 
   /**
@@ -252,6 +297,102 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
         code: ERROR_CODES.NETWORK_ERROR,
         message: error.message || 'Network request failed'
       }
+    };
+    return result;
+  }
+}
+
+// ============================================================
+// 文件级工具
+// ============================================================
+
+/** upload 任务 fail 事件包装（携带 TaskState 列表以便读取服务端错误体） */
+class UploadTaskFailError extends Error {
+  readonly taskStates: Array<request.TaskState>;
+
+  constructor(states: Array<request.TaskState>) {
+    super('upload task failed');
+    this.taskStates = states;
+  }
+}
+
+/** 识别 formData 是否为文件上传请求（UploadFileRequest 形态） */
+function asUploadFileRequest(formData: Object): UploadFileRequest | null {
+  const candidate: UploadFileRequest = formData as UploadFileRequest;
+  if (typeof candidate.filePath === 'string' && candidate.filePath.length > 0) {
+    return candidate;
+  }
+  return null;
+}
+
+/**
+ * 解析 HTTP 响应体 → ApiResponse
+ * - 2xx：JSON.parse 为 data
+ * - 非 2xx：Looma {error, message, ...extra} 优先，降级 FastAPI {"detail": {...}} / {"detail": "msg"}
+ */
+function parseBodyResponse<T>(statusCode: number, bodyStr: string): ApiResponse<T> {
+  // 成功响应
+  if (statusCode >= 200 && statusCode < 300) {
+    try {
+      const data: T | null = bodyStr.length > 0 ? JSON.parse(bodyStr) as T : null;
+      const result: ApiResponse<T> = {
+        success: true,
+        data: data as T
+      };
+      return result;
+    } catch (e) {
+      const result: ApiResponse<T> = {
+        success: false,
+        error: createError(ERROR_CODES.INTERNAL_ERROR, 'Failed to parse response')
+      };
+      return result;
+    }
+  }
+
+  // 错误响应 — Looma 后端格式 {error: "code", message: "msg", ...extra}
+  try {
+    const parsedError: Record<string, Object> = bodyStr.length > 0
+      ? JSON.parse(bodyStr) as Record<string, Object>
+      : {} as Record<string, Object>;
+
+    // 保留后端附加字段（如 consent_required 的 required_scope / action）供调用方恢复处理
+    const extraDetails: Record<string, Object> = {};
+    const parsedKeys: string[] = Object.keys(parsedError);
+    for (let i = 0; i < parsedKeys.length; i++) {
+      const parsedKey: string = parsedKeys[i];
+      if (parsedKey !== 'error' && parsedKey !== 'code' && parsedKey !== 'message') {
+        extraDetails[parsedKey] = parsedError[parsedKey];
+      }
+    }
+
+    // Looma 错误码优先；缺失时降级解析 FastAPI 封套 {"detail": {"code", "message"}} 或 {"detail": "msg"}
+    // （新架构网关透传 Tatha 429 quota_exceeded 等即为此格式）
+    let errCode: string = (parsedError['error'] as string) || (parsedError['code'] as string) || '';
+    let errMsg: string = (parsedError['message'] as string) || '';
+    if (errCode.length === 0 && errMsg.length === 0) {
+      const detailField: Object | undefined = parsedError['detail'];
+      if (typeof detailField === 'string') {
+        errMsg = detailField;
+      } else if (detailField !== undefined) {
+        const detailObj: Record<string, Object> = detailField as Record<string, Object>;
+        errCode = (detailObj['code'] as string) || '';
+        errMsg = (detailObj['message'] as string) || '';
+      }
+    }
+
+    const result: ApiResponse<T> = {
+      success: false,
+      error: {
+        code: errCode.length > 0 ? errCode : 'UNKNOWN_ERROR',
+        message: errMsg.length > 0 ? errMsg : 'Request failed',
+        details: extraDetails
+      }
+    };
+    return result;
+  } catch (e) {
+    const result: ApiResponse<T> = {
+      success: false,
+      error: createError(ERROR_CODES.INTERNAL_ERROR, 'Request failed')
     };
     return result;
   }
