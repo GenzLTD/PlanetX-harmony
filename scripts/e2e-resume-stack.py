@@ -11,6 +11,14 @@ beta_free 的简历解析一天只有 3 次，不要用它复测。
 职位匹配、multipart 上传、列表 +1、PDF 返回 convert_failed。
 栈主机上若能连本机 genzltd，再核对 resume_parse 日配额 +1（其余机器自动跳过）。
 
+vultr 现网全量（api.genz.ltd，写库）。vultr 轨 beta_supporter 的 UUID 与 looma
+名册不同，经 E2E_USER_ID 覆盖；vultr 轨没有 templates/blacklist/detail/
+permission 端点（looma 栈网关独有），脚本按 /health 的 deploy_track 自动跳过：
+
+    GATEWAY=https://api.genz.ltd \
+        E2E_USER_ID=9d171561-d154-46b3-b375-c25e95231d4a \
+        python3 scripts/e2e-resume-stack.py
+
 只读巡检模式（106 腾讯云 looma 现网，不写任何数据）：
 
     GATEWAY=http://106.52.73.17 CANARY_PASSWORD=<cloudtest 密码> \
@@ -67,7 +75,8 @@ def say(ok: bool, message: str) -> None:
 
 def request(method: str, path: str, token: str | None = None, body: bytes | None = None,
             content_type: str | None = None) -> tuple[int, bytes]:
-    headers = {}
+    # api.genz.ltd 的 WAF 拒绝无 UA 的裸 urllib 请求，必须带 UA
+    headers = {"User-Agent": "planetx-harmony-e2e/1.0"}
     if token:
         headers["Authorization"] = "Bearer " + token
     if content_type:
@@ -204,6 +213,20 @@ def readonly_main() -> int:
 def main() -> int:
     print(f"gateway {GATEWAY}")
 
+    # 识别部署轨：vultr 现网没有 looma 栈网关的 templates/blacklist/detail/permission
+    track = ""
+    try:
+        status, health = json_request("GET", "/health")
+        if status == 200 and isinstance(health, dict):
+            track = str(health.get("deploy_track") or "")
+            print(
+                f"health ok track={track or '?'} "
+                f"tag={health.get('vultr_tag') or health.get('looma_sha_kind') or ''}"
+            )
+    except Exception:
+        print("health probe skipped (gateway 无 /health)")
+    looma_only = track != "vultr"
+
     status, login = json_request(
         "POST",
         "/v1/auth/login",
@@ -224,11 +247,14 @@ def main() -> int:
     )
     say(status == 200, f"consent grant -> {status}")
 
-    status, _ = json_request("GET", "/v1/resume/templates", token=token)
-    say(status == 200, f"templates -> {status}")
+    if looma_only:
+        status, _ = json_request("GET", "/v1/resume/templates", token=token)
+        say(status == 200, f"templates -> {status}")
 
-    status, _ = json_request("GET", "/v1/resume/blacklist", token=token)
-    say(status == 200, f"blacklist -> {status}")
+        status, _ = json_request("GET", "/v1/resume/blacklist", token=token)
+        say(status == 200, f"blacklist -> {status}")
+    else:
+        print("skip templates/blacklist (vultr 轨无此端点)")
 
     status, parsed = json_request("POST", "/v1/resume/parse", token=token,
                                   payload={"text": SAMPLE})
@@ -253,7 +279,7 @@ def main() -> int:
     if text_id:
         say(text_id in ids, f"list contains ingest id {text_id}")
 
-    if text_id:
+    if text_id and looma_only:
         status, _ = json_request("GET", f"/v1/resume/{text_id}", token=token)
         say(status == 200, f"detail {text_id} -> {status}")
         status, _ = json_request("GET", f"/v1/resume/{text_id}/permission", token=token)
@@ -263,6 +289,8 @@ def main() -> int:
             payload={"visibility": "private", "grants": []},
         )
         say(status == 200, f"permission put -> {status}")
+    elif text_id:
+        print("skip detail/permission (vultr 轨无此端点)")
 
     status, _ = json_request("POST", "/v1/jobs/match", token=token,
                              payload={"resume_text": SAMPLE})
