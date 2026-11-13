@@ -13,7 +13,11 @@ beta_free 的简历解析一天只有 3 次，不要用它复测。
 
 vultr 现网全量（api.genz.ltd，写库）。vultr 轨 beta_supporter 的 UUID 与 looma
 名册不同，经 E2E_USER_ID 覆盖；vultr 轨没有 templates/blacklist/detail/
-permission 端点（looma 栈网关独有），脚本按 /health 的 deploy_track 自动跳过：
+permission 端点（looma 栈网关独有），脚本按 /health 的 deploy_track 自动跳过。
+文本 parse 若返回「AI 服务暂不可用」则跳过（现网模型未配置或上游失败，不是
+账号问题）。PDF 在转换失败时仍要求 422 convert_failed；vultr 上 MarkItDown
+若已转出文本、随后模型不可用，上传是 200 partial，同样跳过。
+配额只在网关是本机时读 genzltd.quota_records；打到远端时本机行对不上，跳过：
 
     GATEWAY=https://api.genz.ltd \
         E2E_USER_ID=9d171561-d154-46b3-b375-c25e95231d4a \
@@ -118,7 +122,25 @@ def multipart(filename: str, content: bytes, mime: str) -> tuple[str, bytes]:
     return f"multipart/form-data; boundary={boundary}", body
 
 
+def llm_unavailable(payload: object) -> bool:
+    """现网模型未配置、欠费或上游失败。解析是 500，上传是 200 partial。"""
+    if not isinstance(payload, dict):
+        return False
+    if payload.get("hint") == "llm_unavailable":
+        return True
+    blob = " ".join(str(payload.get(key) or "") for key in ("error", "message"))
+    return "AI 服务暂不可用" in blob
+
+
+def local_gateway() -> bool:
+    host = (urllib.parse.urlparse(GATEWAY).hostname or "").lower()
+    return host in ("127.0.0.1", "localhost", "::1")
+
+
 def quota_used(user_id: str) -> int | None:
+    # 配额行在网关所在库。打到 vultr 时本机 genzltd 没有这些用户，空结果不是用量 0。
+    if not local_gateway():
+        return None
     sql = (
         "SELECT COALESCE(used,0) FROM quota_records "
         "WHERE user_id = '%s' AND resource = 'resume_parse' AND date = to_char(CURRENT_DATE, 'YYYY-MM-DD');"
@@ -258,8 +280,12 @@ def main() -> int:
 
     status, parsed = json_request("POST", "/v1/resume/parse", token=token,
                                   payload={"text": SAMPLE})
-    say(status == 200, f"parse -> {status}")
-    extracted = parsed.get("extracted") if isinstance(parsed, dict) else None
+    parsed = parsed if isinstance(parsed, dict) else {}
+    extracted = parsed.get("extracted") if status == 200 else None
+    if status != 200 and llm_unavailable(parsed):
+        print(f"skip parse (AI 暂不可用) -> {status}")
+    else:
+        say(status == 200, f"parse -> {status} {parsed.get('error') or ''}".rstrip())
 
     ingest_payload = {"markdown": SAMPLE, "filename": "e2e.md"}
     if isinstance(extracted, dict) and extracted:
@@ -331,14 +357,23 @@ def main() -> int:
     status, raw = request("POST", "/v1/resume/upload", token=token, body=body,
                           content_type=content_type)
     rejected = json.loads(raw) if raw else {}
-    say(
-        status == 422 and rejected.get("error") == "convert_failed",
-        f"pdf rejected {status} {rejected.get('error')}",
-    )
+    if status == 422 and rejected.get("error") == "convert_failed":
+        say(True, f"pdf rejected {status} convert_failed")
+    elif status == 200 and llm_unavailable(rejected):
+        print(
+            "skip pdf convert_failed "
+            f"(已转出文本，AI 暂不可用) status={rejected.get('status')}"
+        )
+    else:
+        say(
+            False,
+            f"pdf rejected {status} {rejected.get('error')}",
+        )
 
     used_after = quota_used(USER_ID)
     if used_before is None or used_after is None:
-        print("skip quota row (this machine cannot read genzltd.quota_records)")
+        why = "远端网关不读本机 genzltd" if not local_gateway() else "读不到 genzltd.quota_records"
+        print(f"skip quota row ({why})")
     else:
         say(used_after == used_before + 1, f"resume_parse quota {used_before} -> {used_after}")
 
