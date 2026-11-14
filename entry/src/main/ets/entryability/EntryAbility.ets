@@ -4,6 +4,7 @@ import { window } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { DEFAULT_CONFIG } from '../shared-core/api/config';
 import { Res } from '../common/Res';
+import { PrivacyStore } from '../security/PrivacyStore';
 
 const DOMAIN = 0x0000;
 
@@ -14,9 +15,6 @@ export default class EntryAbility extends UIAbility {
     // 人格测评断点续答：AppStorage 随进程结束清空，这里挂到 PersistentStorage 上
     PersistentStorage.persistProp('px_personality_step', 0);
     PersistentStorage.persistProp('px_personality_counts', '{}');
-
-    // 首启隐私门：隐私政策同意状态持久化，未同意前应用不发任何网络请求
-    PersistentStorage.persistProp('px_privacy_agreed', false);
 
     // i18n：逻辑代码经 Res.get($r(...)) 读取字符串资源
     Res.init(this.context);
@@ -36,12 +34,17 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
-    windowStage.loadContent('pages/Index', (err) => {
-      if (err.code) {
-        hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
-        return;
-      }
-      hilog.info(DOMAIN, 'testTag', '%{public}s', 'Succeeded in loading the content.');
+    // 先把持久化的隐私同意状态读回 AppStorage，再加载首页：
+    // 保证隐私门判定使用的是磁盘值而不是 @StorageLink 的本地默认值（P1 修复）
+    PrivacyStore.loadAgreed(this.context).then((agreed: boolean) => {
+      AppStorage.setOrCreate('px_privacy_agreed', agreed);
+      windowStage.loadContent('pages/Index', (err) => {
+        if (err.code) {
+          hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
+          return;
+        }
+        hilog.info(DOMAIN, 'testTag', '%{public}s', 'Succeeded in loading the content.');
+      });
     });
   }
 

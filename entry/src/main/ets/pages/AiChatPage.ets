@@ -1,9 +1,13 @@
 /**
  * AI 助手对话页 — HarmonyOS 对齐
  *
- * 对接后端端点（Tatha 中央大脑契约）:
- *   POST /v1/ask  → { intent, result: { message, ... }, suggestions }
- *   429 配额超限  → { detail: { code: "quota_exceeded", message } }
+ * 对接后端端点（looma 契约，与小程序 / iOS / -deveco 一致）:
+ *   POST /v1/ask  → { answer, intent, intent_confidence, sources }
+ *   429 配额超限  → { error: "quota_exceeded", message }
+ *
+ * 2026-11-14 改判：原先按 Tatha 中央大脑契约发 { message } 读 { intent, result.message }，
+ * 但四端里只有本棵树是这个契约，小程序/iOS/-deveco 都是 { query } → answer。
+ * 网关 /v1/ask 已改回 looma :5200（api-gateway/src/main.rs 路由表），故此处对齐多数派。
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.6 规范实现
  */
@@ -32,17 +36,14 @@ interface ChatSource {
 }
 
 interface AskRequest {
-  message: string;
-}
-
-interface AskResult {
-  message?: string;
+  query: string;
 }
 
 interface AskResponse {
-  intent: string;
-  result?: AskResult;
-  suggestions?: string[];
+  answer: string;
+  intent?: string;
+  intent_confidence?: number;
+  sources?: ChatSource[];
 }
 
 @Entry
@@ -143,7 +144,7 @@ struct AiChatPage {
     this.messages = [...this.messages, placeHolder];
 
     try {
-      const body: AskRequest = { message: text };
+      const body: AskRequest = { query: text };
       let resp: ApiResponse<AskResponse> =
         await this.networkAdapter!.post<AskResponse>('/v1/ask', body);
 
@@ -160,12 +161,13 @@ struct AiChatPage {
       }
 
       if (resp.success && resp.data) {
-        // 替换占位消息（Tatha 契约：回复文案在 result.message，降级用 suggestions）
+        // 替换占位消息（looma 契约：回复文案在 answer，sources 一并带回）
         const newMsgs: ChatMessage[] = [...this.messages];
         newMsgs[newMsgs.length - 1] = {
           role: 'assistant',
           content: this.buildReplyText(resp.data),
           intent: resp.data.intent,
+          sources: resp.data.sources,
         };
         this.messages = newMsgs;
         this.scrollChatToBottom();
@@ -174,7 +176,7 @@ struct AiChatPage {
         const errMsg: string = resp.error?.message || Res.get($r('app.string.chat_request_failed'));
         this.replaceLastAssistant(`❌ ${errMsg}`);
 
-        // Tatha 配额超限：429 {detail: {code: "quota_exceeded"}}
+        // looma 配额超限：429 {error: "quota_exceeded", message}
         if (resp.error?.code === 'quota_exceeded') {
           this.quotaRemaining = false;
         }
@@ -185,16 +187,13 @@ struct AiChatPage {
   }
 
   /**
-   * 从 Tatha AskResponse 提取展示文案。
-   * 优先 result.message；缺失时降级 suggestions；最终兜底「（无回答）」。
+   * 从 looma AskResponse 提取展示文案。
+   * 取 answer；缺失时兜底「（无回答）」。
    */
   buildReplyText(data: AskResponse): string {
-    const msg: string | undefined = data.result?.message;
-    if (msg !== undefined && msg.length > 0) {
-      return msg;
-    }
-    if (data.suggestions !== undefined && data.suggestions.length > 0) {
-      return data.suggestions.join('\n');
+    const answer: string | undefined = data.answer;
+    if (answer !== undefined && answer.length > 0) {
+      return answer;
     }
     return Res.get($r('app.string.chat_no_reply'));
   }

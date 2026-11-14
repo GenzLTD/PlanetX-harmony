@@ -228,11 +228,8 @@ export class HarmonyApiClient {
   }
 
   async logout(): Promise<void> {
-    try {
-      await this.apiRequest('POST', '/v1/auth/logout', undefined);
-    } catch (err) {
-      // 即使后端登出失败也清除本地 token
-    }
+    // 后端没有 /v1/auth/logout（looma 与网关均 404，2026-11-14 实测），JWT 无状态也不需要它。
+    // 原先每次登出都发一个必然 404 的请求，这里改为只清本地凭证。
     await this.clearToken();
   }
 

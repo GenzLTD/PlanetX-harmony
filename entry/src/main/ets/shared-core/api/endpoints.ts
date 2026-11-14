@@ -54,8 +54,8 @@ export const REPORTS = {
 
 export const ASK = {
   QUERY:        '/v1/ask',
-  STREAM:       '/v1/ask/stream',
-  HISTORY:      '/v1/ask/history',
+  // STREAM / HISTORY 后端未实现（looma 只有 POST /v1/ask，2026-11-14 实测 404），
+  // 且全仓无调用方；留着会让契约看起来比实际更大。待后端支持 SSE / 历史后再加回。
 } as const;
 
 export const JOB_POSTS = {

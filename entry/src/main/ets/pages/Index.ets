@@ -8,6 +8,7 @@ import { common } from '@kit.AbilityKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
 import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
+import { PrivacyStore } from '../security/PrivacyStore';
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
 
@@ -31,9 +32,13 @@ struct Index {
     }
   }
 
-  /** 同意隐私政策：状态经 @StorageLink 写回 AppStorage 并由 PersistentStorage 落盘 */
+  /** 同意隐私政策：状态经 @StorageLink 写回 AppStorage，并经 PrivacyStore（preferences）落盘 */
   private onAgree(): void {
     this.privacyAgreed = true;
+    const ctx = this.getUIContext().getHostContext();
+    if (ctx) {
+      PrivacyStore.saveAgreed(ctx);
+    }
     this.showPrivacyGate = false;
     this.bootstrap();
   }
