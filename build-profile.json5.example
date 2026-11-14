@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/<you>/.ohos/config/default_<hash>.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "<YOUR_KEY_PASSWORD>",
+          "profile": "/Users/<you>/.ohos/config/default_<hash>.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/<you>/.ohos/config/default_<hash>.p12",
+          "storePassword": "<YOUR_STORE_PASSWORD>"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
