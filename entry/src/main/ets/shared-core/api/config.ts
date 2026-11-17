@@ -2,7 +2,7 @@
  * API 客户端配置
  * 后端: Looma（与 Mac ServBay api.servbay.host → :5200 同一进程）
  * 鸿蒙真机/模拟器不能用 127.0.0.1 或 *.servbay.host（那是本机浏览器 DNS）。
- * 与小程序、iOS 相同，走 https://api.genz.ltd。
+ * 与小程序、iOS 相同，走 https://api.szbolent.com（腾讯云 CN 106）。
  * 本机联调可临时改成 http://<en0>:5200，不要把局域网地址留在这份默认配置里。
  */
 
@@ -12,7 +12,7 @@ export interface ApiClientConfig {
   defaultHeaders: Record<string, string>;
 }
 
-const LOOMA_BASE = 'https://api.genz.ltd';
+const LOOMA_BASE = 'https://api.szbolent.com';
 
 export const DEFAULT_CONFIG: ApiClientConfig = {
   baseUrl: LOOMA_BASE,
