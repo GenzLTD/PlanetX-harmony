@@ -1791,6 +1791,90 @@
     {
       "name": "location_reason",
       "value": "Used in Deep Match to compare company address with your resident city"
+    },
+    {
+      "name": "game_entry_gate_title",
+      "value": "Six Domain Gates"
+    },
+    {
+      "name": "game_entry_gate_sub",
+      "value": "Walk the six-domain narrative with Navigator to find your T-space"
+    },
+    {
+      "name": "gate_title",
+      "value": "Six Domain Gates"
+    },
+    {
+      "name": "gate_subtitle",
+      "value": "Six doors, six emotional arcs"
+    },
+    {
+      "name": "gate_locked",
+      "value": "Opening soon"
+    },
+    {
+      "name": "ndp_loading",
+      "value": "Opening the domain…"
+    },
+    {
+      "name": "ndp_error_no_domain",
+      "value": "Missing domain parameter"
+    },
+    {
+      "name": "ndp_error",
+      "value": "Something went wrong, try again later"
+    },
+    {
+      "name": "ndp_need_login_title",
+      "value": "Log in to begin the six-domain journey"
+    },
+    {
+      "name": "ndp_need_login_desc",
+      "value": "A narrative session requires login"
+    },
+    {
+      "name": "ndp_go_login",
+      "value": "Log in"
+    },
+    {
+      "name": "ndp_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "ndp_continue",
+      "value": "Continue"
+    },
+    {
+      "name": "ndp_imprint",
+      "value": "Imprint"
+    },
+    {
+      "name": "ndp_navigator",
+      "value": "Navigator"
+    },
+    {
+      "name": "ndp_done_title",
+      "value": "You walked this domain through"
+    },
+    {
+      "name": "ndp_done_desc",
+      "value": "The %s narrative comes to a pause. T-space awaits — but not for work."
+    },
+    {
+      "name": "ndp_exit_career",
+      "value": "See your T-space"
+    },
+    {
+      "name": "ndp_exit_failed",
+      "value": "Failed to open, try again later"
+    },
+    {
+      "name": "ndp_restart",
+      "value": "Walk it again"
+    },
+    {
+      "name": "ndp_back_gate",
+      "value": "Back to the gates"
     }
   ]
 }

@@ -1791,6 +1791,90 @@
     {
       "name": "location_reason",
       "value": "深度匹配时对比企业地址与您的常驻城市，计算「离家近」维度"
+    },
+    {
+      "name": "game_entry_gate_title",
+      "value": "六域之门"
+    },
+    {
+      "name": "game_entry_gate_sub",
+      "value": "Navigator 带你穿过六域叙事，找寻你的 T 空间"
+    },
+    {
+      "name": "gate_title",
+      "value": "六域之门"
+    },
+    {
+      "name": "gate_subtitle",
+      "value": "六扇门，六种情绪弧光"
+    },
+    {
+      "name": "gate_locked",
+      "value": "即将开放"
+    },
+    {
+      "name": "ndp_loading",
+      "value": "正在开启领域…"
+    },
+    {
+      "name": "ndp_error_no_domain",
+      "value": "缺少领域参数"
+    },
+    {
+      "name": "ndp_error",
+      "value": "出了点问题，稍后再试"
+    },
+    {
+      "name": "ndp_need_login_title",
+      "value": "登录后开启六域之旅"
+    },
+    {
+      "name": "ndp_need_login_desc",
+      "value": "叙事会话需要登录后才能建立"
+    },
+    {
+      "name": "ndp_go_login",
+      "value": "去登录"
+    },
+    {
+      "name": "ndp_retry",
+      "value": "重试"
+    },
+    {
+      "name": "ndp_continue",
+      "value": "继续"
+    },
+    {
+      "name": "ndp_imprint",
+      "value": "印记"
+    },
+    {
+      "name": "ndp_navigator",
+      "value": "Navigator"
+    },
+    {
+      "name": "ndp_done_title",
+      "value": "这一域，你走完了"
+    },
+    {
+      "name": "ndp_done_desc",
+      "value": "%s 的叙事到此告一段落。T 空间在等你——但不是为了工作。"
+    },
+    {
+      "name": "ndp_exit_career",
+      "value": "看看你的 T 空间"
+    },
+    {
+      "name": "ndp_exit_failed",
+      "value": "打开失败，请稍后再试"
+    },
+    {
+      "name": "ndp_restart",
+      "value": "重新走一遍"
+    },
+    {
+      "name": "ndp_back_gate",
+      "value": "返回六域之门"
     }
   ]
 }

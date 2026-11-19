@@ -245,7 +245,7 @@ struct GamePage {
   @Builder
   buildFeatureEntries() {
     Column({ space: Spacing.SpaceMD }) {
-      this.featureEntry('🧠', $r('app.string.game_entry_quiz_title'), $r('app.string.game_entry_quiz_sub'), 'pages/QuizGamePage')
+      this.featureEntry('🚪', $r('app.string.game_entry_gate_title'), $r('app.string.game_entry_gate_sub'), 'pages/DomainGatePage')
       this.featureEntry('🚀', $r('app.string.game_entry_fleet_title'), $r('app.string.game_entry_fleet_sub'), 'pages/FleetPage')
       this.featureEntry('💫', $r('app.string.game_entry_match_title'), $r('app.string.game_entry_match_sub'), 'pages/MatchPage')
     }
