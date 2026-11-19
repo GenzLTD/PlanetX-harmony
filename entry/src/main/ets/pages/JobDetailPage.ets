@@ -418,6 +418,25 @@ struct JobDetailPage {
     .margin({ top: 16 })
   }
 
+  // 「对标此岗」：把该岗位组装成 JD 文本，带入匹配页作为成长对标尺
+  benchmarkThisJob(): void {
+    const job = this.job;
+    if (!job) {
+      return;
+    }
+    const lines: string[] = [job.title];
+    if (job.description) {
+      lines.push(job.description);
+    }
+    if (job.requirements && job.requirements.length > 0) {
+      lines.push('任职要求：');
+      job.requirements.forEach((req: string, idx: number) => {
+        lines.push(`${idx + 1}. ${req}`);
+      });
+    }
+    router.pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
+  }
+
   @Builder
   buildBottomBar() {
     Row() {
@@ -437,6 +456,7 @@ struct JobDetailPage {
         .height(44)
         .layoutWeight(1)
         .margin({ left: 12 })
+        .onClick(() => this.benchmarkThisJob())
     }
     .width('100%')
     .padding({ left: 20, right: 20, top: 12, bottom: 12 })

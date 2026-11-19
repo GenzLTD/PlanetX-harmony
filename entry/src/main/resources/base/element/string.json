@@ -6,7 +6,7 @@
     },
     {
       "name": "EntryAbility_desc",
-      "value": "完成星际人格测试，探索你的职场性格与求职方向。"
+      "value": "完成星际人格测试，探索你的职场性格，找寻你的 T 空间。"
     },
     {
       "name": "EntryAbility_label",
@@ -14,7 +14,7 @@
     },
     {
       "name": "internet_reason",
-      "value": "用于访问 PlanetX 云端服务，同步人格测试与求职数据"
+      "value": "用于访问 PlanetX 云端服务，同步人格测评与星途数据"
     },
     {
       "name": "dlp_hide_status_reason",
@@ -426,7 +426,7 @@
     },
     {
       "name": "home_title",
-      "value": "求职"
+      "value": "星途"
     },
     {
       "name": "idx_badge_assessment",
@@ -450,7 +450,7 @@
     },
     {
       "name": "idx_privacy_body_tail",
-      "value": "。我们仅会依据隐私政策收集必要的信息（如账号邮箱、简历资料、测试答案），用于提供人格测评与求职服务。"
+      "value": "。我们仅会依据隐私政策收集必要的信息（如账号邮箱、简历资料、测试答案），用于提供人格测评与星途陪伴服务。"
     },
     {
       "name": "idx_privacy_decline_note",
@@ -502,7 +502,7 @@
     },
     {
       "name": "jobdt_apply",
-      "value": "立即投递"
+      "value": "对标此岗"
     },
     {
       "name": "jobdt_cancel",
@@ -846,11 +846,11 @@
     },
     {
       "name": "login_subtitle_login",
-      "value": "登录后同步人格与求职数据"
+      "value": "登录后同步人格与星途数据"
     },
     {
       "name": "login_subtitle_register",
-      "value": "创建你的求职账号"
+      "value": "创建你的星途账号"
     },
     {
       "name": "login_success_huawei",
@@ -1510,7 +1510,7 @@
     },
     {
       "name": "resume_empty_hint",
-      "value": "上传你的第一份简历开始求职"
+      "value": "上传你的第一份简历，开启星途"
     },
     {
       "name": "resume_go_login",
@@ -1630,7 +1630,7 @@
     },
     {
       "name": "tab_career",
-      "value": "求职"
+      "value": "星途"
     },
     {
       "name": "tab_hub",

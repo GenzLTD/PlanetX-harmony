@@ -1,5 +1,5 @@
 /**
- * 求职 — 职位库 GET /v1/jobs/list，简历从这里进入。
+ * 星途 — 职位库 GET /v1/jobs/list，简历从这里进入。
  * 失败时只显示错误，不塞例子职位。
  */
 import { router } from '@kit.ArkUI';

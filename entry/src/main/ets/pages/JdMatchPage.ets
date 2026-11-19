@@ -1,5 +1,5 @@
 /**
- * JD 智能匹配页 — 求职新匹配机制（从粘贴 JD 开始）
+ * JD 智能匹配页 — 成长对标机制（从粘贴 JD 开始）
  *
  * 对接后端端点:
  *   POST /v1/jobs/parse        → JD 原文 → 结构化职位（回显确认目标岗位）
@@ -139,6 +139,11 @@ struct JdMatchPage {
     this.networkAdapter = adapters.network;
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
+    const params = router.getParams() as Record<string, Object>;
+    const jdPrefill = (params['jdText'] as string) || '';
+    if (jdPrefill) {
+      this.jdText = jdPrefill;
+    }
     this.init();
   }
 

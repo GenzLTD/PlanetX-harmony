@@ -6,7 +6,7 @@
     },
     {
       "name": "EntryAbility_desc",
-      "value": "Take the galactic personality test and explore your career personality and direction."
+      "value": "Take the galactic personality test and explore your career personality to find your T-space."
     },
     {
       "name": "EntryAbility_label",
@@ -14,7 +14,7 @@
     },
     {
       "name": "internet_reason",
-      "value": "Accesses PlanetX cloud services to sync personality test and job-seeking data"
+      "value": "Accesses PlanetX cloud services to sync personality assessment and star-path data"
     },
     {
       "name": "dlp_hide_status_reason",
@@ -426,7 +426,7 @@
     },
     {
       "name": "home_title",
-      "value": "Jobs"
+      "value": "Star Path"
     },
     {
       "name": "idx_badge_assessment",
@@ -450,7 +450,7 @@
     },
     {
       "name": "idx_privacy_body_tail",
-      "value": ". We only collect necessary information (such as account email, resume data, and quiz answers) as described in the Privacy Policy, to provide personality assessment and job-seeking services."
+      "value": ". We only collect necessary information (such as account email, resume data, and quiz answers) as described in the Privacy Policy, to provide personality assessment and star-path companionship services."
     },
     {
       "name": "idx_privacy_decline_note",
@@ -502,7 +502,7 @@
     },
     {
       "name": "jobdt_apply",
-      "value": "Apply Now"
+      "value": "Benchmark This JD"
     },
     {
       "name": "jobdt_cancel",
@@ -846,11 +846,11 @@
     },
     {
       "name": "login_subtitle_login",
-      "value": "Sign in to sync your persona and job data"
+      "value": "Sign in to sync your persona and star-path data"
     },
     {
       "name": "login_subtitle_register",
-      "value": "Create your job-search account"
+      "value": "Create your star-path account"
     },
     {
       "name": "login_success_huawei",
@@ -1510,7 +1510,7 @@
     },
     {
       "name": "resume_empty_hint",
-      "value": "Upload your first resume to start job hunting"
+      "value": "Upload your first resume to begin your star path"
     },
     {
       "name": "resume_go_login",
@@ -1630,7 +1630,7 @@
     },
     {
       "name": "tab_career",
-      "value": "Jobs"
+      "value": "Star Path"
     },
     {
       "name": "tab_hub",
