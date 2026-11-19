@@ -11,7 +11,7 @@
 import type { INetworkAdapter } from '../../platform-adapter/interfaces';
 import type { ApiResponse } from '../../platform-adapter/platform-types';
 import * as R from '../apiRoutes';
-import type { NarrativeStartResponse, Act1SessionState, Act1StepResponse, Act1ChoiceResponse } from '../types/narrative';
+import type { NarrativeStartResponse, Act1SessionState, Act1StepResponse, Act1ChoiceResponse, NarrativeEndResponse } from '../types/narrative';
 
 export class NarrativeApi {
   private client: INetworkAdapter;
@@ -48,5 +48,15 @@ export class NarrativeApi {
   act1Reset(sessionId: string): Promise<ApiResponse<Act1StepResponse>> {
     const payload: Record<string, Object> = { 'session_id': sessionId };
     return this.client.post<Act1StepResponse>(R.ACT1_RESET, payload);
+  }
+
+  /** 走完/中断时收口会话（completed=true → completed；false → abandoned） */
+  end(sessionId: string, completed: boolean, durationSeconds: number): Promise<ApiResponse<NarrativeEndResponse>> {
+    const payload: Record<string, Object> = {
+      'session_id': sessionId,
+      'completed': completed,
+      'duration_seconds': durationSeconds
+    };
+    return this.client.post<NarrativeEndResponse>(R.NARRATIVE_END, payload);
   }
 }

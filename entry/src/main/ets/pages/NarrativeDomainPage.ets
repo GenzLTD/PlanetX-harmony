@@ -42,6 +42,7 @@ struct NarrativeDomainPage {
   private authAdapter: IAuthAdapter | null = null;
   private narrativeApi: NarrativeApi | null = null;
   private sessionId: string = '';
+  private startedAt: number = 0;
 
   aboutToAppear(): void {
     const adapters = PlatformAdapterFactory.getAdapters();
@@ -65,6 +66,7 @@ struct NarrativeDomainPage {
   /** 登录检查 → start → act1Init → auto advance 第一拍 */
   private async enterDomain(): Promise<void> {
     this.phase = 'loading';
+    this.startedAt = Date.now();
     try {
       const loggedIn: boolean = this.authAdapter ? await this.authAdapter.isLoggedIn() : false;
       if (!loggedIn) {
@@ -132,6 +134,7 @@ struct NarrativeDomainPage {
     this.lastImprint = '';
     if (resp.completed) {
       this.phase = 'done';
+      this.markSessionEnd(true);
       return;
     }
     this.step = resp.step;
@@ -201,12 +204,26 @@ struct NarrativeDomainPage {
       this.choices = [];
       this.lastConsequence = '';
       this.lastImprint = '';
+      this.startedAt = Date.now();
       this.phase = 'walk';
       this.isBusy = false;
       await this.advance();
     } catch (error) {
       this.errorMsg = Res.get($r('app.string.ndp_error'));
       this.isBusy = false;
+    }
+  }
+
+  /** 收口会话（fire-and-forget，失败不阻断完成页） */
+  private async markSessionEnd(completed: boolean): Promise<void> {
+    if (!this.narrativeApi || !this.sessionId) {
+      return;
+    }
+    const duration: number = this.startedAt > 0 ? (Date.now() - this.startedAt) / 1000 : 0;
+    try {
+      await this.narrativeApi.end(this.sessionId, completed, duration);
+    } catch (error) {
+      // 收口失败不影响叙事完成
     }
   }
 

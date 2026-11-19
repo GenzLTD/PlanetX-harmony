@@ -63,3 +63,9 @@ export interface Act1ChoiceResponse {
   is_cross_choice?: boolean;
   error?: string;
 }
+
+export interface NarrativeEndResponse {
+  ok: boolean;
+  session_id: string;
+  status: string;
+}
