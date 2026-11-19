@@ -2019,6 +2019,138 @@
     {
       "name": "pa_cancel",
       "value": "取消"
+    },
+    {
+      "name": "ndp_exit_trust",
+      "value": "看看你的真实网络"
+    },
+    {
+      "name": "ndp_exit_trust_sub",
+      "value": "这场审判里没有评审团——只有你真实邀请过的、和真实邀请过你的人"
+    },
+    {
+      "name": "game_entry_archive_title",
+      "value": "星际档案"
+    },
+    {
+      "name": "game_entry_archive_sub",
+      "value": "你的成长，第一观众是你自己"
+    },
+    {
+      "name": "game_entry_graph_title",
+      "value": "裂变网络"
+    },
+    {
+      "name": "game_entry_graph_sub",
+      "value": "你的树，每条边可核验"
+    },
+    {
+      "name": "tg_title",
+      "value": "裂变网络"
+    },
+    {
+      "name": "tg_subtitle",
+      "value": "你的树，真实核销，每条边可核验"
+    },
+    {
+      "name": "tg_loading",
+      "value": "网络展开中…"
+    },
+    {
+      "name": "tg_error",
+      "value": "加载失败，请稍后再试"
+    },
+    {
+      "name": "tg_measure_title",
+      "value": "口径"
+    },
+    {
+      "name": "tg_measure_degree",
+      "value": "「度」= 核销链上的中间人数，实测最短路径，非估算"
+    },
+    {
+      "name": "tg_measure_coverage",
+      "value": "覆盖范围：PlanetX 裂变网络，不是全人类"
+    },
+    {
+      "name": "tg_measure_real",
+      "value": "每条边都来自真实核销记录；未核销的邀请码计入漏斗，并排展示"
+    },
+    {
+      "name": "tg_funnel_title",
+      "value": "你的裂变漏斗"
+    },
+    {
+      "name": "tg_stat_created",
+      "value": "发出码数"
+    },
+    {
+      "name": "tg_stat_redemptions",
+      "value": "核销人次"
+    },
+    {
+      "name": "tg_stat_unredeemed",
+      "value": "未核销码"
+    },
+    {
+      "name": "tg_stat_rate",
+      "value": "核销率 %d%%（被核销过的码 ÷ 发出码数）"
+    },
+    {
+      "name": "tg_funnel_zero",
+      "value": "你还没有发出过裂变码"
+    },
+    {
+      "name": "tg_funnel_empty",
+      "value": "码已发出，还没有人核销——未送达的链，诚实并排"
+    },
+    {
+      "name": "tg_tree_title",
+      "value": "你的裂变树"
+    },
+    {
+      "name": "tg_upstream_title",
+      "value": "上游 · 你核销了谁的码"
+    },
+    {
+      "name": "tg_upstream_empty",
+      "value": "没有上游——你是自己走进 PlanetX 的"
+    },
+    {
+      "name": "tg_degree_one",
+      "value": "一度 · %d 人"
+    },
+    {
+      "name": "tg_degree_two",
+      "value": "二度 · %d 人"
+    },
+    {
+      "name": "tg_degree_three",
+      "value": "三度 · %d 人"
+    },
+    {
+      "name": "tg_via_code",
+      "value": "凭证：码 %s · %s 核销"
+    },
+    {
+      "name": "tg_via_inviter",
+      "value": "经 %s 加入"
+    },
+    {
+      "name": "tg_tree_empty",
+      "value": "树还没长出来——把你的码送出去，第一条边从这里生长"
+    },
+    {
+      "name": "tg_hub_title",
+      "value": "网络里最忙的节点"
+    },
+    {
+      "name": "tg_hub_desc",
+      "value": "%s 为你带来了 %d 位新成员"
+    },
+    {
+      "name": "tg_footer_echo",
+      "value": "链存在，链短，hub 重要——但「任意两人 ≤6 步」是推断跳跃。"
     }
   ]
 }

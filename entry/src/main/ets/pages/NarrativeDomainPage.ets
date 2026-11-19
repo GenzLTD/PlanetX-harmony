@@ -753,6 +753,27 @@ struct NarrativeDomainPage {
             .onClick(() => {
               router.pushUrl({ url: 'pages/ProfileArchivePage' });
             })
+        } else if (this.domain === '信任域') {
+          // 切片 4 信任域出口：裂变网络看板（真实核销边 · 六度分隔诚实可视化）
+          Column({ space: Spacing.SpaceXS }) {
+            Button($r('app.string.ndp_exit_trust'))
+              .height(Spacing.ButtonHeight)
+              .fontSize(Typography.FontBody)
+              .fontWeight(Typography.WeightBold)
+              .backgroundColor(this.domainColor)
+              .borderRadius(Spacing.RadiusMD)
+              .width('100%')
+              .margin({ top: Spacing.SpaceML })
+              .onClick(() => {
+                router.pushUrl({ url: 'pages/TrustGraphPage' });
+              })
+            Text($r('app.string.ndp_exit_trust_sub'))
+              .fontSize(Typography.FontCaption)
+              .fontColor(Colors.TextTertiary)
+              .textAlign(TextAlign.Center)
+              .lineHeight(18)
+          }
+          .width('100%')
         } else {
           // 切片 0 职业域出口：T-space 定价页
           Button($r('app.string.ndp_exit_career'))

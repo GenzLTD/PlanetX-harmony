@@ -18,6 +18,7 @@
     "pages/PersonalityQuizPage",
     "pages/DomainGatePage",
     "pages/NarrativeDomainPage",
-    "pages/ProfileArchivePage"
+    "pages/ProfileArchivePage",
+    "pages/TrustGraphPage"
   ]
 }

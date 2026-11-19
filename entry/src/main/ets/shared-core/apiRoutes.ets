@@ -40,6 +40,7 @@ export const GAME_QUIZ_HISTORY: string = '/v1/game/history';
 export const REFERRAL_CREATE: string = '/v1/referral/create';
 export const REFERRAL_USE: string = '/v1/referral/use';
 export const REFERRAL_MY_CODES: string = '/v1/referral/my-codes';
+export const REFERRAL_GRAPH: string = '/v1/referral/graph';
 export const REFERRAL_PROFILE_VIEW: string = '/v1/referral/profile-view';
 
 // ──── /v1/enterprise ────

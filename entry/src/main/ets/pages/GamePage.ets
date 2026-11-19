@@ -246,6 +246,8 @@ struct GamePage {
   buildFeatureEntries() {
     Column({ space: Spacing.SpaceMD }) {
       this.featureEntry('🚪', $r('app.string.game_entry_gate_title'), $r('app.string.game_entry_gate_sub'), 'pages/DomainGatePage')
+      this.featureEntry('🪪', $r('app.string.game_entry_archive_title'), $r('app.string.game_entry_archive_sub'), 'pages/ProfileArchivePage')
+      this.featureEntry('🕸', $r('app.string.game_entry_graph_title'), $r('app.string.game_entry_graph_sub'), 'pages/TrustGraphPage')
       this.featureEntry('🚀', $r('app.string.game_entry_fleet_title'), $r('app.string.game_entry_fleet_sub'), 'pages/FleetPage')
       this.featureEntry('💫', $r('app.string.game_entry_match_title'), $r('app.string.game_entry_match_sub'), 'pages/MatchPage')
     }

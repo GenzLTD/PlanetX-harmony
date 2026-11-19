@@ -2019,6 +2019,138 @@
     {
       "name": "pa_cancel",
       "value": "Cancel"
+    },
+    {
+      "name": "ndp_exit_trust",
+      "value": "See Your Real Network"
+    },
+    {
+      "name": "ndp_exit_trust_sub",
+      "value": "There is no jury in this trial — only the people you have really invited, and those who have really invited you"
+    },
+    {
+      "name": "game_entry_archive_title",
+      "value": "Profile Archive"
+    },
+    {
+      "name": "game_entry_archive_sub",
+      "value": "Your growth — you are the first audience"
+    },
+    {
+      "name": "game_entry_graph_title",
+      "value": "Fission Network"
+    },
+    {
+      "name": "game_entry_graph_sub",
+      "value": "Your tree, every edge verifiable"
+    },
+    {
+      "name": "tg_title",
+      "value": "Fission Network"
+    },
+    {
+      "name": "tg_subtitle",
+      "value": "Your tree — real redemptions, every edge verifiable"
+    },
+    {
+      "name": "tg_loading",
+      "value": "Unfolding the network…"
+    },
+    {
+      "name": "tg_error",
+      "value": "Failed to load, please try again"
+    },
+    {
+      "name": "tg_measure_title",
+      "value": "How to read this"
+    },
+    {
+      "name": "tg_measure_degree",
+      "value": "\"Degree\" = the number of intermediaries on the redemption chain — measured shortest path, not an estimate"
+    },
+    {
+      "name": "tg_measure_coverage",
+      "value": "Coverage: the PlanetX fission network — not all of humanity"
+    },
+    {
+      "name": "tg_measure_real",
+      "value": "Every edge comes from a real redemption record; unredeemed codes are shown side by side in the funnel"
+    },
+    {
+      "name": "tg_funnel_title",
+      "value": "Your Fission Funnel"
+    },
+    {
+      "name": "tg_stat_created",
+      "value": "Codes Issued"
+    },
+    {
+      "name": "tg_stat_redemptions",
+      "value": "Redemptions"
+    },
+    {
+      "name": "tg_stat_unredeemed",
+      "value": "Unredeemed"
+    },
+    {
+      "name": "tg_stat_rate",
+      "value": "Delivery rate %d%% (codes with redemptions ÷ codes issued)"
+    },
+    {
+      "name": "tg_funnel_zero",
+      "value": "You haven't issued any fission codes yet"
+    },
+    {
+      "name": "tg_funnel_empty",
+      "value": "Codes are out, no redemptions yet — the undelivered chains, shown honestly"
+    },
+    {
+      "name": "tg_tree_title",
+      "value": "Your Fission Tree"
+    },
+    {
+      "name": "tg_upstream_title",
+      "value": "Upstream · whose codes you redeemed"
+    },
+    {
+      "name": "tg_upstream_empty",
+      "value": "No upstream — you walked into PlanetX on your own"
+    },
+    {
+      "name": "tg_degree_one",
+      "value": "1 degree · %d people"
+    },
+    {
+      "name": "tg_degree_two",
+      "value": "2 degrees · %d people"
+    },
+    {
+      "name": "tg_degree_three",
+      "value": "3 degrees · %d people"
+    },
+    {
+      "name": "tg_via_code",
+      "value": "Evidence: code %s · redeemed %s"
+    },
+    {
+      "name": "tg_via_inviter",
+      "value": "Joined via %s"
+    },
+    {
+      "name": "tg_tree_empty",
+      "value": "The tree hasn't grown yet — send your code out, and the first edge grows from here"
+    },
+    {
+      "name": "tg_hub_title",
+      "value": "The Busiest Node in Your Network"
+    },
+    {
+      "name": "tg_hub_desc",
+      "value": "%s brought %d new members into your network"
+    },
+    {
+      "name": "tg_footer_echo",
+      "value": "Chains exist, chains are short, hubs matter — but \"any two people within 6 steps\" is an inferential leap."
     }
   ]
 }

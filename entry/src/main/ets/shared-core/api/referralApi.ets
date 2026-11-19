@@ -9,7 +9,7 @@
 import type { INetworkAdapter } from '../../platform-adapter/interfaces';
 import type { ApiResponse } from '../../platform-adapter/platform-types';
 import * as R from '../apiRoutes';
-import type { ReferralCodeResponse, ReferralCodesResponse } from '../types/referral';
+import type { ReferralCodeResponse, ReferralCodesResponse, ReferralGraphResponse } from '../types/referral';
 
 export class ReferralApi {
   private client: INetworkAdapter;
@@ -27,5 +27,10 @@ export class ReferralApi {
   /** 当前用户的邀请码列表 */
   myCodes(): Promise<ApiResponse<ReferralCodesResponse>> {
     return this.client.get<ReferralCodesResponse>(R.REFERRAL_MY_CODES);
+  }
+
+  /** 裂变网络看板（六度分隔 · 诚实可视化：BFS ≤3 度 + 漏斗 + hub） */
+  graph(): Promise<ApiResponse<ReferralGraphResponse>> {
+    return this.client.get<ReferralGraphResponse>(R.REFERRAL_GRAPH);
   }
 }
