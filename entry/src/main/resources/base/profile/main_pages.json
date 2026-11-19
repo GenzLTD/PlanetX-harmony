@@ -17,6 +17,7 @@
     "pages/PersonalityResultPage",
     "pages/PersonalityQuizPage",
     "pages/DomainGatePage",
-    "pages/NarrativeDomainPage"
+    "pages/NarrativeDomainPage",
+    "pages/ProfileArchivePage"
   ]
 }

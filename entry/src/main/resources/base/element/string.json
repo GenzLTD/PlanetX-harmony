@@ -1865,6 +1865,10 @@
       "value": "看看你的 T 空间"
     },
     {
+      "name": "ndp_exit_identity",
+      "value": "完善星际档案"
+    },
+    {
       "name": "ndp_exit_failed",
       "value": "打开失败，请稍后再试"
     },
@@ -1899,6 +1903,122 @@
     {
       "name": "pt_share_failed",
       "value": "分享失败，请稍后再试"
+    },
+    {
+      "name": "pa_title",
+      "value": "星际档案"
+    },
+    {
+      "name": "pa_subtitle",
+      "value": "你的成长，第一观众是你自己"
+    },
+    {
+      "name": "pa_loading",
+      "value": "档案展开中…"
+    },
+    {
+      "name": "pa_error",
+      "value": "加载失败，请稍后再试"
+    },
+    {
+      "name": "pa_need_login_title",
+      "value": "登录后开启你的星际档案"
+    },
+    {
+      "name": "pa_need_login_desc",
+      "value": "星际档案属于登录用户，第一观众是你自己"
+    },
+    {
+      "name": "pa_layer0_title",
+      "value": "我是谁"
+    },
+    {
+      "name": "pa_layer0_sub",
+      "value": "回顾→重构：每一次保存都会留下一版"
+    },
+    {
+      "name": "pa_manifesto_label",
+      "value": "个人宣言"
+    },
+    {
+      "name": "pa_manifesto_hint",
+      "value": "例：用技术连接孤岛，用共识重构信任"
+    },
+    {
+      "name": "pa_value_tags_label",
+      "value": "价值观标签"
+    },
+    {
+      "name": "pa_interest_tags_label",
+      "value": "兴趣标签"
+    },
+    {
+      "name": "pa_tags_hint",
+      "value": "点选你认同的标签"
+    },
+    {
+      "name": "pa_save_snapshot",
+      "value": "保存这一版的我"
+    },
+    {
+      "name": "pa_snapshot_saved",
+      "value": "已入档：这一版的我已留痕"
+    },
+    {
+      "name": "pa_snapshot_empty",
+      "value": "宣言还不能为空"
+    },
+    {
+      "name": "pa_growth_title",
+      "value": "成长记录"
+    },
+    {
+      "name": "pa_growth_sub",
+      "value": "时间线上的每一步"
+    },
+    {
+      "name": "pa_growth_empty",
+      "value": "还没有记录，从「记一笔」开始"
+    },
+    {
+      "name": "pa_add_record",
+      "value": "记一笔"
+    },
+    {
+      "name": "pa_kind_project",
+      "value": "项目经历"
+    },
+    {
+      "name": "pa_kind_checkin",
+      "value": "本周记录"
+    },
+    {
+      "name": "pa_kind_decision",
+      "value": "职业抉择"
+    },
+    {
+      "name": "pa_record_title_hint",
+      "value": "标题（如：上线了第一个鸿蒙应用）"
+    },
+    {
+      "name": "pa_record_summary_hint",
+      "value": "用一两句话记下它"
+    },
+    {
+      "name": "pa_record_title_empty",
+      "value": "标题还不能为空"
+    },
+    {
+      "name": "pa_record_save",
+      "value": "入档"
+    },
+    {
+      "name": "pa_record_saved",
+      "value": "已入档"
+    },
+    {
+      "name": "pa_cancel",
+      "value": "取消"
     }
   ]
 }

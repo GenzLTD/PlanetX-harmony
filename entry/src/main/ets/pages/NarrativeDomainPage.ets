@@ -740,6 +740,19 @@ struct NarrativeDomainPage {
         }
         if (this.domain === '诗域') {
           this.buildPoetryTicket()
+        } else if (this.domain === '身份域') {
+          // 切片 2 身份域出口：星际档案（Layer 0 人格面 + B1 成长记录面）
+          Button($r('app.string.ndp_exit_identity'))
+            .height(Spacing.ButtonHeight)
+            .fontSize(Typography.FontBody)
+            .fontWeight(Typography.WeightBold)
+            .backgroundColor(Colors.Brand)
+            .borderRadius(Spacing.RadiusMD)
+            .width('100%')
+            .margin({ top: Spacing.SpaceML })
+            .onClick(() => {
+              router.pushUrl({ url: 'pages/ProfileArchivePage' });
+            })
         } else {
           // 切片 0 职业域出口：T-space 定价页
           Button($r('app.string.ndp_exit_career'))

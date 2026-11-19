@@ -1865,6 +1865,10 @@
       "value": "See your T-space"
     },
     {
+      "name": "ndp_exit_identity",
+      "value": "Complete your Star Archive"
+    },
+    {
       "name": "ndp_exit_failed",
       "value": "Failed to open, try again later"
     },
@@ -1899,6 +1903,122 @@
     {
       "name": "pt_share_failed",
       "value": "Share failed, try again later"
+    },
+    {
+      "name": "pa_title",
+      "value": "Star Archive"
+    },
+    {
+      "name": "pa_subtitle",
+      "value": "Your growth — you are the first audience"
+    },
+    {
+      "name": "pa_loading",
+      "value": "Opening your archive…"
+    },
+    {
+      "name": "pa_error",
+      "value": "Failed to load, try again later"
+    },
+    {
+      "name": "pa_need_login_title",
+      "value": "Log in to open your Star Archive"
+    },
+    {
+      "name": "pa_need_login_desc",
+      "value": "The Star Archive belongs to logged-in users — you are the first audience"
+    },
+    {
+      "name": "pa_layer0_title",
+      "value": "Who I Am"
+    },
+    {
+      "name": "pa_layer0_sub",
+      "value": "Revisit → Reforge: every save keeps a version"
+    },
+    {
+      "name": "pa_manifesto_label",
+      "value": "Manifesto"
+    },
+    {
+      "name": "pa_manifesto_hint",
+      "value": "e.g. Connect islands with technology, rebuild trust with consensus"
+    },
+    {
+      "name": "pa_value_tags_label",
+      "value": "Value Tags"
+    },
+    {
+      "name": "pa_interest_tags_label",
+      "value": "Interest Tags"
+    },
+    {
+      "name": "pa_tags_hint",
+      "value": "Tap the tags you identify with"
+    },
+    {
+      "name": "pa_save_snapshot",
+      "value": "Save this version of me"
+    },
+    {
+      "name": "pa_snapshot_saved",
+      "value": "Archived: this version of you is kept"
+    },
+    {
+      "name": "pa_snapshot_empty",
+      "value": "Manifesto cannot be empty"
+    },
+    {
+      "name": "pa_growth_title",
+      "value": "Growth Record"
+    },
+    {
+      "name": "pa_growth_sub",
+      "value": "Every step on the timeline"
+    },
+    {
+      "name": "pa_growth_empty",
+      "value": "No records yet — start with \"Add a record\""
+    },
+    {
+      "name": "pa_add_record",
+      "value": "Add a record"
+    },
+    {
+      "name": "pa_kind_project",
+      "value": "Project"
+    },
+    {
+      "name": "pa_kind_checkin",
+      "value": "Weekly Check-in"
+    },
+    {
+      "name": "pa_kind_decision",
+      "value": "Career Decision"
+    },
+    {
+      "name": "pa_record_title_hint",
+      "value": "Title (e.g. Shipped my first HarmonyOS app)"
+    },
+    {
+      "name": "pa_record_summary_hint",
+      "value": "Describe it in a sentence or two"
+    },
+    {
+      "name": "pa_record_title_empty",
+      "value": "Title cannot be empty"
+    },
+    {
+      "name": "pa_record_save",
+      "value": "Archive it"
+    },
+    {
+      "name": "pa_record_saved",
+      "value": "Archived"
+    },
+    {
+      "name": "pa_cancel",
+      "value": "Cancel"
     }
   ]
 }

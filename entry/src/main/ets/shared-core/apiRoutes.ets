@@ -129,6 +129,11 @@ export const ACT1_CONTENT: string = '/v1/narrative/engine/act1/content';
 export const ANALYTICS_EVENTS: string = '/v1/analytics/events';
 export const ANALYTICS_FUNNEL: string = '/v1/analytics/funnel';
 
+// ──── /v1/timeline ────
+
+export const TIMELINE: string = '/v1/timeline';
+export const TIMELINE_EVENTS: string = '/v1/timeline/events';
+
 // ──── /v1/compliance ────
 
 export const COMPLIANCE_CONSENT_GRANT: string = '/v1/compliance/consent/grant';
