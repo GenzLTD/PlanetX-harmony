@@ -2151,6 +2151,134 @@
     {
       "name": "tg_footer_echo",
       "value": "链存在，链短，hub 重要——但「任意两人 ≤6 步」是推断跳跃。"
+    },
+    {
+      "name": "ndp_exit_self",
+      "value": "走进你的 T 空间"
+    },
+    {
+      "name": "ndp_exit_self_sub",
+      "value": "把叙事里照见的自己写成一段自述——镜子只照一次，不存档"
+    },
+    {
+      "name": "sp_title",
+      "value": "T 空间画像"
+    },
+    {
+      "name": "sp_subtitle",
+      "value": "用你自己的话，照一次镜子"
+    },
+    {
+      "name": "sp_loading",
+      "value": "镜面校准中…"
+    },
+    {
+      "name": "sp_rejector_title",
+      "value": "镜子记住了"
+    },
+    {
+      "name": "sp_rejector_body",
+      "value": "你两次拒绝了镜子里的标签。T 空间不给你贴新的——下面的自述，只属于你自己。"
+    },
+    {
+      "name": "sp_input_title",
+      "value": "自述"
+    },
+    {
+      "name": "sp_input_placeholder",
+      "value": "用几句话描述你做事的方式…"
+    },
+    {
+      "name": "sp_input_hint",
+      "value": "至少 20 字，写你真实做事的方式——不是简历，是你"
+    },
+    {
+      "name": "sp_input_too_short",
+      "value": "再写一点——至少 20 字，镜子才照得清"
+    },
+    {
+      "name": "sp_analyze",
+      "value": "照一照"
+    },
+    {
+      "name": "sp_analyzing",
+      "value": "镜子转动中…"
+    },
+    {
+      "name": "sp_analyze_failed",
+      "value": "这次没照出来，稍后再试一次"
+    },
+    {
+      "name": "sp_result_title",
+      "value": "你的画像"
+    },
+    {
+      "name": "sp_confidence",
+      "value": "置信度 %d%%"
+    },
+    {
+      "name": "sp_dims_title",
+      "value": "四个维度"
+    },
+    {
+      "name": "sp_axis_ei",
+      "value": "外向 E ↔ 内向 I"
+    },
+    {
+      "name": "sp_axis_sn",
+      "value": "实感 S ↔ 直觉 N"
+    },
+    {
+      "name": "sp_axis_tf",
+      "value": "思考 T ↔ 情感 F"
+    },
+    {
+      "name": "sp_axis_jp",
+      "value": "判断 J ↔ 知觉 P"
+    },
+    {
+      "name": "sp_tension_title",
+      "value": "张力"
+    },
+    {
+      "name": "sp_strengths",
+      "value": "你的力量"
+    },
+    {
+      "name": "sp_growth",
+      "value": "成长方向"
+    },
+    {
+      "name": "sp_career_title",
+      "value": "职业方向"
+    },
+    {
+      "name": "sp_work_style",
+      "value": "工作风格"
+    },
+    {
+      "name": "sp_partial_title",
+      "value": "有些维度还没照出来"
+    },
+    {
+      "name": "sp_partial_desc",
+      "value": "镜子照到了部分维度，另一些还是 X。这不是误差，是诚实——写得更具体一点，再照一次。"
+    },
+    {
+      "name": "sp_undetermined",
+      "value": "未定轴：%s"
+    },
+    {
+      "name": "sp_insufficient_title",
+      "value": "T 空间还没有照出你的形状"
+    },
+    {
+      "name": "sp_insufficient_desc",
+      "value": "这些文字还不足以照出你。写下你真实做事的方式——不是简历，是你。"
+    },
+    {
+      "name": "sp_footer",
+      "value": "结果只留在这一页——镜子不存档，评判归你"
     }
   ]
 }

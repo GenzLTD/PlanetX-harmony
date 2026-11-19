@@ -774,6 +774,27 @@ struct NarrativeDomainPage {
               .lineHeight(18)
           }
           .width('100%')
+        } else if (this.domain === '自我域') {
+          // 切片 3 自我域出口：T 空间画像（叙事化 MBTI，与 QuizGamePage 双入口并存）
+          Column({ space: Spacing.SpaceXS }) {
+            Button($r('app.string.ndp_exit_self'))
+              .height(Spacing.ButtonHeight)
+              .fontSize(Typography.FontBody)
+              .fontWeight(Typography.WeightBold)
+              .backgroundColor(this.domainColor)
+              .borderRadius(Spacing.RadiusMD)
+              .width('100%')
+              .margin({ top: Spacing.SpaceML })
+              .onClick(() => {
+                router.pushUrl({ url: 'pages/TSquarePortraitPage' });
+              })
+            Text($r('app.string.ndp_exit_self_sub'))
+              .fontSize(Typography.FontCaption)
+              .fontColor(Colors.TextTertiary)
+              .textAlign(TextAlign.Center)
+              .lineHeight(18)
+          }
+          .width('100%')
         } else {
           // 切片 0 职业域出口：T-space 定价页
           Button($r('app.string.ndp_exit_career'))

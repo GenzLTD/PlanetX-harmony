@@ -124,6 +124,11 @@ export const ACT1_ADVANCE: string = '/v1/narrative/engine/act1/advance';
 export const ACT1_CHOICE: string = '/v1/narrative/engine/act1/choice';
 export const ACT1_RESET: string = '/v1/narrative/engine/act1/reset';
 export const ACT1_CONTENT: string = '/v1/narrative/engine/act1/content';
+export const NARRATIVE_EMERGENT_STRATEGIES: string = '/v1/narrative/engine/emergent-strategies';
+
+// ──── /v1/mbti ────
+
+export const MBTI_ANALYZE: string = '/v1/mbti';
 
 // ──── /v1/analytics ────
 

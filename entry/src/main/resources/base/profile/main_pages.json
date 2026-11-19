@@ -19,6 +19,7 @@
     "pages/DomainGatePage",
     "pages/NarrativeDomainPage",
     "pages/ProfileArchivePage",
-    "pages/TrustGraphPage"
+    "pages/TrustGraphPage",
+    "pages/TSquarePortraitPage"
   ]
 }

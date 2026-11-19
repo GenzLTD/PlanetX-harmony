@@ -2151,6 +2151,134 @@
     {
       "name": "tg_footer_echo",
       "value": "Chains exist, chains are short, hubs matter — but \"any two people within 6 steps\" is an inferential leap."
+    },
+    {
+      "name": "ndp_exit_self",
+      "value": "Enter your T-Space"
+    },
+    {
+      "name": "ndp_exit_self_sub",
+      "value": "Turn the self you saw in the story into a self-description — the mirror looks once and keeps no record"
+    },
+    {
+      "name": "sp_title",
+      "value": "T-Space Portrait"
+    },
+    {
+      "name": "sp_subtitle",
+      "value": "A mirror, in your own words"
+    },
+    {
+      "name": "sp_loading",
+      "value": "Calibrating the mirror…"
+    },
+    {
+      "name": "sp_rejector_title",
+      "value": "The mirror remembers"
+    },
+    {
+      "name": "sp_rejector_body",
+      "value": "You rejected the labels in the mirror twice. T-Space won't give you a new one — the self-description below belongs only to you."
+    },
+    {
+      "name": "sp_input_title",
+      "value": "Self-description"
+    },
+    {
+      "name": "sp_input_placeholder",
+      "value": "Describe how you work, in a few sentences…"
+    },
+    {
+      "name": "sp_input_hint",
+      "value": "At least 20 characters about how you really work — not a resume, just you"
+    },
+    {
+      "name": "sp_input_too_short",
+      "value": "Write a bit more — at least 20 characters, so the mirror can see clearly"
+    },
+    {
+      "name": "sp_analyze",
+      "value": "Take a look"
+    },
+    {
+      "name": "sp_analyzing",
+      "value": "The mirror is turning…"
+    },
+    {
+      "name": "sp_analyze_failed",
+      "value": "Didn't come out this time — try again in a moment"
+    },
+    {
+      "name": "sp_result_title",
+      "value": "Your portrait"
+    },
+    {
+      "name": "sp_confidence",
+      "value": "Confidence %d%%"
+    },
+    {
+      "name": "sp_dims_title",
+      "value": "Four dimensions"
+    },
+    {
+      "name": "sp_axis_ei",
+      "value": "Extraversion E ↔ Introversion I"
+    },
+    {
+      "name": "sp_axis_sn",
+      "value": "Sensing S ↔ Intuition N"
+    },
+    {
+      "name": "sp_axis_tf",
+      "value": "Thinking T ↔ Feeling F"
+    },
+    {
+      "name": "sp_axis_jp",
+      "value": "Judging J ↔ Perceiving P"
+    },
+    {
+      "name": "sp_tension_title",
+      "value": "Tension"
+    },
+    {
+      "name": "sp_strengths",
+      "value": "Your strengths"
+    },
+    {
+      "name": "sp_growth",
+      "value": "Growth areas"
+    },
+    {
+      "name": "sp_career_title",
+      "value": "Career directions"
+    },
+    {
+      "name": "sp_work_style",
+      "value": "Work style"
+    },
+    {
+      "name": "sp_partial_title",
+      "value": "Some dimensions aren't visible yet"
+    },
+    {
+      "name": "sp_partial_desc",
+      "value": "The mirror caught some dimensions; others remain X. That's honesty, not error — write more specifically and look again."
+    },
+    {
+      "name": "sp_undetermined",
+      "value": "Undetermined axes: %s"
+    },
+    {
+      "name": "sp_insufficient_title",
+      "value": "T-Space hasn't caught your shape yet"
+    },
+    {
+      "name": "sp_insufficient_desc",
+      "value": "These words aren't enough to show you. Write how you really work — not a resume, just you."
+    },
+    {
+      "name": "sp_footer",
+      "value": "The result stays on this page — the mirror keeps no record; the judgment is yours"
     }
   ]
 }
