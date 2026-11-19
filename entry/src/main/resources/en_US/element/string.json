@@ -2279,6 +2279,14 @@
     {
       "name": "sp_footer",
       "value": "The result stays on this page — the mirror keeps no record; the judgment is yours"
+    },
+    {
+      "name": "ndp_mist_echo",
+      "value": "But the mist has no exit. What you walked through is all it gives."
+    },
+    {
+      "name": "ndp_mist_echo_sub",
+      "value": "No exit, no trial, no sharing — only the fog, and you."
     }
   ]
 }

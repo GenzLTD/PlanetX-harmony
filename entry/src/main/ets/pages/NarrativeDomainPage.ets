@@ -795,6 +795,24 @@ struct NarrativeDomainPage {
               .lineHeight(18)
           }
           .width('100%')
+        } else if (this.domain === '迷雾域') {
+          // 切片 5 迷雾域出口：无出口——「但迷雾没有出口」是设计不是缺失；
+          // 无出口、无试用、无分享，只有叙事本身
+          Column({ space: Spacing.SpaceXS }) {
+            Text($r('app.string.ndp_mist_echo'))
+              .fontSize(Typography.FontSubtitle)
+              .fontWeight(Typography.WeightBold)
+              .fontColor(this.domainColor)
+              .textAlign(TextAlign.Center)
+              .lineHeight(26)
+              .padding({ top: Spacing.SpaceML })
+            Text($r('app.string.ndp_mist_echo_sub'))
+              .fontSize(Typography.FontCaption)
+              .fontColor(Colors.TextTertiary)
+              .textAlign(TextAlign.Center)
+              .lineHeight(18)
+          }
+          .width('100%')
         } else {
           // 切片 0 职业域出口：T-space 定价页
           Button($r('app.string.ndp_exit_career'))

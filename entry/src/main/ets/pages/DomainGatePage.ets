@@ -15,8 +15,8 @@ interface DomainGateItem {
   unlocked: boolean;
 }
 
-/** 已解锁域名单（逐切片放开：切片 0 职业域、切片 1 诗域、切片 2 身份域、切片 4 信任域、切片 3 自我域） */
-const UNLOCKED_DOMAINS: string[] = ['职业域', '诗域', '身份域', '信任域', '自我域'];
+/** 已解锁域名单（逐切片放开：切片 0 职业域、切片 1 诗域、切片 2 身份域、切片 3 自我域、切片 4 信任域、切片 5 迷雾域——六域全开） */
+const UNLOCKED_DOMAINS: string[] = ['职业域', '诗域', '身份域', '信任域', '自我域', '迷雾域'];
 
 function buildGates(): DomainGateItem[] {
   const raw: string[][] = [
