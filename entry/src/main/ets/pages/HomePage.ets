@@ -159,18 +159,32 @@ struct HomePage {
           .lineHeight(Typography.LineBody)
           .margin({ top: Spacing.SpaceXS })
 
-        Button($r('app.string.home_btn_resume'))
-          .fontSize(Typography.FontBody)
-          .fontWeight(Typography.WeightBold)
-          .fontColor(Colors.TextInverse)
-          .backgroundColor(Colors.Brand)
-          .borderRadius(Spacing.RadiusCapsule)
-          .height(36)
-          .padding({ left: Spacing.SpaceLG, right: Spacing.SpaceLG })
-          .margin({ top: Spacing.SpaceMS })
-          .onClick(() => {
-            router.pushUrl({ url: 'pages/ResumePage' });
-          })
+        Row({ space: Spacing.SpaceSM }) {
+          Button($r('app.string.home_btn_resume'))
+            .fontSize(Typography.FontBody)
+            .fontWeight(Typography.WeightBold)
+            .fontColor(Colors.TextInverse)
+            .backgroundColor(Colors.Brand)
+            .borderRadius(Spacing.RadiusCapsule)
+            .height(36)
+            .padding({ left: Spacing.SpaceLG, right: Spacing.SpaceLG })
+            .onClick(() => {
+              router.pushUrl({ url: 'pages/ResumePage' });
+            })
+
+          Button($r('app.string.home_btn_jd_match'))
+            .fontSize(Typography.FontBody)
+            .fontWeight(Typography.WeightBold)
+            .fontColor(Colors.Brand)
+            .backgroundColor(Colors.TagBrandBg)
+            .borderRadius(Spacing.RadiusCapsule)
+            .height(36)
+            .padding({ left: Spacing.SpaceLG, right: Spacing.SpaceLG })
+            .onClick(() => {
+              router.pushUrl({ url: 'pages/JdMatchPage' });
+            })
+        }
+        .margin({ top: Spacing.SpaceMS })
       }
       .width('100%')
       .alignItems(HorizontalAlign.Start)

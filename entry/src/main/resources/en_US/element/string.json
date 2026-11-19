@@ -1639,6 +1639,158 @@
     {
       "name": "tab_profile",
       "value": "Me"
+    },
+    {
+      "name": "home_btn_jd_match",
+      "value": "JD Match"
+    },
+    {
+      "name": "jd_match_title",
+      "value": "JD Match"
+    },
+    {
+      "name": "jd_match_step_jd",
+      "value": "Step 1 · Paste Job JD"
+    },
+    {
+      "name": "jd_match_input_hint",
+      "value": "Paste the job description here (duties, requirements, salary...)"
+    },
+    {
+      "name": "jd_match_btn_parse",
+      "value": "Parse JD"
+    },
+    {
+      "name": "jd_match_parsing",
+      "value": "Parsing..."
+    },
+    {
+      "name": "jd_match_target_title",
+      "value": "Target Position"
+    },
+    {
+      "name": "jd_match_step_resume",
+      "value": "Step 2 · Choose a Resume to Match"
+    },
+    {
+      "name": "jd_match_btn_match",
+      "value": "Start Matching"
+    },
+    {
+      "name": "jd_match_matching",
+      "value": "Matching..."
+    },
+    {
+      "name": "jd_match_step_result",
+      "value": "Match Result"
+    },
+    {
+      "name": "jd_match_reasons",
+      "value": "Strengths"
+    },
+    {
+      "name": "jd_match_gaps",
+      "value": "Gaps"
+    },
+    {
+      "name": "jd_match_suggestions",
+      "value": "Suggestions"
+    },
+    {
+      "name": "jd_match_need_jd",
+      "value": "Please paste a complete JD first (20+ chars)"
+    },
+    {
+      "name": "jd_match_need_resume",
+      "value": "Please select a resume"
+    },
+    {
+      "name": "jd_match_parse_failed",
+      "value": "Failed to parse the JD, please retry"
+    },
+    {
+      "name": "jd_match_failed",
+      "value": "Matching failed, please retry later"
+    },
+    {
+      "name": "jd_match_no_resumes",
+      "value": "No resumes yet"
+    },
+    {
+      "name": "jd_match_no_resumes_hint",
+      "value": "Upload a resume first, then come back for JD match"
+    },
+    {
+      "name": "jd_match_go_upload",
+      "value": "Upload Resume"
+    },
+    {
+      "name": "jd_match_score_unit",
+      "value": "Match Score"
+    },
+    {
+      "name": "jd_deep_btn",
+      "value": "Deep Match · Pay, Ease & Near Home"
+    },
+    {
+      "name": "jd_deep_running",
+      "value": "Deep evaluating..."
+    },
+    {
+      "name": "jd_deep_section_title",
+      "value": "Deep Match (Pay · Ease · Near Home)"
+    },
+    {
+      "name": "jd_deep_dim_money",
+      "value": "Pay"
+    },
+    {
+      "name": "jd_deep_dim_ease",
+      "value": "Ease"
+    },
+    {
+      "name": "jd_deep_dim_distance",
+      "value": "Near Home"
+    },
+    {
+      "name": "jd_deep_overall",
+      "value": "Overall"
+    },
+    {
+      "name": "jd_deep_failed",
+      "value": "Deep match failed, please retry later"
+    },
+    {
+      "name": "jd_deep_locating",
+      "value": "Locating..."
+    },
+    {
+      "name": "jd_deep_location_title",
+      "value": "Resident City (baseline for 'Near Home')"
+    },
+    {
+      "name": "jd_deep_location_hint",
+      "value": "e.g. Shenzhen, Nanshan"
+    },
+    {
+      "name": "jd_deep_location_confirm",
+      "value": "Confirm & Start Matching"
+    },
+    {
+      "name": "jd_deep_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "jd_deep_need_city",
+      "value": "Location unavailable, please enter your resident city"
+    },
+    {
+      "name": "jd_deep_qcc_tag",
+      "value": "QCC Data"
+    },
+    {
+      "name": "location_reason",
+      "value": "Used in Deep Match to compare company address with your resident city"
     }
   ]
 }
