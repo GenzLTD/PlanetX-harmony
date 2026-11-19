@@ -11,13 +11,15 @@ beta_free 的简历解析一天只有 3 次，不要用它复测。
 职位匹配、multipart 上传、列表 +1、PDF 返回 convert_failed。
 栈主机上若能连本机 genzltd，再核对 resume_parse 日配额 +1（其余机器自动跳过）。
 
-vultr 现网全量（api.genz.ltd，写库）。vultr 轨 beta_supporter 的 UUID 与 looma
+【已废弃】vultr 现网全量（api.genz.ltd，写库）。该域名已移出白名单，勿再照下方
+示例执行；现网只读巡检见下方 readonly 模式。vultr 轨 beta_supporter 的 UUID 与 looma
 名册不同，经 E2E_USER_ID 覆盖；vultr 轨没有 templates/blacklist/detail/
 permission 端点（looma 栈网关独有），脚本按 /health 的 deploy_track 自动跳过。
 文本 parse 若返回「AI 服务暂不可用」则跳过（现网模型未配置或上游失败，不是
 账号问题）。PDF 在转换失败时仍要求 422 convert_failed；vultr 上 MarkItDown
 若已转出文本、随后模型不可用，上传是 200 partial，同样跳过。
-配额只在网关是本机时读 genzltd.quota_records；打到远端时本机行对不上，跳过：
+配额只在网关是本机时读 genzltd.quota_records；打到远端时本机行对不上，跳过。
+仅存档（勿跑，域名已出白名单）：
 
     GATEWAY=https://api.genz.ltd \
         E2E_USER_ID=9d171561-d154-46b3-b375-c25e95231d4a \
@@ -79,7 +81,8 @@ def say(ok: bool, message: str) -> None:
 
 def request(method: str, path: str, token: str | None = None, body: bytes | None = None,
             content_type: str | None = None) -> tuple[int, bytes]:
-    # api.genz.ltd 的 WAF 拒绝无 UA 的裸 urllib 请求，必须带 UA
+    # 历史：旧 Vultr 轨（api.genz.ltd，已废弃）的 WAF 拒绝无 UA 的裸 urllib 请求；
+    # UA 头对现网 WAF 同样必要，保留。
     headers = {"User-Agent": "planetx-harmony-e2e/1.0"}
     if token:
         headers["Authorization"] = "Bearer " + token

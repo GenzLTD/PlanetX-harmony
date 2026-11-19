@@ -2,8 +2,12 @@
  * API 客户端配置
  * 后端: Looma（与 Mac ServBay api.servbay.host → :5200 同一进程）
  * 鸿蒙真机/模拟器不能用 127.0.0.1 或 *.servbay.host（那是本机浏览器 DNS）。
- * 与小程序、iOS 相同，走 https://api.szbolent.com（腾讯云 CN 106）。
- * 本机联调可临时改成 http://<en0>:5200，不要把局域网地址留在这份默认配置里。
+ * 云端源：https://api.szbolent.com（腾讯云 CN 106）。
+ * 本地联调源：栈主机网关 http://<栈主机en0>:3333（api-gateway，非 looma :5200 直连）。
+ *
+ * 联调开关纪律（与小程序 packages/miniprogram/utils/config.ts 的
+ * USE_LOCAL_GATEWAY 同一套）：本机临时把 USE_LOCAL_GATEWAY 改 true，
+ * 收工提交前改回 false —— 不要把局域网地址留在默认配置里。
  */
 
 export interface ApiClientConfig {
@@ -12,7 +16,16 @@ export interface ApiClientConfig {
   defaultHeaders: Record<string, string>;
 }
 
-const LOOMA_BASE = 'https://api.szbolent.com';
+/** 本地联调开关：true → 本地网关源；false → 云端生产源 */
+export const USE_LOCAL_GATEWAY = false;
+
+/** 栈主机（ServBay Mac）网关入口，端口固定 3333；IP 以当次通报为准 */
+export const LOCAL_GATEWAY_ORIGIN = 'http://192.168.3.96:3333';
+
+/** 云端生产源（CN 106） */
+export const CLOUD_BASE = 'https://api.szbolent.com';
+
+const LOOMA_BASE = USE_LOCAL_GATEWAY ? LOCAL_GATEWAY_ORIGIN : CLOUD_BASE;
 
 export const DEFAULT_CONFIG: ApiClientConfig = {
   baseUrl: LOOMA_BASE,

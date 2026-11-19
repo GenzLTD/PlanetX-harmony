@@ -23,7 +23,7 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
   private context: common.Context | undefined;
   private timeout: number = 90000;
 
-  constructor(baseUrl: string = 'https://api.genz.ltd', context?: common.Context) {
+  constructor(baseUrl: string = 'https://api.szbolent.com', context?: common.Context) {
     this.baseUrl = baseUrl;
     this.context = context;
   }
