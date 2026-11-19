@@ -11,7 +11,7 @@
 import type { INetworkAdapter } from '../../platform-adapter/interfaces';
 import type { ApiResponse } from '../../platform-adapter/platform-types';
 import * as R from '../apiRoutes';
-import type { NarrativeStartResponse, Act1SessionState, Act1StepResponse, Act1ChoiceResponse, NarrativeEndResponse } from '../types/narrative';
+import type { NarrativeStartResponse, Act1SessionState, Act1StepResponse, Act1ChoiceResponse, NarrativeEndResponse, NarrativeEventResponse } from '../types/narrative';
 
 export class NarrativeApi {
   private client: INetworkAdapter;
@@ -58,5 +58,17 @@ export class NarrativeApi {
       'duration_seconds': durationSeconds
     };
     return this.client.post<NarrativeEndResponse>(R.NARRATIVE_END, payload);
+  }
+
+  /** 记录叙事事件（share_attempt 等；metadata 携带 campaign 归因） */
+  logEvent(sessionId: string, eventType: string, domain: string, choice: string, metadata: Record<string, Object>): Promise<ApiResponse<NarrativeEventResponse>> {
+    const payload: Record<string, Object> = {
+      'session_id': sessionId,
+      'event_type': eventType,
+      'domain': domain,
+      'choice': choice,
+      'metadata': metadata
+    };
+    return this.client.post<NarrativeEventResponse>(R.NARRATIVE_EVENT, payload);
   }
 }

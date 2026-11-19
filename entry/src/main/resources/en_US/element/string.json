@@ -1875,6 +1875,30 @@
     {
       "name": "ndp_back_gate",
       "value": "Back to the gates"
+    },
+    {
+      "name": "pt_title",
+      "value": "Poetry Ticket"
+    },
+    {
+      "name": "pt_share",
+      "value": "Share the Ticket"
+    },
+    {
+      "name": "pt_invite_code",
+      "value": "Invite Code"
+    },
+    {
+      "name": "pt_code_loading",
+      "value": "Generating invite code…"
+    },
+    {
+      "name": "pt_brand_footer",
+      "value": "Find your T-space"
+    },
+    {
+      "name": "pt_share_failed",
+      "value": "Share failed, try again later"
     }
   ]
 }

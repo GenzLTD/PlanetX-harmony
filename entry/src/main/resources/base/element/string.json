@@ -1875,6 +1875,30 @@
     {
       "name": "ndp_back_gate",
       "value": "返回六域之门"
+    },
+    {
+      "name": "pt_title",
+      "value": "诗签"
+    },
+    {
+      "name": "pt_share",
+      "value": "分享诗签"
+    },
+    {
+      "name": "pt_invite_code",
+      "value": "邀请码"
+    },
+    {
+      "name": "pt_code_loading",
+      "value": "邀请码生成中…"
+    },
+    {
+      "name": "pt_brand_footer",
+      "value": "找寻你的 T 空间"
+    },
+    {
+      "name": "pt_share_failed",
+      "value": "分享失败，请稍后再试"
     }
   ]
 }

@@ -69,3 +69,9 @@ export interface NarrativeEndResponse {
   session_id: string;
   status: string;
 }
+
+export interface NarrativeEventResponse {
+  ok: boolean;
+  session_id: string;
+  event_type: string;
+}
