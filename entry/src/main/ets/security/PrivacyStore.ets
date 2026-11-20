@@ -12,6 +12,7 @@ import { common } from '@kit.AbilityKit';
 
 const PRIVACY_STORE_NAME = 'looma_storage';
 const PRIVACY_KEY = 'px_privacy_agreed';
+const AGE_KEY = 'px_age_confirmed';
 
 export class PrivacyStore {
   /** 读取隐私政策同意状态；任何异常按未同意处理（安全默认） */
@@ -33,6 +34,28 @@ export class PrivacyStore {
       await pref.flush();
     } catch (error) {
       console.error('Failed to persist privacy agreement:', String(error));
+    }
+  }
+
+  /** 读取年龄确认状态（未满 14 周岁不提供服务）；异常按未确认处理 */
+  static async loadAgeConfirmed(context: common.Context): Promise<boolean> {
+    try {
+      const pref = await preferences.getPreferences(context, PRIVACY_STORE_NAME);
+      const value = await pref.get(AGE_KEY, 'false');
+      return value === 'true' || value === true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /** 持久化年龄确认状态 */
+  static async saveAgeConfirmed(context: common.Context): Promise<void> {
+    try {
+      const pref = await preferences.getPreferences(context, PRIVACY_STORE_NAME);
+      await pref.put(AGE_KEY, 'true');
+      await pref.flush();
+    } catch (error) {
+      console.error('Failed to persist age confirmation:', String(error));
     }
   }
 }

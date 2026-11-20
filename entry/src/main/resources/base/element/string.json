@@ -2343,6 +2343,186 @@
     {
       "name": "settings_gateway_override_active",
       "value": "当前使用自定义地址（已覆盖编译期默认值）"
+    },
+    {
+      "name": "onboarding_slogan",
+      "value": "找寻你的 T 空间"
+    },
+    {
+      "name": "onboarding_lead",
+      "value": "这里不是投简历的地方。先看清你在做什么、和谁共事过；画像会随着记录变准，机会是后面的事。"
+    },
+    {
+      "name": "onboarding_ask",
+      "value": "你正在寻找什么？"
+    },
+    {
+      "name": "pricing_title",
+      "value": "升级会员"
+    },
+    {
+      "name": "pricing_current",
+      "value": "当前："
+    },
+    {
+      "name": "pricing_closed_badge",
+      "value": "付费暂未开放"
+    },
+    {
+      "name": "pricing_closed_hint",
+      "value": "本版本不开放付费。下方套餐仅供说明，不提供购买与模拟支付。"
+    },
+    {
+      "name": "pricing_pro_badge",
+      "value": "推荐"
+    },
+    {
+      "name": "pricing_current_badge",
+      "value": "当前"
+    },
+    {
+      "name": "pricing_footer_1",
+      "value": "本版本不开放付费；套餐说明来自产品契约本地副本"
+    },
+    {
+      "name": "pricing_footer_2",
+      "value": "开通应用内支付后将另行公告"
+    },
+    {
+      "name": "legal_title",
+      "value": "隐私与法务"
+    },
+    {
+      "name": "legal_privacy_h1",
+      "value": "隐私政策"
+    },
+    {
+      "name": "legal_terms_h2",
+      "value": "用户协议"
+    },
+    {
+      "name": "legal_consent_h2",
+      "value": "授权管理"
+    },
+    {
+      "name": "legal_consent_hint",
+      "value": "可撤回您已授予的处理范围。未授权项显示为未授权。"
+    },
+    {
+      "name": "legal_login_hint",
+      "value": "登录后可管理授权范围。"
+    },
+    {
+      "name": "legal_loading_scopes",
+      "value": "加载授权状态…"
+    },
+    {
+      "name": "legal_granted",
+      "value": "已授权"
+    },
+    {
+      "name": "legal_not_granted",
+      "value": "未授权"
+    },
+    {
+      "name": "legal_revoke",
+      "value": "撤回"
+    },
+    {
+      "name": "legal_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "legal_toast_revoked",
+      "value": "已撤回"
+    },
+    {
+      "name": "legal_toast_revoke_failed",
+      "value": "撤回失败，请稍后重试"
+    },
+    {
+      "name": "legal_toast_offline",
+      "value": "网络不可用"
+    },
+    {
+      "name": "legal_toast_copied",
+      "value": "邮箱已复制"
+    },
+    {
+      "name": "legal_revoke_confirm_title",
+      "value": "撤回授权"
+    },
+    {
+      "name": "legal_revoke_confirm_msg",
+      "value": "确定撤回「%s」？撤回后相关功能将不可用，不影响撤回前已完成的处理。"
+    },
+    {
+      "name": "legal_delete_h2",
+      "value": "账号注销"
+    },
+    {
+      "name": "legal_delete_hint",
+      "value": "注销后将匿名化邮箱、账号标识等信息；审计日志按法规留存。当前可完成本机退出并邮件申请服务端注销。"
+    },
+    {
+      "name": "legal_delete_btn",
+      "value": "申请注销账号"
+    },
+    {
+      "name": "legal_delete_confirm_title",
+      "value": "申请注销账号"
+    },
+    {
+      "name": "legal_delete_confirm_msg",
+      "value": "将清除本机登录态，并复制运营邮箱（%s）。请邮件申请服务端注销；我们将对标识信息匿名化处理。是否继续？"
+    },
+    {
+      "name": "legal_delete_confirm_ok",
+      "value": "继续注销"
+    },
+    {
+      "name": "legal_delete_done_title",
+      "value": "本机已退出"
+    },
+    {
+      "name": "legal_delete_done_msg",
+      "value": "请将复制的邮箱用于发送注销申请（主题：账号注销）。服务端注销接口上线后将改为应用内一键完成。"
+    },
+    {
+      "name": "legal_delete_done_ok",
+      "value": "知道了"
+    },
+    {
+      "name": "legal_copy_btn",
+      "value": "复制运营联系邮箱"
+    },
+    {
+      "name": "idx_privacy_check_label",
+      "value": "我已阅读并同意隐私政策"
+    },
+    {
+      "name": "idx_age_check_label",
+      "value": "我已年满14周岁"
+    },
+    {
+      "name": "idx_toast_need_privacy",
+      "value": "请先阅读并同意隐私政策"
+    },
+    {
+      "name": "idx_toast_need_age",
+      "value": "未满14周岁暂不提供服务"
+    },
+    {
+      "name": "idx_privacy_full_link",
+      "value": "阅读完整隐私政策"
+    },
+    {
+      "name": "profile_menu_pricing",
+      "value": "会员套餐"
+    },
+    {
+      "name": "profile_menu_legal",
+      "value": "隐私与法务"
     }
   ]
 }

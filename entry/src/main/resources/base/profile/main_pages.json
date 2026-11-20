@@ -21,6 +21,9 @@
     "pages/ProfileArchivePage",
     "pages/TrustGraphPage",
     "pages/TSquarePortraitPage",
-    "pages/SettingsPage"
+    "pages/SettingsPage",
+    "pages/OnboardingPage",
+    "pages/PricingPage",
+    "pages/LegalPage"
   ]
 }

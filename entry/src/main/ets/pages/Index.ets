@@ -1,30 +1,50 @@
 /**
- * 启动页 — 轻色简洁风格（情绪板）
- * 平台初始化完成后检查登录态，决定首屏去向
- * 首启隐私门：未同意《隐私政策》前不发任何网络请求（AGC 提审硬要求）
+ * 启动页（splash）— 平台初始化 + 首启隐私门
+ *
+ * 隐私门对齐小程序 pages/splash（P-01）：
+ * - 完整运营主体元信息 + 隐私摘要滚动区；
+ * - 双勾选：阅读并同意《隐私政策》 + 年满 14 周岁（P-02）；
+ * - 未同意前不发任何网络请求（AGC 提审硬要求）。
+ * 平台初始化完成后检查登录态与星际身份，决定首屏去向（enter 语义）。
  */
 import { router } from '@kit.ArkUI';
+import { promptAction } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
-import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
 import { PrivacyStore } from '../security/PrivacyStore';
+import { IdentityStore } from '../common/IdentityStore';
+import { LegalInfo, LEGAL_PRIVACY_SUMMARY } from '../shared-core/constants/LegalConstants';
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
-
-const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
-const TERMS_URL = 'https://genz.ltd/legal/terms.html';
 
 @Entry
 @Component
 struct Index {
   @State statusText: string = Res.get($r('app.string.idx_status_initializing'));
   @State showPrivacyGate: boolean = false;
+  @State privacyChecked: boolean = false;
+  @State ageChecked: boolean = false;
   @StorageLink('px_privacy_agreed') privacyAgreed: boolean = false;
+  @StorageLink('px_age_confirmed') ageConfirmed: boolean = false;
   private authAdapter: IAuthAdapter | null = null;
 
   aboutToAppear(): void {
-    if (this.privacyAgreed) {
+    const ctx = this.getUIContext().getHostContext();
+    if (ctx) {
+      PrivacyStore.loadAgeConfirmed(ctx).then((confirmed: boolean) => {
+        this.ageConfirmed = confirmed;
+        this.ageChecked = confirmed;
+        this.enterFlow();
+      });
+    } else {
+      this.enterFlow();
+    }
+  }
+
+  /** 隐私 + 年龄双确认通过才进业务流；否则弹门 */
+  private enterFlow(): void {
+    if (this.privacyAgreed && this.ageConfirmed) {
       this.bootstrap();
     } else {
       this.statusText = Res.get($r('app.string.idx_status_wait_privacy'));
@@ -32,13 +52,31 @@ struct Index {
     }
   }
 
-  /** 同意隐私政策：状态经 @StorageLink 写回 AppStorage，并经 PrivacyStore（preferences）落盘 */
+  private onTogglePrivacy(): void {
+    this.privacyChecked = !this.privacyChecked;
+  }
+
+  private onToggleAge(): void {
+    this.ageChecked = !this.ageChecked;
+  }
+
+  /** 同意并继续：双勾选校验 → 双持久化 → 进业务流 */
   private onAgree(): void {
-    this.privacyAgreed = true;
+    if (!this.privacyChecked) {
+      promptAction.showToast({ message: $r('app.string.idx_toast_need_privacy'), duration: 2500 });
+      return;
+    }
+    if (!this.ageChecked) {
+      promptAction.showToast({ message: $r('app.string.idx_toast_need_age'), duration: 2500 });
+      return;
+    }
     const ctx = this.getUIContext().getHostContext();
     if (ctx) {
       PrivacyStore.saveAgreed(ctx);
+      PrivacyStore.saveAgeConfirmed(ctx);
     }
+    this.privacyAgreed = true;
+    this.ageConfirmed = true;
     this.showPrivacyGate = false;
     this.bootstrap();
   }
@@ -51,18 +89,21 @@ struct Index {
     }
   }
 
-  private async openExternalUrl(url: string): Promise<void> {
-    // 打开浏览器前进行外链安全检测（防钓鱼/防恶意）
-    const result: UrlSafetyResult = await UrlSafety.check(url);
-    if (result.verdict === UrlSafetyVerdict.RISK) {
-      return;
+  /** 打开站内法务页（完整政策/用户协议；未登录时授权区降级为静态说明） */
+  private openLegalPage(): void {
+    router.pushUrl({ url: 'pages/LegalPage' });
+  }
+
+  /** 登录后去向：无星际身份先进引导页，否则进母舰（镜像小程序 enter.ts） */
+  private async resolveLoggedInTarget(): Promise<string> {
+    const ctx = this.getUIContext().getHostContext();
+    if (ctx) {
+      const identity: string = await IdentityStore.load(ctx);
+      if (identity.length === 0) {
+        return 'pages/OnboardingPage';
+      }
     }
-    try {
-      const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
-      ctx.openLink(url);
-    } catch (_e) {
-      // 打开失败不阻断
-    }
+    return 'pages/GamePage';
   }
 
   async bootstrap(): Promise<void> {
@@ -88,9 +129,9 @@ struct Index {
 
       this.statusText = Res.get($r('app.string.idx_status_loaded'));
 
-      // 检查登录态：已登录 → 首页，未登录 → 登录页
+      // 检查登录态：已登录 → 引导页或母舰，未登录 → 登录页
       const isLoggedIn = this.authAdapter ? await this.authAdapter.isLoggedIn() : false;
-      const targetPage = isLoggedIn ? 'pages/GamePage' : 'pages/LoginPage';
+      const targetPage = isLoggedIn ? await this.resolveLoggedInTarget() : 'pages/LoginPage';
 
       setTimeout(() => {
         router.replaceUrl({ url: targetPage });
@@ -141,7 +182,7 @@ struct Index {
             .lineHeight(Typography.LineBody)
             .margin({ top: Spacing.SpaceMS })
         }
-        .margin({ top: 160 })
+        .margin({ top: 120 })
         .alignItems(HorizontalAlign.Center)
 
         Blank()
@@ -164,7 +205,7 @@ struct Index {
       .height('100%')
       .backgroundColor(Colors.BgPage)
 
-      // 首启隐私门：同意前不进入任何业务流程
+      // 首启隐私门：双确认前不进入任何业务流程
       if (this.showPrivacyGate) {
         Column() {
           Column() {
@@ -173,31 +214,106 @@ struct Index {
               .fontWeight(Typography.WeightBold)
               .fontColor(Colors.TextPrimary)
 
-            Text() {
-              Span($r('app.string.idx_privacy_body_lead'))
+            // 运营主体元信息
+            Text(`运营主体 ${LegalInfo.OPERATOR_NAME} · ${LegalInfo.OPERATOR_CONTACT}`)
+              .fontSize(Typography.FontSmall)
+              .fontColor(Colors.TextTertiary)
+              .margin({ top: Spacing.SpaceSM })
+            Text(`ICP ${LegalInfo.OPERATOR_ICP}`)
+              .fontSize(Typography.FontSmall)
+              .fontColor(Colors.TextTertiary)
+              .margin({ top: 2 })
+            Text(`注册地址 ${LegalInfo.OPERATOR_ADDRESS}`)
+              .fontSize(Typography.FontSmall)
+              .fontColor(Colors.TextTertiary)
+              .margin({ top: 2 })
+
+            // 隐私摘要滚动区
+            Scroll() {
+              Text(LEGAL_PRIVACY_SUMMARY)
                 .fontSize(Typography.FontSmall)
-                .fontColor(Colors.TextTertiary)
-              Span($r('app.string.idx_privacy_terms'))
-                .fontSize(Typography.FontSmall)
-                .fontColor(Colors.HarmonyBlue)
-                .onClick((): void => {
-                  this.openExternalUrl(TERMS_URL);
-                })
-              Span($r('app.string.idx_privacy_and'))
-                .fontSize(Typography.FontSmall)
-                .fontColor(Colors.TextTertiary)
-              Span($r('app.string.idx_privacy_policy'))
-                .fontSize(Typography.FontSmall)
-                .fontColor(Colors.HarmonyBlue)
-                .onClick((): void => {
-                  this.openExternalUrl(PRIVACY_URL);
-                })
-              Span($r('app.string.idx_privacy_body_tail'))
-                .fontSize(Typography.FontSmall)
-                .fontColor(Colors.TextTertiary)
+                .fontColor(Colors.TextSecondary)
+                .lineHeight(Typography.LineCaption)
             }
-            .lineHeight(Typography.LineBody)
+            .constraintSize({ maxHeight: 140 })
+            .width('100%')
+            .backgroundColor(Colors.BgSurface)
+            .borderRadius(Spacing.RadiusMD)
+            .padding(Spacing.SpaceMD)
             .margin({ top: Spacing.SpaceMD })
+            .scrollBar(BarState.Auto)
+            .align(Alignment.Top)
+
+            // 勾选 1：阅读并同意隐私政策
+            Row() {
+              Row() {
+                if (this.privacyChecked) {
+                  Text('✓')
+                    .fontSize(13)
+                    .fontWeight(Typography.WeightBold)
+                    .fontColor(Colors.TextInverse)
+                }
+              }
+              .width(20)
+              .height(20)
+              .borderRadius(4)
+              .justifyContent(FlexAlign.Center)
+              .backgroundColor(this.privacyChecked ? Colors.HarmonyBlue : Color.Transparent)
+              .border({
+                width: this.privacyChecked ? 0 : 1.5,
+                color: Colors.BorderDefault
+              })
+
+              Text($r('app.string.idx_privacy_check_label'))
+                .fontSize(Typography.FontBody)
+                .fontColor(Colors.TextPrimary)
+                .margin({ left: Spacing.SpaceMD })
+            }
+            .width('100%')
+            .margin({ top: Spacing.SpaceLG })
+            .onClick(() => {
+              this.onTogglePrivacy();
+            })
+
+            // 勾选 2：年满 14 周岁
+            Row() {
+              Row() {
+                if (this.ageChecked) {
+                  Text('✓')
+                    .fontSize(13)
+                    .fontWeight(Typography.WeightBold)
+                    .fontColor(Colors.TextInverse)
+                }
+              }
+              .width(20)
+              .height(20)
+              .borderRadius(4)
+              .justifyContent(FlexAlign.Center)
+              .backgroundColor(this.ageChecked ? Colors.HarmonyBlue : Color.Transparent)
+              .border({
+                width: this.ageChecked ? 0 : 1.5,
+                color: Colors.BorderDefault
+              })
+
+              Text($r('app.string.idx_age_check_label'))
+                .fontSize(Typography.FontBody)
+                .fontColor(Colors.TextPrimary)
+                .margin({ left: Spacing.SpaceMD })
+            }
+            .width('100%')
+            .margin({ top: Spacing.SpaceSM })
+            .onClick(() => {
+              this.onToggleAge();
+            })
+
+            // 阅读完整隐私政策（站内法务页）
+            Text($r('app.string.idx_privacy_full_link'))
+              .fontSize(Typography.FontCaption)
+              .fontColor(Colors.HarmonyBlue)
+              .margin({ top: Spacing.SpaceMD })
+              .onClick(() => {
+                this.openLegalPage();
+              })
 
             Button($r('app.string.idx_btn_agree'))
               .width('100%')
@@ -242,7 +358,7 @@ struct Index {
         .width('100%')
         .height('100%')
         .justifyContent(FlexAlign.Center)
-        .backgroundColor('rgba(0,0,0,0.45)')
+        .backgroundColor('rgba(24,36,49,0.45)')
       }
     }
     .width('100%')

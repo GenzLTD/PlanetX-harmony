@@ -2343,6 +2343,186 @@
     {
       "name": "settings_gateway_override_active",
       "value": "Using a custom origin (overrides the compile-time default)"
+    },
+    {
+      "name": "onboarding_slogan",
+      "value": "Find your T-space"
+    },
+    {
+      "name": "onboarding_lead",
+      "value": "This is not a resume-dropping place. See clearly what you do and who you've worked with; your profile sharpens as records grow — opportunities come later."
+    },
+    {
+      "name": "onboarding_ask",
+      "value": "What are you looking for?"
+    },
+    {
+      "name": "pricing_title",
+      "value": "Membership"
+    },
+    {
+      "name": "pricing_current",
+      "value": "Current: "
+    },
+    {
+      "name": "pricing_closed_badge",
+      "value": "Payments closed"
+    },
+    {
+      "name": "pricing_closed_hint",
+      "value": "Payments are not available in this version. Plans below are for reference only; no purchase or simulated payment is provided."
+    },
+    {
+      "name": "pricing_pro_badge",
+      "value": "Recommended"
+    },
+    {
+      "name": "pricing_current_badge",
+      "value": "Current"
+    },
+    {
+      "name": "pricing_footer_1",
+      "value": "Payments are closed in this version; plan details come from a local copy of the product contract"
+    },
+    {
+      "name": "pricing_footer_2",
+      "value": "We will announce once in-app payments are available"
+    },
+    {
+      "name": "legal_title",
+      "value": "Privacy & Legal"
+    },
+    {
+      "name": "legal_privacy_h1",
+      "value": "Privacy Policy"
+    },
+    {
+      "name": "legal_terms_h2",
+      "value": "Terms of Service"
+    },
+    {
+      "name": "legal_consent_h2",
+      "value": "Consent Management"
+    },
+    {
+      "name": "legal_consent_hint",
+      "value": "You can revoke granted processing scopes. Items not granted are shown as not authorized."
+    },
+    {
+      "name": "legal_login_hint",
+      "value": "Sign in to manage your consent scopes."
+    },
+    {
+      "name": "legal_loading_scopes",
+      "value": "Loading consent status…"
+    },
+    {
+      "name": "legal_granted",
+      "value": "Granted"
+    },
+    {
+      "name": "legal_not_granted",
+      "value": "Not granted"
+    },
+    {
+      "name": "legal_revoke",
+      "value": "Revoke"
+    },
+    {
+      "name": "legal_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "legal_toast_revoked",
+      "value": "Revoked"
+    },
+    {
+      "name": "legal_toast_revoke_failed",
+      "value": "Revoke failed, please retry later"
+    },
+    {
+      "name": "legal_toast_offline",
+      "value": "Network unavailable"
+    },
+    {
+      "name": "legal_toast_copied",
+      "value": "Email copied"
+    },
+    {
+      "name": "legal_revoke_confirm_title",
+      "value": "Revoke Consent"
+    },
+    {
+      "name": "legal_revoke_confirm_msg",
+      "value": "Revoke \"%s\"? Related features will be unavailable afterward; completed processing before revocation is not affected."
+    },
+    {
+      "name": "legal_delete_h2",
+      "value": "Account Deletion"
+    },
+    {
+      "name": "legal_delete_hint",
+      "value": "Upon deletion, identifiers such as email will be anonymized; audit logs are retained as required by law. Currently you can sign out locally and apply for server-side deletion by email."
+    },
+    {
+      "name": "legal_delete_btn",
+      "value": "Request Account Deletion"
+    },
+    {
+      "name": "legal_delete_confirm_title",
+      "value": "Request Account Deletion"
+    },
+    {
+      "name": "legal_delete_confirm_msg",
+      "value": "This will clear the local session and copy the operator email (%s). Please email to request server-side deletion; identifiers will be anonymized. Continue?"
+    },
+    {
+      "name": "legal_delete_confirm_ok",
+      "value": "Continue"
+    },
+    {
+      "name": "legal_delete_done_title",
+      "value": "Signed Out"
+    },
+    {
+      "name": "legal_delete_done_msg",
+      "value": "Use the copied email to send a deletion request (subject: account deletion). One-tap in-app deletion will be available once the server API is ready."
+    },
+    {
+      "name": "legal_delete_done_ok",
+      "value": "OK"
+    },
+    {
+      "name": "legal_copy_btn",
+      "value": "Copy Operator Email"
+    },
+    {
+      "name": "idx_privacy_check_label",
+      "value": "I have read and agree to the Privacy Policy"
+    },
+    {
+      "name": "idx_age_check_label",
+      "value": "I am at least 14 years old"
+    },
+    {
+      "name": "idx_toast_need_privacy",
+      "value": "Please read and agree to the Privacy Policy first"
+    },
+    {
+      "name": "idx_toast_need_age",
+      "value": "Service is unavailable for users under 14"
+    },
+    {
+      "name": "idx_privacy_full_link",
+      "value": "Read the full Privacy Policy"
+    },
+    {
+      "name": "profile_menu_pricing",
+      "value": "Membership Plans"
+    },
+    {
+      "name": "profile_menu_legal",
+      "value": "Privacy & Legal"
     }
   ]
 }

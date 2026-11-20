@@ -11,6 +11,7 @@ import type { IAuthAdapter } from '../platform-adapter/interfaces';
 import type { AuthResponse } from '../platform-adapter/platform-types';
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
+import { IdentityStore } from '../common/IdentityStore';
 import { UrlSafety, UrlSafetyResult, UrlSafetyVerdict } from '../security/UrlSafety';
 
 const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
@@ -278,7 +279,7 @@ struct LoginPage {
       if (response.success) {
         this.successMsg = this.isRegisterMode ? Res.get($r('app.string.login_success_register')) : Res.get($r('app.string.login_success_login'));
         setTimeout(() => {
-          router.replaceUrl({ url: 'pages/GamePage' });
+          this.enterApp();
         }, 1000);
       } else {
         this.errorMsg = response.error || Res.get($r('app.string.login_err_operation_failed'));
@@ -294,6 +295,20 @@ struct LoginPage {
    * 华为账号一键登录 — 调用 Account Kit 获取 authorizationCode
    * 然后通过后端 /v1/auth/huawei 完成认证
    */
+  /**
+   * 登录完成后的去向（镜像小程序 enter.ts）：
+   * 无星际身份先进引导页选择，否则直接进母舰。
+   */
+  private async enterApp(): Promise<void> {
+    const ctx = getContext(this);
+    const identity: string = await IdentityStore.load(ctx);
+    if (identity.length === 0) {
+      router.replaceUrl({ url: 'pages/OnboardingPage' });
+    } else {
+      router.replaceUrl({ url: 'pages/GamePage' });
+    }
+  }
+
   async handleHuaweiLogin(): Promise<void> {
     this.errorMsg = '';
     this.successMsg = '';
@@ -331,7 +346,7 @@ struct LoginPage {
       if (authResponse.success) {
         this.successMsg = Res.get($r('app.string.login_success_huawei'));
         setTimeout(() => {
-          router.replaceUrl({ url: 'pages/GamePage' });
+          this.enterApp();
         }, 1000);
       } else {
         this.errorMsg = authResponse.error || Res.get($r('app.string.login_err_huawei_login_failed'));
