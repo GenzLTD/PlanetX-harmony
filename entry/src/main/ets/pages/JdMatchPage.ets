@@ -140,9 +140,11 @@ struct JdMatchPage {
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
     const params = router.getParams() as Record<string, Object>;
-    const jdPrefill = (params['jdText'] as string) || '';
-    if (jdPrefill) {
-      this.jdText = jdPrefill;
+    if (params) {
+      const jdPrefill = (params['jdText'] as string) || '';
+      if (jdPrefill) {
+        this.jdText = jdPrefill;
+      }
     }
     this.init();
   }

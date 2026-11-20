@@ -57,7 +57,9 @@ struct JobDetailPage {
 
   aboutToAppear(): void {
     const params = router.getParams() as Record<string, Object>;
-    this.jobId = (params['job_id'] as string) || '';
+    if (params) {
+      this.jobId = (params['job_id'] as string) || '';
+    }
     this.attachAntiPeepGuard();
     this.init();
   }
