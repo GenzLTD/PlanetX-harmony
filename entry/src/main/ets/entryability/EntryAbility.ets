@@ -2,7 +2,7 @@ import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
-import { DEFAULT_CONFIG } from '../shared-core/api/config';
+import { GatewayConfig } from '../platform-adapter/GatewayConfig';
 import { Res } from '../common/Res';
 import { PrivacyStore } from '../security/PrivacyStore';
 
@@ -19,8 +19,11 @@ export default class EntryAbility extends UIAbility {
     // i18n：逻辑代码经 Res.get($r(...)) 读取字符串资源
     Res.init(this.context);
 
-    // 初始化平台适配器，传入海外生产环境 baseUrl
-    PlatformAdapterFactory.initialize(this.context, DEFAULT_CONFIG.baseUrl).then(() => {
+    // 初始化平台适配器：baseUrl 运行时解析（云端固定；本地联调地址可被
+    // 设置页 GatewayConfig 覆盖，替换旧硬编码 IP 方案）
+    GatewayConfig.resolveBaseUrl(this.context).then((baseUrl: string) => {
+      return PlatformAdapterFactory.initialize(this.context, baseUrl);
+    }).then(() => {
       hilog.info(DOMAIN, 'testTag', '%{public}s', 'Platform adapters initialized');
     }).catch((err: Error) => {
       hilog.error(DOMAIN, 'testTag', 'Failed to initialize platform: %{public}s', err.message);

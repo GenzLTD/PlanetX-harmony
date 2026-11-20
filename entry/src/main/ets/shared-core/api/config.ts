@@ -19,7 +19,9 @@ export interface ApiClientConfig {
 /** 本地联调开关：true → 本地网关源；false → 云端生产源 */
 export const USE_LOCAL_GATEWAY = false;
 
-/** 栈主机（ServBay Mac）网关入口，端口固定 3333；IP 以当次通报为准 */
+/** 栈主机（ServBay Mac）网关入口，端口固定 3333；此值仅为兜底默认，
+ *  实际联调地址可在设置页（SettingsPage → GatewayConfig）运行时修改，
+ *  存 Preferences（local_gateway_origin），重启应用后生效——不再硬编码 IP */
 export const LOCAL_GATEWAY_ORIGIN = 'http://192.168.3.96:3333';
 
 /** 云端生产源（CN 106） */

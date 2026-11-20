@@ -66,7 +66,7 @@ struct ProfilePage {
     { icon: '💰', label: Res.get($r('app.string.profile_menu_points')), route: '' },
     { icon: '📊', label: Res.get($r('app.string.profile_menu_reports')), route: '' },
     { icon: '🤖', label: Res.get($r('app.string.profile_menu_ai')), route: 'pages/AiChatPage' },
-    { icon: '⚙️', label: Res.get($r('app.string.profile_menu_settings')), route: '' },
+    { icon: '⚙️', label: Res.get($r('app.string.profile_menu_settings')), route: 'pages/SettingsPage' },
   ];
 
   aboutToAppear(): void {

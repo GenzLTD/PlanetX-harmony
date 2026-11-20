@@ -2287,6 +2287,62 @@
     {
       "name": "ndp_mist_echo_sub",
       "value": "没有出口、没有试用、没有分享——只有雾，和你。"
+    },
+    {
+      "name": "settings_back",
+      "value": "返回"
+    },
+    {
+      "name": "settings_title",
+      "value": "设置"
+    },
+    {
+      "name": "settings_api_source_label",
+      "value": "当前 API 源"
+    },
+    {
+      "name": "settings_gateway_section_title",
+      "value": "本地网关地址（联调用）"
+    },
+    {
+      "name": "settings_gateway_input_hint",
+      "value": "例如 http://192.168.3.96:3333"
+    },
+    {
+      "name": "settings_gateway_save",
+      "value": "保存地址"
+    },
+    {
+      "name": "settings_gateway_reset",
+      "value": "恢复默认"
+    },
+    {
+      "name": "settings_gateway_restart_note",
+      "value": "修改后需重启应用生效。地址存于本机，随网络环境在设置页调整，无需重新编译。"
+    },
+    {
+      "name": "settings_gateway_switch_on",
+      "value": "本地联调开关：开（USE_LOCAL_GATEWAY=true）。当前走本地网关，下方地址可修改。"
+    },
+    {
+      "name": "settings_gateway_switch_off",
+      "value": "本地联调开关：关（USE_LOCAL_GATEWAY=false）。当前走云端生产源，下方地址暂不生效。"
+    },
+    {
+      "name": "settings_gateway_saved_toast",
+      "value": "已保存，重启应用后生效"
+    },
+    {
+      "name": "settings_gateway_cleared_toast",
+      "value": "已恢复默认，重启应用后生效"
+    },
+    {
+      "name": "settings_gateway_invalid_toast",
+      "value": "地址需以 http:// 或 https:// 开头"
+    },
+    {
+      "name": "settings_gateway_override_active",
+      "value": "当前使用自定义地址（已覆盖编译期默认值）"
     }
   ]
 }

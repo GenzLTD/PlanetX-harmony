@@ -20,6 +20,7 @@
     "pages/NarrativeDomainPage",
     "pages/ProfileArchivePage",
     "pages/TrustGraphPage",
-    "pages/TSquarePortraitPage"
+    "pages/TSquarePortraitPage",
+    "pages/SettingsPage"
   ]
 }

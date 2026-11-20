@@ -2287,6 +2287,62 @@
     {
       "name": "ndp_mist_echo_sub",
       "value": "No exit, no trial, no sharing — only the fog, and you."
+    },
+    {
+      "name": "settings_back",
+      "value": "Back"
+    },
+    {
+      "name": "settings_title",
+      "value": "Settings"
+    },
+    {
+      "name": "settings_api_source_label",
+      "value": "Current API source"
+    },
+    {
+      "name": "settings_gateway_section_title",
+      "value": "Local gateway origin (debug)"
+    },
+    {
+      "name": "settings_gateway_input_hint",
+      "value": "e.g. http://192.168.3.96:3333"
+    },
+    {
+      "name": "settings_gateway_save",
+      "value": "Save origin"
+    },
+    {
+      "name": "settings_gateway_reset",
+      "value": "Reset to default"
+    },
+    {
+      "name": "settings_gateway_restart_note",
+      "value": "Restart the app to apply. The origin is stored on-device and adjustable in Settings when the network changes — no rebuild needed."
+    },
+    {
+      "name": "settings_gateway_switch_on",
+      "value": "Local debug switch: ON (USE_LOCAL_GATEWAY=true). Currently using the local gateway; edit the origin below."
+    },
+    {
+      "name": "settings_gateway_switch_off",
+      "value": "Local debug switch: OFF (USE_LOCAL_GATEWAY=false). Currently using the cloud production source; the origin below is inactive."
+    },
+    {
+      "name": "settings_gateway_saved_toast",
+      "value": "Saved. Restart the app to apply."
+    },
+    {
+      "name": "settings_gateway_cleared_toast",
+      "value": "Reset. Restart the app to apply."
+    },
+    {
+      "name": "settings_gateway_invalid_toast",
+      "value": "Origin must start with http:// or https://"
+    },
+    {
+      "name": "settings_gateway_override_active",
+      "value": "Using a custom origin (overrides the compile-time default)"
     }
   ]
 }
