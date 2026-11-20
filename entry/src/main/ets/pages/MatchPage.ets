@@ -262,7 +262,7 @@ struct MatchPage {
   buildGuardOrMatch() {
     Column() {
       // 前置：人格
-      if (this.profile !== null && this.profile.personality_type.length === 0) {
+      if (this.profile !== null && (this.profile.personality_type ?? '').length === 0) {
         this.buildGuardCard('🪐', $r('app.string.match_guard_quiz_title'), $r('app.string.match_guard_quiz_subtitle'), $r('app.string.match_guard_quiz_btn'), () => {
           router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
         })

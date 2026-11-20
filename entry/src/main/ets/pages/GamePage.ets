@@ -135,7 +135,7 @@ struct GamePage {
         .width('100%')
         .padding({ top: Spacing.SpaceXL, bottom: Spacing.SpaceXL })
         .alignItems(HorizontalAlign.Center)
-      } else if (this.profile !== null && this.profile.personality_type.length > 0) {
+      } else if (this.profile !== null && (this.profile.personality_type ?? '').length > 0) {
         Row() {
           Text(getPersonalityEmoji(this.profile.personality_type))
             .fontSize(44)

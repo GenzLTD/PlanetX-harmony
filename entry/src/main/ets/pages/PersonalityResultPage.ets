@@ -88,7 +88,7 @@ struct PersonalityResultPage {
       this.loading = false;
       if (resp.success && resp.data) {
         const profile: GameProfile = resp.data;
-        if (profile.personality_type.length > 0) {
+        if ((profile.personality_type ?? '').length > 0) {
           this.apply(profile.personality_type);
           return;
         }
