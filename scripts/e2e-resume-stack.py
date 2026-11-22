@@ -11,6 +11,22 @@ beta_free 的简历解析一天只有 3 次，不要用它复测。
 职位匹配、multipart 上传、列表 +1、PDF 返回 convert_failed。
 栈主机上若能连本机 genzltd，再核对 resume_parse 日配额 +1（其余机器自动跳过）。
 
+Windows 本机栈（zervi-rust/scripts/local-dev-up：api-gateway :3333 + resume/job-service
++ PG :55433/genzltd_sim + Tatha :8091）：
+
+    set PGPORT=55433
+    set PGDATABASE=genzltd_sim
+    python scripts\\e2e-resume-stack.py
+
+- 登录响应 token 字段做了 access_token/token 双兼容（网关 local_auth 签发 token，
+  wechat stub 签发 access_token，两套字段名不一致）；
+- 名册账号不存在时先走一次 /v1/auth/register（dev 栈 ZERVI_DEV_AUTH=1）再登；
+- E2E_USER_ID 未显式设置时 UUID 弱校验（email 匹配即可）；显式设置则严格比对；
+- psql 不在 PATH 时自动探测 ServBay 安装位，或 E2E_PSQL 指定全路径；
+- 配额核对的坑：quota_records.date 是 text 列且按 **UTC 日期**写入（网关
+  shared::looma::now_tz()），与 PG 本地时区 CURRENT_DATE 在 0~8 点窗口不同日；
+  脚本取「最新一行」做增量对账规避。resource 名是 resume_parse / job_match。
+
 【已废弃】vultr 现网全量（api.genz.ltd，写库）。该域名已移出白名单，勿再照下方
 示例执行；现网只读巡检见下方 readonly 模式。vultr 轨 beta_supporter 的 UUID 与 looma
 名册不同，经 E2E_USER_ID 覆盖；vultr 轨没有 templates/blacklist/detail/
@@ -39,6 +55,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import urllib.error
@@ -50,6 +67,7 @@ GATEWAY = os.environ.get("GATEWAY", "http://127.0.0.1:3333").rstrip("/")
 EMAIL = os.environ.get("E2E_EMAIL", "beta_supporter@looma.test")
 PASSWORD = os.environ.get("E2E_PASSWORD", "looma123")
 USER_ID = os.environ.get("E2E_USER_ID", "00000000-0000-4000-8000-000000000002")
+USER_ID_EXPLICIT = "E2E_USER_ID" in os.environ
 SAMPLE = (
     "张三\n高级前端工程师\n5年经验\n技能：TypeScript、React、小程序\n"
     "教育：某某大学 计算机\n工作：某某科技 前端开发 2020-2025\n"
@@ -140,20 +158,53 @@ def local_gateway() -> bool:
     return host in ("127.0.0.1", "localhost", "::1")
 
 
+def psql_bin() -> str | None:
+    """psql 可执行文件：E2E_PSQL 显式指定 > PATH > Windows ServBay 常见安装位。"""
+    explicit = os.environ.get("E2E_PSQL")
+    if explicit:
+        return explicit
+    found = shutil.which("psql")
+    if found:
+        return found
+    for candidate in (
+        r"C:\ServBay\packages\postgresql\16\bin\psql.exe",
+        r"C:\ServBay\packages\postgresql\17\bin\psql.exe",
+    ):
+        if os.path.isfile(candidate):
+            return candidate
+    return None
+
+
 def quota_used(user_id: str) -> int | None:
     # 配额行在网关所在库。打到 vultr 时本机 genzltd 没有这些用户，空结果不是用量 0。
+    # PG 连接走 psql 原生环境变量（PGHOST/PGPORT/PGUSER/PGDATABASE/PGPASSWORD），
+    # 默认值 = 栈主机形态（127.0.0.1:5432/postgres/genzltd）；本机 local-dev-up 栈
+    # （zervi-rust）用 PGPORT=55433 PGDATABASE=genzltd_sim。psql 不在 PATH 时用
+    # E2E_PSQL 指定全路径（Windows ServBay 自动探测）。
     if not local_gateway():
         return None
+    # quota_records.date 是 text 列，由网关 shared::looma::now_tz() 按 **UTC 日期**
+    # 写入；PG 的 CURRENT_DATE 是服务器本地时区——本地 0~8 点（UTC+8）两边不同日，
+    # 按当天日期匹配会假阴性。改取「该用户+resource 的最新一行」做增量对账，
+    # 与服务端实际扣减的是同一行，跨午夜窗口也成立（text YYYY-MM-DD 字典序=时间序）。
     sql = (
-        "SELECT COALESCE(used,0) FROM quota_records "
-        "WHERE user_id = '%s' AND resource = 'resume_parse' AND date = to_char(CURRENT_DATE, 'YYYY-MM-DD');"
+        "SELECT used FROM quota_records "
+        "WHERE user_id = '%s' AND resource = 'resume_parse' "
+        "ORDER BY date DESC LIMIT 1;"
         % user_id
     )
+    bin_path = psql_bin()
+    if not bin_path:
+        return None
     env = os.environ.copy()
     env.setdefault("PGPASSWORD", "postgres")
+    env.setdefault("PGHOST", "127.0.0.1")
+    env.setdefault("PGPORT", "5432")
+    env.setdefault("PGUSER", "postgres")
+    env.setdefault("PGDATABASE", "genzltd")
     try:
         out = subprocess.check_output(
-            ["psql", "-h", "127.0.0.1", "-U", "postgres", "-d", "genzltd", "-At", "-c", sql],
+            [bin_path, "-At", "-c", sql],
             env=env,
             stderr=subprocess.DEVNULL,
             timeout=5,
@@ -257,11 +308,32 @@ def main() -> int:
         "/v1/auth/login",
         payload={"email": EMAIL, "password": PASSWORD},
     )
+    if status != 200:
+        # 本机 dev 栈（网关 ZERVI_DEV_AUTH=1）可能没有栈主机名册账号：注册一次再登。
+        # 栈主机/vultr 轨登录必然成功，不会走到这里，行为不变。
+        json_request(
+            "POST",
+            "/v1/auth/register",
+            payload={"email": EMAIL, "password": PASSWORD, "name": "beta_supporter"},
+        )
+        status, login = json_request(
+            "POST",
+            "/v1/auth/login",
+            payload={"email": EMAIL, "password": PASSWORD},
+        )
     login = login if isinstance(login, dict) else {}
     user = login.get("user") or {}
-    token = login.get("access_token")
-    say(status == 200 and bool(token) and user.get("id") == USER_ID,
-        f"login {EMAIL} -> {user.get('id')}")
+    token = login.get("access_token") or login.get("token")
+    # 身份以 email+password 为准；UUID 仅在显式设置 E2E_USER_ID 时严格比对
+    # （本机 local-dev-up 栈的名册 UUID 与栈主机不同，硬比对必假阴性）。
+    user_id = str(user.get("id") or "")
+    id_ok = user_id == USER_ID
+    say(
+        status == 200 and bool(token) and user.get("email") == EMAIL
+        and (id_ok or not USER_ID_EXPLICIT),
+        f"login {EMAIL} -> {user_id}"
+        + ("" if id_ok else f"（id != {'E2E_USER_ID' if USER_ID_EXPLICIT else '栈主机名册默认'}，弱校验）"),
+    )
     if not token:
         print(f"{failures or 1} failed")
         return 1
@@ -325,7 +397,7 @@ def main() -> int:
                              payload={"resume_text": SAMPLE})
     say(200 <= status < 300, f"jobs match -> {status}")
 
-    used_before = quota_used(USER_ID)
+    used_before = quota_used(user_id)
     filename = f"harmony-e2e-{uuid.uuid4().hex[:8]}.txt"
     content_type, body = multipart(
         filename,
@@ -373,7 +445,7 @@ def main() -> int:
             f"pdf rejected {status} {rejected.get('error')}",
         )
 
-    used_after = quota_used(USER_ID)
+    used_after = quota_used(user_id)
     if used_before is None or used_after is None:
         why = "远端网关不读本机 genzltd" if not local_gateway() else "读不到 genzltd.quota_records"
         print(f"skip quota row ({why})")

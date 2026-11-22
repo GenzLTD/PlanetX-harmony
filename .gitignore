@@ -21,3 +21,4 @@ design_output/
 /layout*.json
 # 签名配置含本机口令与证书绝对路径，只保留脱敏模板
 build-profile.json5
+__pycache__/
