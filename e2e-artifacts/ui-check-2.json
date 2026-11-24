@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a4411563-e093-44aa-8dd9-f419b155e540",
+    "createdAt": "2026-11-20T12:45:49.331Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/screen-check2.jpeg",
+      "sha256": "d233b9d738182540d920725e0041451e93cd8a56d9ee1ed02751920dd0c4f109"
+    },
+    "requirements": {
+      "text": "精确描述这个手机界面：页面名称/标题？是隐私同意弹窗、登录页、个人中心「我的」页、还是其他？列出所有可见文本（包括邮箱、按钮文字、菜单项、勾选框状态）。",
+      "sha256": "7c92814235c3a08e76c5543d21eb32086d34fe751d659a01c875586002387bf5"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "欢迎使用 PlanetX",
+        "visual_evidence": "页面顶部的大号加粗标题文本",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示页面主标题，通常设置较大的字体大小和加粗样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "运营主体及备案信息文本块",
+        "visual_evidence": "标题下方显示的灰色小字，包含公司名称、邮箱、ICP备案号和地址",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示静态的说明性文本信息，通常设置较小的字号和灰色字体颜色。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "隐私政策详情卡片",
+        "visual_evidence": "包含运营主体、联系方式、ICP备案号、注册地址及保存期限的浅灰色背景区域",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "作为容器垂直排列多条文本信息，并配合 backgroundColor 属性实现卡片背景效果。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.7,
+            "reason": "如果内部文本内容超出固定高度区域，可能需要滚动容器来展示完整内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "我已阅读并同意隐私政策",
+        "visual_evidence": "带有方形勾选框的选项，文字位于右侧",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，用于用户确认同意条款，支持选中/未选中状态切换。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "我已年满14周岁",
+        "visual_evidence": "位于上一选项下方的带有方形勾选框的选项",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "用于年龄确认的复选框组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "阅读完整隐私政策",
+        "visual_evidence": "蓝色的可点击文本链接",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "通过设置 fontColor 为蓝色并添加 onClick 事件模拟超链接行为。"
+          },
+          {
+            "name": "Hyperlink",
+            "confidence": 0.8,
+            "reason": "ArkUI 提供的专门用于跳转链接的组件，样式和行为更符合语义。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "同意并继续",
+        "visual_evidence": "底部蓝色的圆角矩形大按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.98,
+            "reason": "主要操作按钮，通常使用 Button 组件并设置 type 为 Capsule 或自定义 backgroundColor 和 borderRadius。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "不同意",
+        "visual_evidence": "位于主按钮下方的灰色文本按钮",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "次要操作按钮，通常使用 Text 类型的 Button 或普通 Text 组件添加点击事件。"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "不同意并退出，应用不会收集你的任何信息",
+        "visual_evidence": "页面最底部的灰色提示文本",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示辅助说明或警告信息的文本组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-10",
+        "name": "等待隐私协议确认",
+        "visual_evidence": "弹窗下方灰色背景上的提示文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示状态提示的文本组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "这是一个典型的隐私政策同意弹窗（Privacy Policy Consent Dialog），通常作为 App 启动后的首个界面。",
+      "界面布局采用垂直线性布局（Column），内容居中对齐。",
+      "视觉层级分明，通过字体大小、颜色深浅（黑/灰/蓝）区分标题、正文、链接和按钮。"
+    ],
+    "uncertainties": []
+  }
+}

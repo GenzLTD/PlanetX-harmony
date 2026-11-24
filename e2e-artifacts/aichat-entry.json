@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "820d4d9e-f94c-49b5-ba4e-2c05e1e211ca",
+    "createdAt": "2026-11-20T12:57:23.799Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/aichat-entry.jpeg",
+      "sha256": "a01d1a230d15300b1f90df729ed2753bcae0a940e7beb6468980596cc7735447"
+    },
+    "requirements": {
+      "text": "手机截图：点击了底部「问答」tab。当前是什么页面？若是 AI 聊天页（AiChatPage）请列出：标题、已有消息气泡、底部输入框与发送按钮。若是其他页面（如引导说明页/consent 授权说明）请列出全部文本与按钮。若页面空白或异常请说明。",
+      "sha256": "4a30982986335ed4641cf1d2d8d84d1e1e4d8e4cb76ec8f7dff1b1bf73771202"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "返回按钮",
+        "visual_evidence": "左上角显示紫色箭头图标及文字“返回”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "标准的导航返回交互控件，通常由按钮组件实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "页面标题",
+        "visual_evidence": "顶部导航栏中央显示黑色粗体文字“问答”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示页面标题的文本组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "内容区域",
+        "visual_evidence": "屏幕中间占据大部分面积的空白灰色区域",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.8,
+            "reason": "作为页面主体内容的容器，当前为空状态。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "输入框",
+        "visual_evidence": "底部显示带有占位符文本“输入你的问题...”的圆角矩形框",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "典型的单行文本输入组件，用于用户输入内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "发送按钮",
+        "visual_evidence": "输入框右侧显示紫色圆角矩形，内含白色文字“发送”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于触发发送操作的按钮组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "底部导航栏",
+        "visual_evidence": "屏幕最底部横向排列的四个选项：“母舰”、“问答”、“星途”、“我的”",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.9,
+            "reason": "标准的底部标签页导航结构，用于切换不同页面。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前页面为“问答”功能页，处于空状态（无历史消息），底部包含输入框和发送按钮，符合 AI 聊天页的初始状态特征。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "4dbc824c-09fc-40b9-bfca-0d2d5354670a",
+    "createdAt": "2026-11-20T12:50:18.060Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/gate-stepC-after.jpeg",
+      "sha256": "ac199b00221f5b39d9ebdcaccf341a20153b97c3557472d540593910a541775c"
+    },
+    "requirements": {
+      "text": "手机截图分析：隐私门已通过（双勾选后点了同意并继续）。当前显示的是哪个页面？是登录页（PlanetX 登录，含邮箱/密码/登录按钮或华为账号登录）、身份引导页（三选一：探索者/舰长/漫游者）、母舰主页、还是其他？列出所有可见文本、按钮、输入框。",
+      "sha256": "c63e49a0617221bae9a1fae2c37da03444c1afd3b2aab72c4d1abea8f9ae5e53"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "返回按钮",
+        "visual_evidence": "左上角显示蓝色箭头图标及文本“返回”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "用于导航返回上一级页面，通常由图标和文本组成"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "标题文本",
+        "visual_evidence": "页面顶部显示大号加粗文本“欢迎回来”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 1,
+            "reason": "标准的文本展示组件，用于显示页面标题"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "副标题/说明文本",
+        "visual_evidence": "标题下方显示灰色小字“登录后同步人格与星途数据”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 1,
+            "reason": "用于展示辅助说明信息的文本组件"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "邮箱输入框",
+        "visual_evidence": "显示占位符文本“邮箱地址”的圆角矩形输入区域",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 1,
+            "reason": "用于用户输入邮箱地址的文本输入组件"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "密码输入框",
+        "visual_evidence": "显示占位符文本“密码（至少8位）”及右侧眼睛图标的输入区域",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 1,
+            "reason": "用于输入密码的文本组件，通常配合type属性设置为password"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "右侧的眼睛图标通常是一个Image组件，用于切换密码可见性"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "登录按钮",
+        "visual_evidence": "蓝色圆角矩形按钮，中间显示白色文本“登录”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 1,
+            "reason": "主要操作按钮，用于提交登录表单"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "注册引导文本",
+        "visual_evidence": "显示“还没有账号？注册”，其中“注册”为蓝色高亮",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "包含普通文本和可点击链接的文本组合，可能使用Span或Text组件"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "分隔线/或",
+        "visual_evidence": "中间显示一条横线，中间夹着“或”字",
+        "component_candidates": [
+          {
+            "name": "Divider",
+            "confidence": 0.8,
+            "reason": "用于视觉分隔不同登录方式的线条组件"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.8,
+            "reason": "中间的“或”字为文本组件"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "华为账号登录按钮",
+        "visual_evidence": "红色圆角矩形按钮，中间显示白色文本“华为账号登录”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 1,
+            "reason": "第三方登录入口按钮，样式区别于主登录按钮"
+          }
+        ]
+      },
+      {
+        "id": "component-10",
+        "name": "底部协议文本",
+        "visual_evidence": "底部显示“登录即表示你同意 PlanetX 服务条款 和 隐私政策”，其中条款和政策为蓝色",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 1,
+            "reason": "包含普通文本和超链接样式的富文本展示"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "这是一个典型的移动端登录页面（Login Page）。",
+      "页面布局采用垂直排列（Column），包含标题、表单输入区、主操作按钮、辅助操作（注册）、第三方登录入口及底部法律声明。",
+      "视觉风格简洁，使用蓝色作为主色调，红色作为第三方登录强调色。"
+    ],
+    "uncertainties": []
+  }
+}

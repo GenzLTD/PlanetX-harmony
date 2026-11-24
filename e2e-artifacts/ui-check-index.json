@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "2872cb65-6e9f-4ce0-a2b1-0cad11da93ba",
+    "createdAt": "2026-11-20T12:43:21.108Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/screen-check.jpeg",
+      "sha256": "4aaacf2491899ab983748b7f3ff3aa8282534cbaa982a5961c3a6b3b9c11002b"
+    },
+    "requirements": {
+      "text": "判断当前鸿蒙应用界面处于哪个页面：隐私同意门（含运营主体/勾选框/同意按钮）？个人中心「我的」页面？登录页？母舰主页？若可见邮箱/账号请列出，可见标题请列出，可见按钮/菜单项请列出。",
+      "sha256": "173fd39b99677e03ca9fbdc77ac1cd7c750aa95ce95e9e99981c09b80c1cd0f4"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "欢迎标题",
+        "visual_evidence": "顶部显示大号加粗文字“欢迎使用 PlanetX”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示页面主标题，通常设置较大的字体大小和加粗样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "运营主体及备案信息",
+        "visual_evidence": "标题下方显示运营主体名称、邮箱、ICP备案号及注册地址等灰色小字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示辅助性的文本信息，通常字体较小且颜色较浅。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "隐私政策详情卡片",
+        "visual_evidence": "中间包含运营主体、联系方式、保存期限等详细信息的灰色背景区域",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.85,
+            "reason": "用于垂直排列多行文本信息，配合背景色和圆角样式形成卡片效果。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.7,
+            "reason": "如果内部文本内容超出显示区域，可能需要滚动容器支持。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "隐私政策勾选框",
+        "visual_evidence": "“我已阅读并同意隐私政策”和“我已年满14周岁”左侧的方形空框",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，用于用户确认同意条款或声明。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "隐私政策链接",
+        "visual_evidence": "蓝色的“阅读完整隐私政策”文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "带有点击事件的文本组件，通常通过颜色区分作为超链接。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "同意按钮",
+        "visual_evidence": "底部蓝色的圆角矩形按钮，文字为“同意并继续”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "主要操作按钮，具有明显的背景色和圆角样式，用于提交同意操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "不同意按钮",
+        "visual_evidence": "蓝色按钮下方的灰色文字“不同意”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "次要操作按钮，通常采用幽灵按钮（Ghost Button）或纯文本样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "底部提示文本",
+        "visual_evidence": "最下方的灰色文字“不同意并退出，应用不会收集你的任何信息”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示免责声明或补充说明的文本。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面为典型的隐私同意弹窗（Privacy Consent Dialog），包含运营主体公示、协议勾选、年龄确认及同意/拒绝操作。",
+      "布局采用垂直堆叠方式，信息层级分明，从上至下依次为标题、详情、勾选区、操作区。"
+    ],
+    "uncertainties": []
+  }
+}

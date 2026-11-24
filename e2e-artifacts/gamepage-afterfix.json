@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "3db56709-5f6f-4d8e-900b-2089e5484a75",
+    "createdAt": "2026-11-20T12:56:09.007Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/gamepage-afterfix.jpeg",
+      "sha256": "552f95a950784b52b556fd2730c81bae9e62dde889c9b47dcd454c8f5c2a234c"
+    },
+    "requirements": {
+      "text": "手机截图：PlanetX 鸿蒙应用母舰主页（GamePage）。请详细列出：1) 顶部用户信息（身份标签/等级/XP）；2) 画像卡片区域内容（🪐空状态+开始测评按钮？还是已有personality类型？）；3) 所有功能入口卡片的标题文字（如AI对话/星际匹配/简历/JD/六域叙事/星舰等）；4) 底部Tab栏有哪几个tab；5) 是否有崩溃或异常白屏。",
+      "sha256": "1088b3c6562e1f8a563ba82a9eb5b79e8f33d314de9216e25b94900d5317e0e2"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "页面标题与副标题",
+        "visual_evidence": "顶部显示大号加粗文字“母舰”及下方灰色小字“你的星际档案与冒险”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示页面标题和描述性文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "空状态卡片 (Empty State Card)",
+        "visual_evidence": "包含星球图标、标题“还未觉醒你的星际人格”、描述文本及蓝色大按钮“开始星际人格测评”的白色圆角卡片。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "作为容器垂直排列图标、文本和按钮。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "蓝色的“开始星际人格测评”是一个典型的按钮组件。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "顶部的星球图标。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "功能列表项 (Function List Items)",
+        "visual_evidence": "一系列白色圆角卡片，包含图标、标题（如“六域之门”、“星际档案”）、副标题及右侧箭头。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "这些项通常位于列表容器中。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.85,
+            "reason": "内部布局为水平排列（图标-文本-箭头）。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "左侧的门、证件、蜘蛛网等图标。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "底部导航栏 (TabBar)",
+        "visual_evidence": "屏幕底部包含四个选项卡：“母舰”（高亮）、“问答”、“星途”、“我的”。",
+        "component_candidates": [
+          {
+            "name": "Tabs",
+            "confidence": 0.95,
+            "reason": "ArkUI 中用于实现底部导航切换的标准组件。"
+          },
+          {
+            "name": "TabContent",
+            "confidence": 0.9,
+            "reason": "对应每个具体的 Tab 页面内容。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面整体采用垂直滚动布局，背景为浅灰色。",
+      "功能入口卡片采用统一的白色圆角矩形样式，带有阴影或边框区分。",
+      "当前处于“母舰”Tab 页面，无崩溃或白屏现象。"
+    ],
+    "uncertainties": []
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a825af6a-b379-4038-8b0a-9e55c3ec6ab3",
+    "createdAt": "2026-11-20T12:51:50.387Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/login-filled.jpeg",
+      "sha256": "1f59a4d9e8a90cee0eb78060e39a71e0e35cb96394794c8f62c6a79ccb09cbee"
+    },
+    "requirements": {
+      "text": "手机截图：刚在登录页输入邮箱密码并点击了「登录」按钮。请描述当前状态：1) 是否还在登录页？邮箱输入框显示的内容？2) 是否有成功/失败的 toast 或提示文字？3) 是否已进入身份引导页（探索者/舰长/漫游者三选一）或母舰主页？列出可见文本与按钮。",
+      "sha256": "68791d7bad96177571cb759d69c604ca70b76bd206bdbf6791c163ea08b5cd7b"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "Logo 与标语",
+        "visual_evidence": "顶部显示 'PlanetX' 品牌标识及 '找寻你的 T 空间' 标语",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "用于垂直排列 Logo 图片和 Text 文本，实现居中对齐的头部布局。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "引导文案",
+        "visual_evidence": "显示 '这里不是投简历的地方...' 等灰色说明文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示多行说明性文本，支持设置字体颜色、大小和行间距。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "页面标题",
+        "visual_evidence": "醒目的黑色大字 '你正在寻找什么？'",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "作为页面主要标题，通常使用加粗、大字号的 Text 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "身份选择卡片列表",
+        "visual_evidence": "包含 '星际探索者'、'舰队舰长'、'星际漫游者' 三个垂直排列的卡片区域",
+        "component_candidates": [
+          {
+            "name": "List",
+            "confidence": 0.9,
+            "reason": "用于展示可滚动的垂直列表项，每个卡片作为一个 ListItem。"
+          },
+          {
+            "name": "Column",
+            "confidence": 0.8,
+            "reason": "如果列表不可滚动或项数较少，也可使用 Column 容器垂直堆叠卡片。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "身份卡片 (星际探索者)",
+        "visual_evidence": "包含火箭图标、标题 '星际探索者'、描述文本及 '最多人选择' 标签",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "作为 List 容器中的独立项，承载卡片内容。"
+          },
+          {
+            "name": "Card",
+            "confidence": 0.85,
+            "reason": "卡片具有圆角和白色背景，符合 Card 组件的视觉特征，用于包裹内部内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "身份卡片 (舰队舰长)",
+        "visual_evidence": "包含舰长图标、标题 '舰队舰长'、描述文本及 '组队模式' 标签",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "列表中的独立项。"
+          },
+          {
+            "name": "Card",
+            "confidence": 0.85,
+            "reason": "视觉样式与其他卡片一致，使用 Card 组件包裹。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "身份卡片 (星际漫游者)",
+        "visual_evidence": "包含星空图标、标题 '星际漫游者' 及描述文本",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "列表中的独立项。"
+          },
+          {
+            "name": "Card",
+            "confidence": 0.85,
+            "reason": "视觉样式与其他卡片一致，使用 Card 组件包裹。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "标签 (最多人选择/组队模式)",
+        "visual_evidence": "卡片左下角的浅蓝色圆角矩形背景及蓝色文字",
+        "component_candidates": [
+          {
+            "name": "Badge",
+            "confidence": 0.8,
+            "reason": "用于展示状态或属性标签，支持自定义背景色和文本样式。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.7,
+            "reason": "也可通过 Text 组件配合背景色和圆角样式实现类似效果。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面处于身份引导/选择阶段，用户需从三个选项中做出选择。",
+      "界面采用卡片式设计，视觉层级清晰，重点突出选项内容。",
+      "整体布局为垂直滚动结构，适配移动端屏幕。"
+    ],
+    "uncertainties": []
+  }
+}

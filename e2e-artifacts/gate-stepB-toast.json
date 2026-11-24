@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "214c62c3-7ef8-4965-b7c7-672f18afee4d",
+    "createdAt": "2026-11-20T12:48:07.732Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/gate-stepB-toast.jpeg",
+      "sha256": "33dc0ae1a4b2c72ef3c30cac8de43b160d90afeabff1ef8e3f23e018ddba7b9c"
+    },
+    "requirements": {
+      "text": "手机截图分析：1) 是否有 toast 提示？完整读出文字。2) 「我已阅读并同意隐私政策」勾选框现在是勾选还是未勾选？「我已年满14周岁」呢？3) 页面是否仍在隐私同意门？",
+      "sha256": "9a1611cd813106df7f7aa47a0f75b40a2977b9ad5dcffe9e12157bb575ac4e64"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "欢迎标题",
+        "visual_evidence": "页面顶部显示大号加粗文字“欢迎使用 PlanetX”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示静态标题文本，通常配合 fontWeight 和 fontSize 属性设置样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "运营主体信息文本",
+        "visual_evidence": "标题下方显示灰色的公司名称、邮箱、ICP备案号及地址信息",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示多行说明性文本，通常设置较小的字体颜色和字号。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "隐私政策详情卡片",
+        "visual_evidence": "包含运营主体、联系方式、ICP备案号、注册地址及保存期限的灰色背景区域",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.85,
+            "reason": "作为容器垂直排列多条文本信息，并设置背景色和圆角。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.7,
+            "reason": "如果内部文本内容超出可视区域，可能需要滚动容器。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "隐私政策勾选框",
+        "visual_evidence": "显示文字“我已阅读并同意隐私政策”，左侧有一个未勾选的方形框",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，用于用户确认同意条款，当前状态为未选中。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "年龄确认勾选框",
+        "visual_evidence": "显示文字“我已年满14周岁”，左侧有一个未勾选的方形框",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，用于用户确认年龄条件，当前状态为未选中。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "隐私政策链接",
+        "visual_evidence": "蓝色的可点击文字“阅读完整隐私政策”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "通过设置 fontColor 为蓝色模拟链接样式，通常包裹在 GestureDetector 或 Button 中处理点击。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "同意并继续按钮",
+        "visual_evidence": "底部蓝色的圆角矩形按钮，文字为“同意并继续”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "主要操作按钮，具有明显的背景色和圆角样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "不同意按钮",
+        "visual_evidence": "蓝色按钮下方的灰色文字“不同意”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "次要操作按钮，通常使用 type: ButtonType.Capsule 或无背景样式，文字颜色较淡。"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "不同意提示文本",
+        "visual_evidence": "页面最底部的灰色小字“不同意并退出，应用不会收集你的任何信息”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示辅助说明或免责声明文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-10",
+        "name": "底部状态提示",
+        "visual_evidence": "屏幕最下方显示的“等待隐私协议确认”文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.85,
+            "reason": "用于显示当前页面的状态或加载提示。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面处于隐私政策同意流程（Privacy Consent Gate），用户必须勾选两个选项并点击同意才能继续。",
+      "当前两个 Checkbox 均处于未勾选状态。",
+      "界面布局为典型的模态弹窗或全屏覆盖页，背景有遮罩层。"
+    ],
+    "uncertainties": []
+  }
+}

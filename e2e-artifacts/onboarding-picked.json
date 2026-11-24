@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "1e751fb1-c61b-46bf-bc4a-e18a0b75dbf7",
+    "createdAt": "2026-11-20T12:52:41.325Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/onboarding-picked.jpeg",
+      "sha256": "b68d43fd8c9661ab55b04e04b433d6159c9d51024f72a157170331be03394851"
+    },
+    "requirements": {
+      "text": "手机截图：刚在身份引导页点击了「星际探索者」卡片。当前页面是什么？如果是确认弹窗/对话框请列出按钮；如果已进入母舰主页（GamePage，含功能入口卡片如AI对话/简历/JD匹配/六域叙事/星舰等）请列出所有可见入口和文本；如果仍是引导页请说明。",
+      "sha256": "650aa0992018b9edb7eb8a4a6ece90a4188fa7bbb2d98af29fe351b53022451a"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "应用图标 (PlanetX)",
+        "visual_evidence": "屏幕左上角显示一个带有蓝色星球图案的图标，下方标注有 'PX' 和 'PlanetX' 文字。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "在 ArkUI 中，GridItem 通常用于网格布局中的单个项目，非常适合展示应用图标及其标签。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本身是一个图像资源，可以使用 Image 组件加载显示。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "应用图标 (电话)",
+        "visual_evidence": "屏幕底部 Dock 栏左侧有一个绿色的电话听筒图标。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "作为 Dock 栏中的一个固定应用入口，结构上类似于网格项。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本质为图像资源。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "应用图标 (浏览器/网络)",
+        "visual_evidence": "屏幕底部 Dock 栏右侧有一个蓝色的球体网络状图标。",
+        "component_candidates": [
+          {
+            "name": "GridItem",
+            "confidence": 0.9,
+            "reason": "作为 Dock 栏中的一个固定应用入口，结构上类似于网格项。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.8,
+            "reason": "图标本质为图像资源。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "状态栏时间",
+        "visual_evidence": "屏幕左上角显示 '08:52'。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "时间显示为纯文本内容，Text 组件是最直接的选择。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "状态栏电池/信号图标",
+        "visual_evidence": "屏幕右上角显示电池电量 '100' 及信号强度图标。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "状态栏图标通常作为系统资源图片加载。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.8,
+            "reason": "电池百分比数字部分可以使用 Text 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "页面指示器 (Page Indicator)",
+        "visual_evidence": "屏幕底部中央有三个小圆点，表示当前处于多页桌面的某一页。",
+        "component_candidates": [
+          {
+            "name": "Indicator",
+            "confidence": 0.95,
+            "reason": "ArkUI 提供了 Indicator 组件专门用于显示分页指示器（如轮播图或桌面分页）。"
+          },
+          {
+            "name": "Row",
+            "confidence": 0.7,
+            "reason": "可以通过 Row 布局手动排列多个小圆点（Image 或 Circle）来模拟指示器效果。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "当前截图显示的是手机操作系统的主屏幕（Home Screen），并非应用内的引导页、确认弹窗或母舰主页。",
+      "未检测到任何应用内 UI 元素（如卡片、按钮、导航栏），因此无法判断用户是否点击了「星际探索者」或进入了特定页面。"
+    ],
+    "uncertainties": [
+      "无法确定截图中的 'PlanetX' 应用是否即为用户所指的包含「星际探索者」卡片的应用，因为当前处于系统桌面层级，无法获取应用内部状态。",
+      "无法确认用户之前的操作（点击卡片）是否导致了页面跳转，因为截图未展示应用内部界面。"
+    ]
+  }
+}

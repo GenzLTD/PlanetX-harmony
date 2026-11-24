@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "d51327b7-7347-41e4-9ab1-b6e6ce52b970",
+    "createdAt": "2026-11-20T12:49:31.224Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/gate-stepB2-toast.jpeg",
+      "sha256": "a1ca77debc28c22d25b3c806a836f4d45166d52d51e9876d0a512de9b4dd5786"
+    },
+    "requirements": {
+      "text": "手机截图分析，请仔细看：1) 屏幕上是否有 toast 气泡提示（通常在屏幕下部中央的深色或白色圆角小条）？完整读出 toast 文字。2) 第一个勾选框（我已阅读并同意隐私政策）左侧方框内是否有 ✓ 对勾？3) 第二个勾选框（我已年满14周岁）左侧方框内是否有 ✓？",
+      "sha256": "bef86446101064f464eba70f58cff216f513eeb271a60224eab85e45f5a3378d"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "欢迎标题",
+        "visual_evidence": "屏幕顶部显示大号加粗文字“欢迎使用 PlanetX”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示静态标题文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "隐私政策文本区域",
+        "visual_evidence": "包含运营主体、联系方式、ICP备案号等详细信息的灰色背景文本块。",
+        "component_candidates": [
+          {
+            "name": "Scroll",
+            "confidence": 0.8,
+            "reason": "文本内容较多，通常包裹在可滚动容器中。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于展示具体的条款内容。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "已勾选的复选框",
+        "visual_evidence": "左侧方框内有蓝色背景和白色对勾，右侧文字为“我已阅读并同意隐私政策”。",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，处于选中状态。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "未勾选的复选框",
+        "visual_evidence": "左侧方框为空心，右侧文字为“我已年满14周岁”。",
+        "component_candidates": [
+          {
+            "name": "Checkbox",
+            "confidence": 0.95,
+            "reason": "标准的复选框组件，处于未选中状态。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "蓝色主按钮",
+        "visual_evidence": "底部宽大的蓝色圆角矩形按钮，文字为“同意并继续”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "典型的行动号召按钮样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "灰色次级按钮",
+        "visual_evidence": "蓝色按钮下方的灰色文字“不同意”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "作为次要操作入口，通常实现为无边框或文字按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "底部提示气泡",
+        "visual_evidence": "屏幕最下方出现的白色圆角矩形气泡，文字为“未满14周岁暂不提供服务”。",
+        "component_candidates": [
+          {
+            "name": "Toast",
+            "confidence": 0.9,
+            "reason": "符合 Toast 消息提示的视觉特征（位置、形状、临时性）。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "这是一个典型的隐私政策同意弹窗界面。",
+      "界面包含两个复选框，第一个已勾选，第二个未勾选。",
+      "底部出现了一个 Toast 提示，表明用户可能因为未满足年龄条件而触发了提示。"
+    ],
+    "uncertainties": []
+  }
+}
