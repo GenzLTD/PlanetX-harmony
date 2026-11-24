@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a1cd326c-8f6a-4671-9143-4998105f8fc2",
+    "createdAt": "2026-11-24T13:49:14.149Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/e2e-r2/r2-hm-32-local-save-toast.jpeg",
+      "sha256": "eb4824d91d8894ef14e4441d4b4dcf8f491a131a697546e80620d6fc64acb4b3"
+    },
+    "requirements": {
+      "text": "这是鸿蒙应用截图。屏幕上是否有 toast/气泡提示？请逐字转写其完整文字。页面主体显示什么？",
+      "sha256": "4f98fb16a33f6986dab8b2162950724e108104d34b6f03d9456012d027fd8fcc"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "页面标题",
+        "visual_evidence": "屏幕顶部左侧显示大号加粗文字“星际档案”，下方有副标题“你的成长，第一观众是你自己”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示页面主标题和副标题文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "标签选择网格",
+        "visual_evidence": "页面主体区域包含大量圆角矩形按钮，如“心理学”、“AI”、“区块链”等，排列成网格状。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.9,
+            "reason": "用于展示多行多列的标签列表布局。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "每个标签（如“心理学”）都是一个可点击的交互元素，通常使用Button组件实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "主要操作按钮",
+        "visual_evidence": "标签列表下方有一个宽大的橙色圆角按钮，文字为“保存这一版的我”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "这是一个典型的CTA（Call to Action）按钮，用于提交或保存当前选择。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "成长记录区域",
+        "visual_evidence": "页面底部显示标题“成长记录”，副标题“时间线上的每一步”，以及空状态提示“还没有记录，从「记一笔」开始”。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.85,
+            "reason": "用于垂直排列标题、副标题和空状态提示文本。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "用于显示“成长记录”标题和空状态描述文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "记一笔按钮",
+        "visual_evidence": "“成长记录”标题右侧有一个橙色文字按钮“记一笔”。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "这是一个文本型按钮，用于触发记录操作。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面整体采用垂直滚动布局，顶部为导航栏，中间为标签选择区，底部为功能入口区。",
+      "未检测到 Toast 或气泡提示。"
+    ],
+    "uncertainties": []
+  }
+}

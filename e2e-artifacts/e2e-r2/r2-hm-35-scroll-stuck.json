@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "06f3d113-1718-45f6-a4d4-cdb5de599b25",
+    "createdAt": "2026-11-24T13:51:41.779Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/e2e-r2/r2-hm-35-scroll-stuck.jpeg",
+      "sha256": "2a9f06b4ef2c33b72e1dfc4c8b3a4ed39121ea73fef2bfefcd607ca50b5d1f17"
+    },
+    "requirements": {
+      "text": "这是鸿蒙应用「星际档案」页面截图。请回答：1) 底部是否有软键盘/输入法浮窗？2) 页面是否显示「保存这一版的我」按钮或「成长记录」区？3) 页面内容当前显示哪个区域？",
+      "sha256": "fc55778666192569addf5bc60126dfddbf284512343022d9e4d2bb65103b625f"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "页面标题栏",
+        "visual_evidence": "顶部显示「星际档案」大标题，左侧有返回箭头图标，下方有副标题「你的成长，第一观众是你自己」。",
+        "component_candidates": [
+          {
+            "name": "TitleBar",
+            "confidence": 0.95,
+            "reason": "标准的页面顶部导航结构，包含标题和返回按钮。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "标签选择网格",
+        "visual_evidence": "页面主体区域排列着大量圆角矩形标签，如「心理学」、「AI」、「区块链」、「UX设计」等，呈网格状分布。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.9,
+            "reason": "用于展示多行多列的标签集合。"
+          },
+          {
+            "name": "Flex",
+            "confidence": 0.85,
+            "reason": "用于实现标签的自动换行和弹性布局。"
+          },
+          {
+            "name": "Tag",
+            "confidence": 0.9,
+            "reason": "每个独立的标签项（如「开源」、「社区运营」）符合 Tag 组件的视觉特征。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "主要操作按钮",
+        "visual_evidence": "标签列表下方有一个醒目的橙色圆角矩形按钮，文字为「保存这一版的我」。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "典型的按钮样式，用于触发表单提交或保存操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "成长记录区域",
+        "visual_evidence": "页面底部显示「成长记录」标题，右侧有「记一笔」按钮，下方展示了一条包含日期「2026-11-24」和标题「身份重构」的记录卡片。",
+        "component_candidates": [
+          {
+            "name": "List",
+            "confidence": 0.9,
+            "reason": "用于展示垂直排列的记录列表。"
+          },
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "单条记录（如「身份重构」卡片）作为列表项。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示标题、日期和描述文本。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面未显示软键盘或输入法浮窗。",
+      "页面明确显示了「保存这一版的我」按钮和「成长记录」区域。",
+      "当前页面主要展示标签选择区和成长记录列表区。"
+    ],
+    "uncertainties": []
+  }
+}

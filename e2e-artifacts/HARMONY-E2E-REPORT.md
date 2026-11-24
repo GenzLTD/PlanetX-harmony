@@ -237,6 +237,44 @@ POST /v1/timeline/events {"event_kind":"identity_snapshot",...}  → 400
 
 页面层全 PASS；两条已知后端遗留（快照 400、resume 405）与 mp 同象复核确认；诗签新格式（焦点②）hm 侧整改确认到位；新增 TrustGraphPage 双悬空待修；零污染纪律全程保持（写操作仅快照按钮且被服务端 400 拒绝）。
 
+## 2026-11-24 本机网关对齐轮（鸿蒙指向本地全栈 3333，对照 mp/iOS 本地轮）
+
+证据 r2-hm-28 ~ r2-hm-39。背景：iOS（beta_admin 本地账）与 mp（新账号 …0003）已先后打到本机网关 3333，mp 结论「两条生产 FAIL 根因为部署版本差，dev 栈两处全通」。
+
+### 验收两端结论（鸿蒙侧核实）
+
+- **结论成立，但有一处重要修正**：两处修复（identity_snapshot 收编 + resume/templates）在本地栈是 `looma-zervi-dev` **工作树未提交改动**（`timeline_routes.py` / `timeline/constants.py` / `resume_routes.py` 等 6 文件 +127 行，含 EVENT_KIND_MANUAL 白名单加 identity_snapshot、allow_duplicate、GET /v1/timeline/events 路由、静态模板目录）——验收时点**尚未进入任何已提交树**。「dev 树已含」的说法不准确：生产自愈前提是这批改动先提交 → 合并 → 部署。（后记：同日已提交 `ec1e658` 推至 main，见「遗留/建议」第 1 条。）
+- resume/templates 本地 **200**（curl 预验，对照生产 405）✓
+- iOS/mp/hm 本地轮各自独立本地账号，互不影响
+
+### 鸿蒙对齐执行与核心命题
+
+翻转 `USE_LOCAL_GATEWAY=true`（编译期开关，与 mp 同款纪律：本机临时改、收工复位）→ build 绿 → 装模拟器。设置页实证 API 源 `http://192.168.3.96:3333`、联调开关开（r2-hm-28）。注册全新本地账号 `hm-gw-e2e@looma.test`（冷启动 timeline=0）App 内登录（r2-hm-29）。
+
+快照收编闭环（**三端最全链路**）：
+
+| 步骤 | 结果 | 证据 |
+|---|---|---|
+| 档案页宣言输入 probe 文本 | ✅ | r2-hm-31 |
+| 保存这一版的我 | **201 收编**（对照生产 400 manual-only 拒绝） | r2-hm-32 |
+| 本地 timeline | **0→1**，事件「身份重构」摘要=宣言（curl 定谳） | r2-hm-33 |
+| UI 成长记录 | 渲染「身份重构」记录卡 2026-11-24 | r2-hm-34 |
+| 重进档案页回填 | **宣言自动回填**（TextArea=probe 文本） | r2-hm-36 |
+
+「写入→落库→UI 渲染→回填」全通——与 mp 本地轮同结论（其 count=2），hm 第三端独立确认；**identity_snapshot 修复在真实前端路径上有效**。
+
+### 复位（对齐轮收工）
+
+- config 复位 `USE_LOCAL_GATEWAY=false`（工作树零 diff）→ build 绿 → 重装
+- 设置页实证 API 源回 `https://api.szbolent.com`（r2-hm-38）
+- cloudtest 生产会话重登复原（母舰星云艺术家/Lv.1·10XP，r2-hm-39）
+- 生产账本未受扰：timeline count 仍 22 ✓
+
+### 遗留/建议
+
+1. **looma 修复已入库，待部署**：三处契约修复（identity_snapshot 进手写白名单、GET /v1/timeline/events 列表别名、GET /v1/resume/templates 单独注册）已提交 `ec1e658` 推至 GenzLTD/looma-zervi main（2026-11-24，仅契约修复，环境备份与未跟踪设计文档未含）。现网 api.szbolent.com 仍跑 5c273f8——**待 ec1e658 发到 106 后，生产快照 400 与 resume 405 自愈**，三端前端零改动。iOS 仓未推（剩余为未启用 scheme 地址、.hvigor/ 与双轨探测脚本，无阻塞）。
+2. 测试工具备注：本轮 dumpLayout 两次返回陈旧缓存布局（与实际屏幕不符），以截图为准定性
+
 ## 与小程序端对盘建议
 
 1. 母舰空状态（新用户无 personality）的渲染路径鸿蒙已修复，小程序端建议核对同场景（profile.personality_type 为 null/空时的画像卡）
