@@ -186,6 +186,57 @@ POST /v1/timeline/events {"event_kind":"identity_snapshot",...}  → 400
 - **iOS 措辞违规待改**：底栏仍写「求职」、母舰身份行「星际探索者 · 求职模式」，违反全站禁「求职」统一「星途」纪律
 - 本轮三端零写操作（无重选身份/上传/退舰队/登出），账本未被动过；写路径留单独一轮、只让一端做
 
+## 2026-11-24 复测轮（对照小程序端同日复测报告，cloudtest 同账只读）
+
+证据目录 `e2e-artifacts/e2e-r2/`（r2-hm-01 ~ r2-hm-27，截图 + dump 佐证）。对照基准：小程序端复测轮报告（PASS 21 / FAIL 2 / SKIP 5）。
+
+### 基线
+
+- arkts_check 全仓严格扫描 207 条存量债（几乎全部位于 shared-core-mirror/ 非编译镜像目录及 shared-core/api/ApiClient.ets 严格模式条目，非本轮回归）；auto-fix 触碰的 3 个镜像文件已还原；**devecocli build 绿**（构建门通过）
+- API 探针（生产实测）：health 200 `commit=5c273f894a1e`（与对拍轮一致，未变）；login 200（token 在 `access_token` 字段）；GET /v1/timeline **count=22**，与 mp 报告 22 同读数；referral my-codes 11 枚、首枚 `68D9AA53`（与 mp 诗签同码，同账确认）；game/profile level=1 / xp=10 / explorer / 星云艺术家
+- 设置页实证：API 源 `https://api.szbolent.com`、USE_LOCAL_GATEWAY=false（r2-hm-03 前置截图）
+
+### Tier1 页面层（全载）
+
+| 页面 | 结果 | 证据 |
+|---|---|---|
+| 合伙人职位（免费档 403 降级） | PASS「发布、修改和下架需要支持者版。本版本暂未开放付费」 | r2-hm-01 |
+| 我的页（邮箱/免费版/3 简历/30 问答/0 报告） | PASS | r2-hm-02 |
+| 升级会员（付费暂未开放） | PASS | r2-hm-03 |
+| 隐私政策 + 授权管理 | PASS **7 scope 全真数据**：求职核心处理/AI 问答已授权可撤回；企业风险查询/匹配报告分享/对话记忆/分享人格/MBTI 未授权 | r2-hm-04/05 |
+| 母舰（星云艺术家/Lv.1·10XP/信号传播 0/六域之门入口） | PASS | r2-hm-06 |
+| 画像结果页（星云艺术家/创造力+感染力/复制分享文案） | PASS | r2-hm-07 |
+| 星域匹配 MatchPage（我的人格：星云艺术家·舰队 2 人） | PASS | r2-hm-08 |
+| 舰队页（Fleet106/2 名成员·你是舰长/邀请码 6B93DB16） | PASS **复制按钮 toast「邀请码 6B93DB16 已复制」实证**（对应 mp「星舰复制邀请码」） | r2-hm-09/10 |
+| 星际档案（宣言/标签库/回顾记录） | PASS 标签库价值观 52（含类型定义）+兴趣 50，与 mp「50+50」量级对应 | r2-hm-11~14 |
+| 星途（5 职位/职位详情/我的简历 3 份） | PASS | r2-hm-24~26 |
+| 问答 tab（AI 助手） | PASS 欢迎语+发送框正常载入 | r2-hm-27 |
+
+### Tier2 深流
+
+- **快照保存（对应 mp FAIL 项）**：档案页宣言填入 →「保存这一版的我」→ toast `manual write only allows: career_decision, check_in, project_record`（UI 走 POST /v1/timeline/events + event_kind=identity_snapshot，ProfileArchivePage.ets:261 → timelineApi.ets:46）——**400 被拒、无崩溃、按钮复位**；写后 API 复查 timeline count 仍 22、无 identity_snapshot 事件，**零污染**。与 mp 快照 400 同象（错误文案因端点不同而异，均为服务端拒绝，共同缺陷确认）。证据 r2-hm-16/17（截图+dump 逐字一致）
+- **诗域诗签新格式（焦点②整改 hm 侧确认）**：7 步走完，诗签卡多行格式 `📜 诗签 · PlanetX／「不补完。残缺的就是完整的。」／印记 · 留白／邀请码 68D9AA53／找寻你的 T 空间`——与 mp `fmt:true` 实例（「用「归途」补完。」/印记·归属）**逐行同构**；echo/印记内容随会话选择（我选「不补完」→留白，mp 选「补完」→归属），**邀请码同码 68D9AA53**；分享面板正常弹出（诗签+文本+复制/打印）。buildShareText 静态对照同构（NarrativeDomainPage.ets:300）。证据 r2-hm-18~20
+- **职业域**：11 步走完（5/11 跨域诗域信号触发实证）；印记 开放（会话相关，mp 为「诗意的代价」）；出口「看看你的 T 空间」→ openLink `https://tspace.genz.ltd/pricing?src=planetx_domain&region=CN&domain=career` → 浏览器载入 T 空间定价页（Free $0 / Supporter $1.99/月）。与 mp 内置 pricing 的平台差异，双方确认保持。证据 r2-hm-21/22/22b
+- **迷雾域**：7 步走完，**无出口实证**——「但迷雾没有出口。你走过的，就是它给你的全部。」「没有出口、没有试用、没有分享——只有雾，和你。」仅重走/返回两按钮。证据 r2-hm-23
+- **叙事行走零污染**：诗域+职业域+迷雾域三轮行走后 timeline count 仍 22（叙事会话不写时间线，与 mp 复测行为一致）
+
+### 已知缺陷复核
+
+| 缺陷 | 本轮结果 |
+|---|---|
+| identity_snapshot 400 未收编 | 仍在（UI 链路实证同象，见 Tier2） |
+| resume/templates 405 | 仍在（API 复测 405，与 mp 同象） |
+| **TrustGraphPage 双悬空（本轮新发现）** | 全应用无任何入口（grep 零引用）+ 页面仍接已删的 /v1/referral/graph（PR #59 删）；mp trust 页走 /v1/trust/attestations 体系健在——**鸿蒙 trust 缺可达页**，建议下轮修（换接口或删页） |
+| 测试环境备注 | 模拟器悬浮输入法浮窗（计算器栏）偶发遮挡 dump 视口，非应用缺陷；dump 撞渲染间隙偶得空布局，重抓即得 |
+
+### SKIP 清单（与 mp 复测轮对齐）
+
+舰队写操作 / quiz 全流程（星海答题）/ 支付 / 登出 / match 共识——维持只读纪律，账本未动。
+
+### 复测轮小结
+
+页面层全 PASS；两条已知后端遗留（快照 400、resume 405）与 mp 同象复核确认；诗签新格式（焦点②）hm 侧整改确认到位；新增 TrustGraphPage 双悬空待修；零污染纪律全程保持（写操作仅快照按钮且被服务端 400 拒绝）。
+
 ## 与小程序端对盘建议
 
 1. 母舰空状态（新用户无 personality）的渲染路径鸿蒙已修复，小程序端建议核对同场景（profile.personality_type 为 null/空时的画像卡）

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "4459e5d8-ee14-4793-b699-cc9c52d24dd6",
+    "createdAt": "2026-11-24T13:06:59.806Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/e2e-r2/r2-hm-22-career-openlink.jpeg",
+      "sha256": "78a6bfa188d2ede975599c1afd41839e928805384992947df7ee3d1b5de3119e"
+    },
+    "requirements": {
+      "text": "这是鸿蒙模拟器截图。请描述当前屏幕：1) 是应用选择器、浏览器页面还是其他？2) 页面上显示的 URL 或标题是什么？3) 若有网页标题/内容请转写。",
+      "sha256": "d0f9ab8dc63ade2ab6f3b2bc4f81a5a2695e61e4a776a0b34383d6b2607ac311"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "应用图标",
+        "visual_evidence": "屏幕右侧显示一个蓝色的球体图标，带有白色网格线条和节点，这是典型的浏览器或网络相关应用的图标。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "该图标是一个静态的图形资源，在 ArkUI 中通常使用 Image 组件来加载和显示此类应用图标。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "文本标签",
+        "visual_evidence": "屏幕左侧边缘可见部分中文文本“焦虑→希望”以及下方的“——但不是”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示界面中的静态文本内容，如标题、说明或标签。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "按钮",
+        "visual_evidence": "屏幕左侧下方有一个橙色的圆角矩形区域，看起来像是一个可点击的操作按钮。",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.85,
+            "reason": "具有明显的背景色和圆角形状，符合按钮的视觉特征，用于触发操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "状态栏",
+        "visual_evidence": "屏幕顶部显示时间“09:06”、信号图标和电池电量“100”。",
+        "component_candidates": [
+          {
+            "name": "StatusBar (System)",
+            "confidence": 1,
+            "reason": "这是系统级的状态栏区域，显示设备的基本状态信息。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "界面呈现分屏或多任务视图，左侧为应用内容预览，右侧为应用图标展示，可能处于应用切换器或启动器界面。"
+    ],
+    "uncertainties": [
+      "由于截图仅显示了局部内容，无法确定左侧橙色块下方的白色区域具体是输入框还是另一个按钮。",
+      "无法确定右侧蓝色球体图标具体对应的应用名称，虽然推测为浏览器。"
+    ]
+  }
+}

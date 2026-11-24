@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a68f60b8-29b6-447b-b89f-b4ecccdd13b0",
+    "createdAt": "2026-11-24T12:48:35.295Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/e2e-r2/r2-hm-15-screen-debug.jpeg",
+      "sha256": "bee9da427f2a4c5ce7116f951c689bb64f041bb404f787b6307a56aac59fdbc5"
+    },
+    "requirements": {
+      "text": "这是鸿蒙模拟器截图。请判断：1) 应用是否全屏，还是窗口被压缩/软键盘弹起？2) 屏幕底部区域是否有系统键盘、计算器悬浮窗或「5.55」「555%=5.55」等元素？3) 页面标题与个人宣言输入框内容？",
+      "sha256": "30a228b19f1c2d64be9990154fe891213365bec00cb854d10e7659e953dd5a22"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "导航栏",
+        "visual_evidence": "屏幕顶部显示标题“星际档案”、副标题“你的成长，第一观众是你自己”以及左侧的返回箭头图标。",
+        "component_candidates": [
+          {
+            "name": "Navigation",
+            "confidence": 0.95,
+            "reason": "ArkUI 中用于构建页面顶部导航栏的标准组件，包含标题、副标题和导航图标。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "个人宣言输入框",
+        "visual_evidence": "标签“个人宣言”下方有一个灰色背景的矩形区域，内部显示文本“harmony-r2 snapshot probe: 生产白名单复核，预期 400 失败555%”。",
+        "component_candidates": [
+          {
+            "name": "TextArea",
+            "confidence": 0.9,
+            "reason": "用于显示或编辑多行文本的输入组件，符合“宣言”或长文本输入的场景。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.8,
+            "reason": "如果该区域仅用于展示内容而非编辑，则可能是一个带有背景色的 Text 组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "价值观标签组",
+        "visual_evidence": "在“价值观标签”标题下方，排列着多个圆角矩形按钮，如“开源”、“隐私优先”、“去中心化”等。",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于实现标签的流式布局（Wrap），使标签根据宽度自动换行排列。"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.85,
+            "reason": "每个标签项（如“开源”）视觉上呈现为可点击的按钮样式（胶囊形背景）。"
+          },
+          {
+            "name": "Tag",
+            "confidence": 0.8,
+            "reason": "虽然 ArkUI 没有直接的 Tag 组件，但这种 UI 模式通常由 Button 或自定义组件模拟标签样式实现。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "系统键盘",
+        "visual_evidence": "屏幕底部占据约一半高度的区域，显示 QWERTY 字母键、数字键、符号键及“换行”、“中/英”切换键。",
+        "component_candidates": [
+          {
+            "name": "Keyboard",
+            "confidence": 1,
+            "reason": "这是系统级的软键盘组件，当输入框获取焦点时自动弹出。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "计算器悬浮窗/候选栏",
+        "visual_evidence": "在键盘上方、标签组下方，有一个显示“5.55 555%=5.55”的横条，右侧有关闭按钮。",
+        "component_candidates": [
+          {
+            "name": "Unknown",
+            "confidence": 0.5,
+            "reason": "这看起来像是输入法自带的计算功能悬浮窗或候选词栏，通常由输入法应用渲染，而非当前 App 的 ArkUI 组件。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "应用处于非全屏模式或键盘已弹起，导致底部内容被遮挡。",
+      "页面包含表单输入（个人宣言）和选择交互（价值观标签）。",
+      "屏幕底部出现了非应用原生 UI 的计算器结果提示（555%=5.55），这通常是输入法或系统辅助功能的特征。"
+    ],
+    "uncertainties": [
+      "无法确定“个人宣言”区域是只读的 Text 组件还是可编辑的 TextArea 组件，尽管其样式像输入框。",
+      "底部的“5.55 555%=5.55”元素具体是由输入法插件渲染还是系统悬浮窗，无法通过 ArkUI 组件直接复现，属于系统层或第三方输入法层级的 UI。"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "98c71654-f2e4-453b-9cdb-7235bf298e03",
+    "createdAt": "2026-11-24T12:59:03.096Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-artifacts/e2e-r2/r2-hm-17-save-toast.jpeg",
+      "sha256": "0fe429b2a75f97ec5ac4e11c3573982f4502e32080bf38f706bdba906ff4bd46"
+    },
+    "requirements": {
+      "text": "这是鸿蒙应用页面截图。1) 屏幕中下部是否有 toast/气泡提示条？若有请逐字转写完整文字。2) 屏幕底部是否有软键盘？",
+      "sha256": "e153b8e73425c10c38f73dec4c367685fc017f53b2eab14d9c0411fcf4f51e83"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "页面标题",
+        "visual_evidence": "屏幕顶部显示大号加粗文字“星际档案”",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示页面主标题文本"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "标签选择区",
+        "visual_evidence": "屏幕中部排列着多个圆角矩形按钮，包含“视频”、“音乐”、“编程”等文本",
+        "component_candidates": [
+          {
+            "name": "Flex",
+            "confidence": 0.9,
+            "reason": "用于实现标签的流式布局（Wrap）"
+          },
+          {
+            "name": "Button",
+            "confidence": 0.85,
+            "reason": "每个标签项看起来像是一个可点击的按钮或选择器"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "Toast 提示",
+        "visual_evidence": "屏幕中下部悬浮显示白色气泡框，内容为“manual write only allows: career_decision, check_in, project_record”",
+        "component_candidates": [
+          {
+            "name": "Toast",
+            "confidence": 0.95,
+            "reason": "典型的临时消息提示组件样式"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "操作按钮",
+        "visual_evidence": "屏幕下方有一个醒目的橙色长条按钮，文字为“保存这一版的我”",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "用于触发保存操作的主要交互控件"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "软键盘",
+        "visual_evidence": "屏幕底部占据约三分之一区域，显示 QWERTY 布局的按键和中文候选词",
+        "component_candidates": [
+          {
+            "name": "Keyboard",
+            "confidence": 1,
+            "reason": "系统级输入法界面，非应用内自定义组件，但在 UI 结构中可见"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面处于编辑或选择状态，底部键盘已弹出，表明当前焦点可能在输入框（虽被遮挡或未完全显示）",
+      "Toast 提示表明用户刚才的操作触发了某种限制或错误"
+    ],
+    "uncertainties": []
+  }
+}
