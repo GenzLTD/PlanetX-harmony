@@ -2,7 +2,7 @@
  * 鸿蒙平台认证适配器
  * 对接 Looma 后端 JWT 认证 (Flask → /v1/auth/*)
  */
-import type { AuthUser, AuthResponse } from '../platform-types';
+import type { AuthUser, AuthResponse, SmsSendCodeResult } from '../platform-types';
 import type { IAuthAdapter, INetworkAdapter, IStorageAdapter } from '../interfaces';
 
 // ---- 请求体类型 ----
@@ -13,6 +13,7 @@ interface HuaweiBody {
   email?: string;
   password?: string;
 }
+interface SmsLoginBody { phone: string; code: string; region?: string; }
 interface RefreshBody { refresh_token: string; }
 
 // ---- 存储键 ----
@@ -76,6 +77,33 @@ export class HarmonyAuthAdapter implements IAuthAdapter {
 
   loginWithHuaweiAccount(credential: string): Promise<AuthResponse> {
     return this.loginWithHuawei(credential);
+  }
+
+  // ============== 短信验证码登录（招聘会 US1） ==============
+  loginWithSms(phone: string, code: string, region?: string): Promise<AuthResponse> {
+    const body: SmsLoginBody = { phone: phone, code: code, region: region || 'cn' };
+    return this.doAuth('/v1/auth/sms/login', body, 'SMS login failed');
+  }
+
+  async sendSmsCode(phone: string, region?: string): Promise<SmsSendCodeResult> {
+    interface LoomaSmsSendRaw {
+      ok?: boolean;
+      expires_in?: number;
+      interval?: number;
+      dev_code?: string;
+    }
+
+    const body: SmsLoginBody = { phone: phone, code: '', region: region || 'cn' };
+    const resp = await this.network.post<LoomaSmsSendRaw>('/v1/auth/sms/send-code', body);
+    if (resp.success && resp.data) {
+      const result: SmsSendCodeResult = { success: true, devCode: resp.data.dev_code || '' };
+      return result;
+    }
+    const fail: SmsSendCodeResult = {
+      success: false,
+      error: resp.error?.message || 'send failed'
+    };
+    return fail;
   }
 
   // ============== Token 刷新 ==============

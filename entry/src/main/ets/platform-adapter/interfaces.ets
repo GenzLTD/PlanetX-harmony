@@ -3,7 +3,7 @@
  * 定义跨平台适配器的统一接口
  */
 
-import type { ApiResponse, RequestOptions, AuthResponse, AuthUser } from './platform-types';
+import type { ApiResponse, RequestOptions, AuthResponse, AuthUser, SmsSendCodeResult } from './platform-types';
 
 /**
  * 网络适配器接口
@@ -103,6 +103,19 @@ export interface IAuthAdapter {
    * 华为账号登录
    */
   loginWithHuawei(authorizationCode: string, email?: string, password?: string): Promise<AuthResponse>;
+
+  /**
+   * 短信验证码登录/注册（招聘会 US1）
+   * @param phone 手机号
+   * @param code 验证码
+   * @param region cn | hmt_overseas
+   */
+  loginWithSms(phone: string, code: string, region?: string): Promise<AuthResponse>;
+
+  /**
+   * 发送短信验证码（招聘会 US1）
+   */
+  sendSmsCode(phone: string, region?: string): Promise<SmsSendCodeResult>;
 
   /**
    * 登出

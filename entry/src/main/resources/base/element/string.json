@@ -2523,6 +2523,1074 @@
     {
       "name": "profile_menu_legal",
       "value": "隐私与法务"
+    },
+    {
+      "name": "jf_back",
+      "value": "返回"
+    },
+    {
+      "name": "jf_btn_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "jf_btn_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "jf_btn_allow",
+      "value": "允许"
+    },
+    {
+      "name": "jf_btn_retry",
+      "value": "重试"
+    },
+    {
+      "name": "jf_btn_send",
+      "value": "发送"
+    },
+    {
+      "name": "jf_btn_search",
+      "value": "搜索"
+    },
+    {
+      "name": "jf_btn_switch",
+      "value": "切换"
+    },
+    {
+      "name": "jf_btn_view",
+      "value": "查看"
+    },
+    {
+      "name": "jf_load_fail",
+      "value": "加载失败，请重试"
+    },
+    {
+      "name": "jf_not_ready",
+      "value": "功能未就绪，敬请期待"
+    },
+    {
+      "name": "jf_network_error",
+      "value": "网络异常，请稍后重试"
+    },
+    {
+      "name": "jf_need_login",
+      "value": "请先登录"
+    },
+    {
+      "name": "jf_no_more",
+      "value": "没有更多了"
+    },
+    {
+      "name": "jf_load_more",
+      "value": "加载更多"
+    },
+    {
+      "name": "jf_link_not_ready",
+      "value": "链接配置中"
+    },
+    {
+      "name": "jf_link_dialog_title",
+      "value": "即将打开“%s”小程序"
+    },
+    {
+      "name": "jf_login_brand",
+      "value": "粤聚英才"
+    },
+    {
+      "name": "jf_login_title",
+      "value": "手机号验证码登录"
+    },
+    {
+      "name": "jf_login_first_hint",
+      "value": "首次验证手机号即完成注册。"
+    },
+    {
+      "name": "jf_region_cn",
+      "value": "中国大陆人员"
+    },
+    {
+      "name": "jf_region_hmt",
+      "value": "港澳台及海外人员"
+    },
+    {
+      "name": "jf_label_phone",
+      "value": "手机号"
+    },
+    {
+      "name": "jf_label_code",
+      "value": "验证码"
+    },
+    {
+      "name": "jf_code_placeholder",
+      "value": "请输入6位验证码"
+    },
+    {
+      "name": "jf_get_code",
+      "value": "获取验证码"
+    },
+    {
+      "name": "jf_resend_in",
+      "value": "%s s后重发"
+    },
+    {
+      "name": "jf_login_register_btn",
+      "value": "登录 / 注册"
+    },
+    {
+      "name": "jf_code_validity_hint",
+      "value": "验证码30分钟有效，重新获取后旧验证码失效。"
+    },
+    {
+      "name": "jf_cancel_and_back",
+      "value": "取消并返回"
+    },
+    {
+      "name": "jf_phone_invalid",
+      "value": "请输入正确的手机号"
+    },
+    {
+      "name": "jf_code_sent",
+      "value": "验证码已发送"
+    },
+    {
+      "name": "jf_code_send_limit",
+      "value": "发送过于频繁，请稍后再试"
+    },
+    {
+      "name": "jf_code_wrong",
+      "value": "验证码错误或已过期"
+    },
+    {
+      "name": "jf_login_tab_sms",
+      "value": "短信登录"
+    },
+    {
+      "name": "jf_login_tab_email",
+      "value": "邮箱登录"
+    },
+    {
+      "name": "jf_jobs_title",
+      "value": "岗位匹配"
+    },
+    {
+      "name": "jf_jobs_search_hint",
+      "value": "可以输入岗位名称或筛选项"
+    },
+    {
+      "name": "jf_btn_filter",
+      "value": "筛选"
+    },
+    {
+      "name": "jf_filter_dialog_message",
+      "value": "请选择参会方式"
+    },
+    {
+      "name": "jf_consent_title",
+      "value": "授权提示"
+    },
+    {
+      "name": "jf_consent_message",
+      "value": "为提供收藏、投递、预约等招聘会服务，需授权「求职核心处理」您的求职相关数据。是否允许？"
+    },
+    {
+      "name": "jf_btn_match",
+      "value": "匹配"
+    },
+    {
+      "name": "jf_filter_online_offline",
+      "value": "线上线下参会 %s"
+    },
+    {
+      "name": "jf_filter_online_only",
+      "value": "仅线上参会 %s"
+    },
+    {
+      "name": "jf_job_location",
+      "value": "企业位置"
+    },
+    {
+      "name": "jf_job_favorite",
+      "value": "收藏"
+    },
+    {
+      "name": "jf_job_favorited",
+      "value": "已收藏"
+    },
+    {
+      "name": "jf_job_apply",
+      "value": "投递简历"
+    },
+    {
+      "name": "jf_job_applied",
+      "value": "已投递"
+    },
+    {
+      "name": "jf_apply_ok",
+      "value": "投递成功"
+    },
+    {
+      "name": "jf_apply_dup",
+      "value": "已投递该岗位，请勿重复投递"
+    },
+    {
+      "name": "jf_apply_need_resume",
+      "value": "请先完善简历后再投递"
+    },
+    {
+      "name": "jf_fav_need_login",
+      "value": "登录后即可收藏"
+    },
+    {
+      "name": "jf_apply_need_login",
+      "value": "登录后即可投递"
+    },
+    {
+      "name": "jf_jobs_empty",
+      "value": "暂无匹配岗位"
+    },
+    {
+      "name": "jf_company_jobs_title",
+      "value": "企业岗位"
+    },
+    {
+      "name": "jf_location_placeholder",
+      "value": "展位信息待公布"
+    },
+    {
+      "name": "jf_companies_title",
+      "value": "参会企业"
+    },
+    {
+      "name": "jf_companies_search_hint",
+      "value": "输入企业名称或展位号，如 A012"
+    },
+    {
+      "name": "jf_companies_empty",
+      "value": "暂无参会企业"
+    },
+    {
+      "name": "jf_company_booth",
+      "value": "展位 %s"
+    },
+    {
+      "name": "jf_company_jobs_count",
+      "value": "%s个岗位"
+    },
+    {
+      "name": "jf_online_resume_title",
+      "value": "在线简历"
+    },
+    {
+      "name": "jf_tab_score",
+      "value": "评分"
+    },
+    {
+      "name": "jf_tab_optimize",
+      "value": "优化"
+    },
+    {
+      "name": "jf_tab_match",
+      "value": "匹配"
+    },
+    {
+      "name": "jf_tab_preview",
+      "value": "预览导出"
+    },
+    {
+      "name": "jf_basics_section",
+      "value": "基本信息"
+    },
+    {
+      "name": "jf_field_name",
+      "value": "姓名"
+    },
+    {
+      "name": "jf_field_name_hint",
+      "value": "请输入姓名"
+    },
+    {
+      "name": "jf_field_phone",
+      "value": "手机号"
+    },
+    {
+      "name": "jf_field_phone_hint",
+      "value": "11位手机号"
+    },
+    {
+      "name": "jf_field_email",
+      "value": "邮箱"
+    },
+    {
+      "name": "jf_field_email_hint",
+      "value": "name@example.com"
+    },
+    {
+      "name": "jf_field_gender",
+      "value": "性别"
+    },
+    {
+      "name": "jf_field_birth_year",
+      "value": "出生年份"
+    },
+    {
+      "name": "jf_field_city",
+      "value": "所在城市"
+    },
+    {
+      "name": "jf_field_education",
+      "value": "最高学历"
+    },
+    {
+      "name": "jf_select_hint",
+      "value": "请选择"
+    },
+    {
+      "name": "jf_section_work",
+      "value": "工作经历"
+    },
+    {
+      "name": "jf_add_work",
+      "value": "+ 添加一段工作经历"
+    },
+    {
+      "name": "jf_work_entry",
+      "value": "工作经历 %s"
+    },
+    {
+      "name": "jf_section_project",
+      "value": "项目经历"
+    },
+    {
+      "name": "jf_add_project",
+      "value": "+ 添加一段项目经历"
+    },
+    {
+      "name": "jf_project_entry",
+      "value": "项目经历 %s"
+    },
+    {
+      "name": "jf_section_education",
+      "value": "教育经历"
+    },
+    {
+      "name": "jf_add_education",
+      "value": "+ 添加一段教育经历"
+    },
+    {
+      "name": "jf_education_entry",
+      "value": "教育经历 %s"
+    },
+    {
+      "name": "jf_section_certificate",
+      "value": "证书荣誉"
+    },
+    {
+      "name": "jf_add_certificate",
+      "value": "+ 添加一段证书荣誉"
+    },
+    {
+      "name": "jf_certificate_entry",
+      "value": "证书荣誉 %s"
+    },
+    {
+      "name": "jf_summary_label",
+      "value": "自我评价"
+    },
+    {
+      "name": "jf_summary_hint",
+      "value": "介绍你的优势、技能与职业目标"
+    },
+    {
+      "name": "jf_work_content_label",
+      "value": "工作内容与成果"
+    },
+    {
+      "name": "jf_ai_polish",
+      "value": "AI 润色"
+    },
+    {
+      "name": "jf_polish_ok",
+      "value": "润色完成，请确认后替换"
+    },
+    {
+      "name": "jf_polish_fail",
+      "value": "润色暂不可用，请稍后再试"
+    },
+    {
+      "name": "jf_clear_all",
+      "value": "清空全部内容"
+    },
+    {
+      "name": "jf_clear_confirm",
+      "value": "确定清空全部内容？"
+    },
+    {
+      "name": "jf_preview_export",
+      "value": "预览导出"
+    },
+    {
+      "name": "jf_resume_saved",
+      "value": "保存成功"
+    },
+    {
+      "name": "jf_resume_save_fail",
+      "value": "保存失败，请重试"
+    },
+    {
+      "name": "jf_field_required",
+      "value": "请填写%s"
+    },
+    {
+      "name": "jf_remove_entry",
+      "value": "删除"
+    },
+    {
+      "name": "jf_preview_title",
+      "value": "简历预览"
+    },
+    {
+      "name": "jf_attachment_title",
+      "value": "附件简历"
+    },
+    {
+      "name": "jf_attachment_empty",
+      "value": "还没有附件简历"
+    },
+    {
+      "name": "jf_attachment_empty_desc",
+      "value": "支持 PDF、DOCX 格式，上传后可解析并用于匹配与评分"
+    },
+    {
+      "name": "jf_upload_resume",
+      "value": "上传简历"
+    },
+    {
+      "name": "jf_improve_online",
+      "value": "完善在线简历"
+    },
+    {
+      "name": "jf_attachment_delete_confirm",
+      "value": "确定删除该附件简历？"
+    },
+    {
+      "name": "jf_file_type_invalid",
+      "value": "仅支持 PDF / DOCX 格式文件"
+    },
+    {
+      "name": "jf_upload_ok",
+      "value": "上传成功"
+    },
+    {
+      "name": "jf_upload_fail",
+      "value": "上传失败，请重试"
+    },
+    {
+      "name": "jf_parse_status",
+      "value": "解析状态：%s"
+    },
+    {
+      "name": "jf_parse_pending",
+      "value": "解析中"
+    },
+    {
+      "name": "jf_parse_done",
+      "value": "已解析"
+    },
+    {
+      "name": "jf_parse_failed",
+      "value": "解析失败"
+    },
+    {
+      "name": "jf_view_file",
+      "value": "查看"
+    },
+    {
+      "name": "jf_confirm_title",
+      "value": "确认服务"
+    },
+    {
+      "name": "jf_confirm_match_title",
+      "value": "匹配岗位 · 在线简历"
+    },
+    {
+      "name": "jf_confirm_score_title",
+      "value": "简历评分 · 在线简历"
+    },
+    {
+      "name": "jf_confirm_optimize_title",
+      "value": "简历优化 · 在线简历"
+    },
+    {
+      "name": "jf_confirm_subtitle",
+      "value": "这次使用在线简历"
+    },
+    {
+      "name": "jf_source_label",
+      "value": "输入来源"
+    },
+    {
+      "name": "jf_source_online",
+      "value": "在线简历"
+    },
+    {
+      "name": "jf_source_attachment",
+      "value": "附件简历"
+    },
+    {
+      "name": "jf_source_status_empty",
+      "value": "未填写 · 最近保存 —"
+    },
+    {
+      "name": "jf_source_status_saved",
+      "value": "已填写 · 最近保存 %s"
+    },
+    {
+      "name": "jf_confirm_start_match",
+      "value": "确认并开始匹配"
+    },
+    {
+      "name": "jf_confirm_start_score",
+      "value": "确认并开始评分"
+    },
+    {
+      "name": "jf_btn_view_online",
+      "value": "查看在线简历"
+    },
+    {
+      "name": "jf_btn_view_attachment",
+      "value": "查看附件简历"
+    },
+    {
+      "name": "jf_sheet_select_resume",
+      "value": "选择简历"
+    },
+    {
+      "name": "jf_sheet_no_attachment",
+      "value": "还没有上传附件简历，可先在「附件简历」中上传。"
+    },
+    {
+      "name": "jf_confirm_need_resume",
+      "value": "请先完善所选简历"
+    },
+    {
+      "name": "jf_appointment_title",
+      "value": "参会预约"
+    },
+    {
+      "name": "jf_appointment_banner_title",
+      "value": "百万英才汇南粤"
+    },
+    {
+      "name": "jf_appointment_banner_sub",
+      "value": "2026.12"
+    },
+    {
+      "name": "jf_role_label",
+      "value": "参会人员类别"
+    },
+    {
+      "name": "jf_role_candidate",
+      "value": "求职者"
+    },
+    {
+      "name": "jf_role_staff",
+      "value": "工作人员"
+    },
+    {
+      "name": "jf_field_id_type",
+      "value": "证件类型"
+    },
+    {
+      "name": "jf_field_id_type_hint",
+      "value": "请选择证件类型"
+    },
+    {
+      "name": "jf_field_id_number",
+      "value": "证件号码"
+    },
+    {
+      "name": "jf_field_id_number_hint",
+      "value": "请输入证件号码"
+    },
+    {
+      "name": "jf_field_live_city",
+      "value": "居住城市"
+    },
+    {
+      "name": "jf_field_live_city_hint",
+      "value": "请输入现居住地"
+    },
+    {
+      "name": "jf_field_university",
+      "value": "高校名称（全称）"
+    },
+    {
+      "name": "jf_field_university_hint",
+      "value": "请输入高校名称（全称）"
+    },
+    {
+      "name": "jf_field_degree",
+      "value": "学历"
+    },
+    {
+      "name": "jf_field_degree_hint",
+      "value": "请选择学历"
+    },
+    {
+      "name": "jf_field_major",
+      "value": "专业"
+    },
+    {
+      "name": "jf_field_major_hint",
+      "value": "请选择专业"
+    },
+    {
+      "name": "jf_field_session",
+      "value": "预约时间"
+    },
+    {
+      "name": "jf_field_session_hint",
+      "value": "请选择预约时间"
+    },
+    {
+      "name": "jf_submit",
+      "value": "提交"
+    },
+    {
+      "name": "jf_appointment_ok",
+      "value": "预约提交成功"
+    },
+    {
+      "name": "jf_appointment_dup",
+      "value": "已预约该场次，请勿重复预约"
+    },
+    {
+      "name": "jf_session_full",
+      "value": "该场次已满员"
+    },
+    {
+      "name": "jf_session_closed",
+      "value": "该场次已截止"
+    },
+    {
+      "name": "jf_appointment_mine",
+      "value": "已提交预约，点击可查看"
+    },
+    {
+      "name": "jf_appointment_required",
+      "value": "请填写%s"
+    },
+    {
+      "name": "jf_id_type_id",
+      "value": "身份证"
+    },
+    {
+      "name": "jf_id_type_passport",
+      "value": "护照"
+    },
+    {
+      "name": "jf_id_type_hmt",
+      "value": "港澳台居民居住证"
+    },
+    {
+      "name": "jf_score_title",
+      "value": "简历评分"
+    },
+    {
+      "name": "jf_score_result",
+      "value": "综合评分"
+    },
+    {
+      "name": "jf_score_dims",
+      "value": "评分维度"
+    },
+    {
+      "name": "jf_score_suggestions",
+      "value": "优化建议"
+    },
+    {
+      "name": "jf_score_empty_guide",
+      "value": "简历内容为空，请先完善简历"
+    },
+    {
+      "name": "jf_optimize_result",
+      "value": "AI 优化建议"
+    },
+    {
+      "name": "jf_score_fail",
+      "value": "评分暂不可用，请稍后再试"
+    },
+    {
+      "name": "jf_profile_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "jf_profile_logout_confirm",
+      "value": "确定退出登录？"
+    },
+    {
+      "name": "jf_menu_online_resume",
+      "value": "在线简历"
+    },
+    {
+      "name": "jf_menu_attachment_resume",
+      "value": "附件简历"
+    },
+    {
+      "name": "jf_menu_favorites",
+      "value": "我的收藏"
+    },
+    {
+      "name": "jf_menu_jobs",
+      "value": "岗位匹配"
+    },
+    {
+      "name": "jf_menu_score",
+      "value": "简历评分&优化"
+    },
+    {
+      "name": "jf_menu_service_records",
+      "value": "个人服务记录"
+    },
+    {
+      "name": "jf_menu_privacy",
+      "value": "隐私政策"
+    },
+    {
+      "name": "jf_menu_feedback",
+      "value": "意见反馈"
+    },
+    {
+      "name": "jf_fav_title",
+      "value": "我的收藏"
+    },
+    {
+      "name": "jf_fav_tab_jobs",
+      "value": "岗位"
+    },
+    {
+      "name": "jf_fav_tab_companies",
+      "value": "企业"
+    },
+    {
+      "name": "jf_fav_empty",
+      "value": "还没有收藏内容"
+    },
+    {
+      "name": "jf_unfav_ok",
+      "value": "已取消收藏"
+    },
+    {
+      "name": "jf_records_title",
+      "value": "个人服务记录"
+    },
+    {
+      "name": "jf_records_empty",
+      "value": "暂无服务记录"
+    },
+    {
+      "name": "jf_record_type_match",
+      "value": "岗位匹配"
+    },
+    {
+      "name": "jf_record_type_score",
+      "value": "简历评分"
+    },
+    {
+      "name": "jf_record_type_improve",
+      "value": "简历优化"
+    },
+    {
+      "name": "jf_record_type_appointment",
+      "value": "参会预约"
+    },
+    {
+      "name": "jf_feedback_title",
+      "value": "意见反馈"
+    },
+    {
+      "name": "jf_feedback_hint",
+      "value": "请输入你的意见与建议…"
+    },
+    {
+      "name": "jf_feedback_ok",
+      "value": "提交成功，感谢你的反馈"
+    },
+    {
+      "name": "jf_feedback_empty",
+      "value": "请输入反馈内容"
+    },
+    {
+      "name": "jf_feedback_too_long",
+      "value": "反馈内容过长，请精简后提交"
+    },
+    {
+      "name": "jf_career_title",
+      "value": "职业指导"
+    },
+    {
+      "name": "jf_career_subtitle",
+      "value": "AI 职业顾问"
+    },
+    {
+      "name": "jf_career_greeting",
+      "value": "你好，我是职业顾问，可以帮你分析岗位方向、优化简历、解答求职疑问。"
+    },
+    {
+      "name": "jf_career_input_hint",
+      "value": "输入你的职业问题…"
+    },
+    {
+      "name": "jf_venue_title",
+      "value": "场馆导览"
+    },
+    {
+      "name": "jf_hall_1",
+      "value": "1号馆"
+    },
+    {
+      "name": "jf_hall_2",
+      "value": "2号馆"
+    },
+    {
+      "name": "jf_zoom_full",
+      "value": "全屏"
+    },
+    {
+      "name": "jf_close_full",
+      "value": "关闭全屏"
+    },
+    {
+      "name": "jf_zone_cities",
+      "value": "各地市招聘展区"
+    },
+    {
+      "name": "jf_zone_industry",
+      "value": "产业专区"
+    },
+    {
+      "name": "jf_venue_location",
+      "value": "场馆位置"
+    },
+    {
+      "name": "jf_venue_nav",
+      "value": "1号馆 / 2号馆 · 到场导航"
+    },
+    {
+      "name": "jf_venue_name",
+      "value": "深圳会展中心（福田）"
+    },
+    {
+      "name": "jf_policy_header",
+      "value": "TALENT POLICY"
+    },
+    {
+      "name": "jf_policy_title",
+      "value": "广东21个地市人才政策"
+    },
+    {
+      "name": "jf_policy_subtitle",
+      "value": "选择地市，查看当地人才政策入口。"
+    },
+    {
+      "name": "jf_policy_stat",
+      "value": "共 %s 个地市 · 二维码入口 %s 个"
+    },
+    {
+      "name": "jf_policy_qr_tag",
+      "value": "二维码"
+    },
+    {
+      "name": "jf_policy_code",
+      "value": "码"
+    },
+    {
+      "name": "jf_policy_footer",
+      "value": "点击地市入口弹窗展示对应人才政策二维码"
+    },
+    {
+      "name": "jf_policy_dialog_title",
+      "value": "%s人才政策"
+    },
+    {
+      "name": "jf_service_zone_title",
+      "value": "招聘会服务"
+    },
+    {
+      "name": "jf_zone_appointment",
+      "value": "参会预约"
+    },
+    {
+      "name": "jf_zone_appointment_desc",
+      "value": "预约到场时间"
+    },
+    {
+      "name": "jf_zone_jobs",
+      "value": "岗位匹配"
+    },
+    {
+      "name": "jf_zone_jobs_desc",
+      "value": "搜索心仪岗位"
+    },
+    {
+      "name": "jf_zone_companies",
+      "value": "参会企业"
+    },
+    {
+      "name": "jf_zone_companies_desc",
+      "value": "按展位号找企业"
+    },
+    {
+      "name": "jf_zone_venue",
+      "value": "场馆导览"
+    },
+    {
+      "name": "jf_zone_venue_desc",
+      "value": "1/2号馆平面图"
+    },
+    {
+      "name": "jf_zone_policy",
+      "value": "人才政策"
+    },
+    {
+      "name": "jf_zone_policy_desc",
+      "value": "21地市政策汇编"
+    },
+    {
+      "name": "jf_zone_career",
+      "value": "职业指导"
+    },
+    {
+      "name": "jf_zone_career_desc",
+      "value": "AI 职业顾问"
+    },
+    {
+      "name": "jf_emergency_title",
+      "value": "应急联系"
+    },
+    {
+      "name": "jf_pending_announce",
+      "value": "待主办方公布"
+    },
+    {
+      "name": "jf_miniapp_tag",
+      "value": "小程序"
+    },
+    {
+      "name": "jf_online_only_label",
+      "value": "仅线上参会"
+    },
+    {
+      "name": "jf_field_role",
+      "value": "职位"
+    },
+    {
+      "name": "jf_field_proj_role",
+      "value": "担任角色"
+    },
+    {
+      "name": "jf_field_start_date",
+      "value": "开始时间"
+    },
+    {
+      "name": "jf_field_end_date",
+      "value": "结束时间"
+    },
+    {
+      "name": "jf_field_period",
+      "value": "在校时间"
+    },
+    {
+      "name": "jf_proj_name",
+      "value": "项目名称"
+    },
+    {
+      "name": "jf_proj_content_label",
+      "value": "项目描述与成果"
+    },
+    {
+      "name": "jf_proj_content_hint",
+      "value": "描述项目背景、你的职责与量化成果"
+    },
+    {
+      "name": "jf_work_content_hint",
+      "value": "描述工作职责、产出与量化成果"
+    },
+    {
+      "name": "jf_cert_name",
+      "value": "证书名称"
+    },
+    {
+      "name": "jf_cert_note",
+      "value": "备注"
+    },
+    {
+      "name": "jf_file_too_large",
+      "value": "文件大小不能超过 20MB"
+    },
+    {
+      "name": "jf_attachment_deleted",
+      "value": "已删除"
+    },
+    {
+      "name": "jf_btn_replace",
+      "value": "替换"
+    },
+    {
+      "name": "jf_degree_phd",
+      "value": "博士研究生"
+    },
+    {
+      "name": "jf_degree_master",
+      "value": "硕士研究生"
+    },
+    {
+      "name": "jf_degree_bachelor",
+      "value": "本科"
+    },
+    {
+      "name": "jf_degree_associate",
+      "value": "专科"
+    },
+    {
+      "name": "jf_degree_other",
+      "value": "其他"
+    },
+    {
+      "name": "jf_chat_title",
+      "value": "职业指导"
+    },
+    {
+      "name": "jf_chat_subtitle",
+      "value": "AI 职业顾问"
+    },
+    {
+      "name": "jf_chat_welcome",
+      "value": "你好，我是职业顾问 👋\n\n我可以帮你：\n• 分析适合的岗位方向\n• 指导简历与面试准备\n• 解答职业发展困惑\n\n试试下面的快捷问题，或直接输入你的职业问题。"
+    },
+    {
+      "name": "jf_chat_input_placeholder",
+      "value": "输入你的职业问题..."
+    },
+    {
+      "name": "jf_plan_title",
+      "value": "%s平面图"
+    },
+    {
+      "name": "jf_btn_fullscreen",
+      "value": "全屏"
+    },
+    {
+      "name": "jf_close_fullscreen",
+      "value": "关闭全屏"
+    },
+    {
+      "name": "jf_find_booth",
+      "value": "企业展位定位"
+    },
+    {
+      "name": "jf_policy_qr_hint",
+      "value": "扫描二维码查看该地市人才政策详情（占位二维码，待运营替换）"
     }
   ]
 }

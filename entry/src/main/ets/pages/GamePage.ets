@@ -12,6 +12,8 @@ import type { GameProfile } from '../shared-core/types/game';
 import { Colors, Spacing, Typography } from '../theme';
 import { AppTabBar } from '../components/AppTabBar';
 import { getPersonalityEmoji } from '../personality/personalityBank';
+import { JobFairContent } from '../common/JobFairContent';
+import { ExternalLinkDialog } from '../components/ExternalLinkDialog';
 
 @Entry
 @Component
@@ -107,6 +109,9 @@ struct GamePage {
           .padding({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
 
           this.buildProfileCard()
+
+          // 招聘会服务专区（对标 693）：P1/P3 功能导航枢纽，不影响下方既有功能入口
+          this.buildJobFairZone()
 
           this.buildFeatureEntries()
         }
@@ -240,6 +245,112 @@ struct GamePage {
     })
     .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceMD })
     .alignItems(HorizontalAlign.Start)
+  }
+
+  // ==================== 招聘会服务专区（对标 693） ====================
+
+  /**
+   * 「招聘会服务」专区入口卡：参会预约 / 场馆导览 / 人才政策 / 岗位匹配 / 参会企业直达。
+   * ExternalLinkDialog 接入点（T035）：小程序等外部跳链入口统一经
+   * JobFairContent 跳链配置位弹出 ExternalLinkDialog，URL 空串时提示「链接配置中」。
+   */
+  @Builder
+  buildJobFairZone() {
+    Column() {
+      Text($r('app.string.jf_service_zone_title'))
+        .fontSize(Typography.FontSubtitle)
+        .fontWeight(Typography.WeightBold)
+        .fontColor(Colors.TextPrimary)
+        .width('100%')
+        .alignSelf(ItemAlign.Start)
+        .margin({ bottom: Spacing.SpaceSM })
+
+      this.zoneEntry('📅', $r('app.string.jf_zone_appointment'), $r('app.string.jf_zone_appointment_desc'), 'pages/AppointmentPage')
+      this.zoneEntry('💼', $r('app.string.jf_zone_jobs'), $r('app.string.jf_zone_jobs_desc'), 'pages/HomePage')
+      this.zoneEntry('🏢', $r('app.string.jf_zone_companies'), $r('app.string.jf_zone_companies_desc'), 'pages/CompanyListPage')
+      this.zoneEntry('🗺', $r('app.string.jf_zone_venue'), $r('app.string.jf_zone_venue_desc'), 'pages/VenueGuidePage')
+      this.zoneEntry('📜', $r('app.string.jf_zone_policy'), $r('app.string.jf_zone_policy_desc'), 'pages/TalentPolicyPage')
+
+      // 外部跳链入口（T035/US13）：统一经 JobFairContent 配置位弹 ExternalLinkDialog，
+      // URL 空串 → 点「允许」提示「链接配置中」
+      this.zoneLinkEntry('🏛️', 'shenzhen_hr')
+      this.zoneLinkEntry('🧭', 'venue_navigation')
+    }
+    .width('100%')
+    .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: Spacing.SpaceLG })
+    .alignItems(HorizontalAlign.Start)
+  }
+
+  /** 外部跳链入口卡：点击弹 ExternalLinkDialog（即将打开“XX”小程序 取消/允许） */
+  @Builder
+  zoneLinkEntry(emoji: string, linkKey: string) {
+    Row() {
+      Text(emoji)
+        .fontSize(22)
+
+      Text(JobFairContent.getLink(linkKey).displayName)
+        .fontSize(Typography.FontBody)
+        .fontWeight(Typography.WeightBold)
+        .fontColor(Colors.TextPrimary)
+        .layoutWeight(1)
+        .margin({ left: Spacing.SpaceMD })
+
+      Text('›')
+        .fontSize(18)
+        .fontColor(Colors.TextTertiary)
+    }
+    .width('100%')
+    .padding({
+      left: Spacing.SpaceMD,
+      right: Spacing.SpaceMD,
+      top: Spacing.SpaceSM,
+      bottom: Spacing.SpaceSM
+    })
+    .backgroundColor(Colors.BgCard)
+    .borderRadius(Spacing.RadiusMD)
+    .margin({ bottom: Spacing.SpaceSM })
+    .onClick(() => {
+      ExternalLinkDialog.show(linkKey);
+    })
+  }
+
+  @Builder
+  zoneEntry(emoji: string, title: Resource, desc: Resource, targetUrl: string) {
+    Row() {
+      Text(emoji)
+        .fontSize(22)
+
+      Column() {
+        Text(title)
+          .fontSize(Typography.FontBody)
+          .fontWeight(Typography.WeightBold)
+          .fontColor(Colors.TextPrimary)
+        Text(desc)
+          .fontSize(Typography.FontCaption)
+          .fontColor(Colors.TextTertiary)
+          .margin({ top: 2 })
+      }
+      .alignItems(HorizontalAlign.Start)
+      .layoutWeight(1)
+      .margin({ left: Spacing.SpaceMD })
+
+      Text('›')
+        .fontSize(18)
+        .fontColor(Colors.TextTertiary)
+    }
+    .width('100%')
+    .padding({
+      left: Spacing.SpaceMD,
+      right: Spacing.SpaceMD,
+      top: Spacing.SpaceSM,
+      bottom: Spacing.SpaceSM
+    })
+    .backgroundColor(Colors.BgCard)
+    .borderRadius(Spacing.RadiusMD)
+    .margin({ bottom: Spacing.SpaceSM })
+    .onClick(() => {
+      router.pushUrl({ url: targetUrl });
+    })
   }
 
   @Builder

@@ -20,6 +20,7 @@ import { AppTabBar } from '../components/AppTabBar';
 import { SseClient, SseCallbacks } from '../services/SseClient';
 import { Config } from '../common/Config';
 import { Res } from '../common/Res';
+import { JobFairContent } from '../common/JobFairContent';
 
 // ──── 类型定义 ────
 
@@ -55,16 +56,21 @@ struct AiChatPage {
   @State isSending: boolean = false;
   @State isLoggedIn: boolean = false;
   @State quotaRemaining: boolean = true;
+  /** 首次提问后隐藏快捷问题（对标 700） */
+  @State showQuickQuestions: boolean = true;
 
   private networkAdapter: INetworkAdapter | null = null;
   private authAdapter: IAuthAdapter | null = null;
   private listScroller: Scroller = new Scroller();
 
-  // ── 欢迎消息 ──
+  // ── 职业指导会话预设（对标 700，US10） ──
+
+  /** 快捷问题（读 JobFairContent 配置，至少 4 条） */
+  private readonly quickQuestions: string[] = JobFairContent.CAREER_QUICK_QUESTIONS;
 
   private readonly welcomeMsg: ChatMessage = {
     role: 'assistant',
-    content: Res.get($r('app.string.chat_welcome_msg')),
+    content: Res.get($r('app.string.jf_chat_welcome')),
   };
 
   aboutToAppear(): void {
@@ -102,6 +108,7 @@ struct AiChatPage {
     this.messages = [...this.messages, { role: 'user', content: text }];
     this.inputText = '';
     this.isSending = true;
+    this.showQuickQuestions = false;
     this.scrollChatToBottom();
 
     if (Config.hasApiKey) {
@@ -260,12 +267,24 @@ struct AiChatPage {
     router.back();
   }
 
+  /** 点击快捷问题即发送（复用 /v1/ask 链路，US10） */
+  sendQuickQuestion(question: string): void {
+    if (this.isSending) {
+      return;
+    }
+    this.inputText = question;
+    this.sendMessage();
+  }
+
   // ── 构建 ──
 
   build() {
     Column() {
       // 顶部导航
       this.buildHeader();
+
+      // 职业指导标题区
+      this.buildTitleZone();
 
       // 配额提示
       if (!this.quotaRemaining) {
@@ -281,6 +300,11 @@ struct AiChatPage {
 
       // 消息列表
       this.buildMessageList();
+
+      // 快捷问题按钮组（首次提问前展示，对标 700）
+      if (this.showQuickQuestions) {
+        this.buildQuickQuestions();
+      }
 
       // 底部输入区
       this.buildInputBar();
@@ -302,7 +326,7 @@ struct AiChatPage {
 
       Blank()
 
-      Text($r('app.string.chat_title'))
+      Text($r('app.string.jf_chat_title'))
         .fontSize(Typography.FontSubtitle)
         .fontWeight(FontWeight.Bold)
         .fontColor(Colors.TextPrimary)
@@ -315,6 +339,45 @@ struct AiChatPage {
     .height(48)
     .padding({ left: 16, right: 16 })
     .backgroundColor(Colors.BgCard)
+  }
+
+  /** 职业指导标题区：大号标题 + 副标题（对标 700 页面标题区） */
+  @Builder
+  buildTitleZone() {
+    Column() {
+      Text($r('app.string.jf_chat_title'))
+        .fontSize(Typography.FontHeading)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(Colors.TextPrimary)
+      Text($r('app.string.jf_chat_subtitle'))
+        .fontSize(Typography.FontCaption)
+        .fontColor(Colors.TextSecondary)
+        .margin({ top: 2 })
+    }
+    .width('100%')
+    .alignItems(HorizontalAlign.Start)
+    .padding({ left: 16, top: 12, bottom: 4 })
+  }
+
+  /** 快捷问题按钮组（读 JobFairContent，点击即发送，对标 700） */
+  @Builder
+  buildQuickQuestions() {
+    Flex({ wrap: FlexWrap.Wrap }) {
+      ForEach(this.quickQuestions, (question: string) => {
+        Text(question)
+          .fontSize(Typography.FontCaption)
+          .fontColor(Colors.HarmonyBlue)
+          .backgroundColor(Colors.TagBlueBg)
+          .borderRadius(16)
+          .padding({ left: 14, right: 14, top: 8, bottom: 8 })
+          .margin({ right: 8, bottom: 8 })
+          .onClick(() => {
+            this.sendQuickQuestion(question);
+          })
+      }, (question: string) => question)
+    }
+    .width('100%')
+    .padding({ left: 16, right: 16, top: 8 })
   }
 
   @Builder
@@ -404,7 +467,7 @@ struct AiChatPage {
   @Builder
   buildInputBar() {
     Row() {
-      TextInput({ placeholder: $r('app.string.chat_input_placeholder'), text: this.inputText })
+      TextInput({ placeholder: $r('app.string.jf_chat_input_placeholder'), text: this.inputText })
         .fontSize(Typography.FontBody)
         .height(44)
         .layoutWeight(1)

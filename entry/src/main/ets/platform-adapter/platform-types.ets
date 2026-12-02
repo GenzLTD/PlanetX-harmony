@@ -90,3 +90,11 @@ export interface AuthResponse {
   data?: AuthUser;
   error?: string;
 }
+
+/** 短信验证码下发结果（招聘会 US1；devCode 仅开发通道返回） */
+export interface SmsSendCodeResult {
+  success: boolean;
+  devCode?: string;
+  retryAfter?: number;
+  error?: string;
+}
