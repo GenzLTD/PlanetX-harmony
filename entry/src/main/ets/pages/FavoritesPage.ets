@@ -149,7 +149,7 @@ struct FavoritesPage {
       });
     } else {
       router.pushUrl({
-        url: 'pages/HomePage',
+        url: 'pages/JobFairJobsPage',
         params: { 'company_id': row.targetId as Object, 'company_name': row.title as Object } as Record<string, Object>
       });
     }
@@ -324,7 +324,7 @@ struct FavoritesPage {
                 : Res.get($r('app.string.jf_companies_title')),
               onAction: () => {
                 if (this.activeTab === 'job') {
-                  router.pushUrl({ url: 'pages/HomePage' });
+                  router.pushUrl({ url: 'pages/JobFairJobsPage' });
                 } else {
                   router.pushUrl({ url: 'pages/CompanyListPage' });
                 }

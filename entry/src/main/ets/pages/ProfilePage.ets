@@ -53,7 +53,6 @@ interface MenuItem {
 struct ProfilePage {
   @State userName: string = Res.get($r('app.string.profile_user_default'));
   @State userEmail: string = '';
-  @State userPhone: string = '';
   @State userTier: string = 'free';
   @State resumeCount: number = 0;
   @State askRemaining: number = 0;
@@ -63,16 +62,6 @@ struct ProfilePage {
   private networkAdapter: INetworkAdapter | null = null;
 
   private menuItems: MenuItem[] = [
-    // 招聘会服务菜单（对标 706）
-    { icon: '📝', label: Res.get($r('app.string.jf_menu_online_resume')), route: 'pages/OnlineResumePage' },
-    { icon: '📎', label: Res.get($r('app.string.jf_menu_attachment_resume')), route: 'pages/AttachmentResumePage' },
-    { icon: '⭐', label: Res.get($r('app.string.jf_menu_favorites')), route: 'pages/FavoritesPage' },
-    { icon: '💼', label: Res.get($r('app.string.jf_menu_jobs')), route: 'pages/HomePage' },
-    { icon: '📈', label: Res.get($r('app.string.jf_menu_score')), route: 'pages/ResumeScorePage' },
-    { icon: '📋', label: Res.get($r('app.string.jf_menu_service_records')), route: 'pages/ServiceRecordsPage' },
-    { icon: '💬', label: Res.get($r('app.string.jf_menu_feedback')), route: 'pages/FeedbackPage' },
-    { icon: '🛡️', label: Res.get($r('app.string.jf_menu_privacy')), route: 'pages/LegalPage' },
-    // 既有菜单
     { icon: '📄', label: Res.get($r('app.string.profile_menu_resume')), route: 'pages/ResumePage' },
     { icon: '💎', label: Res.get($r('app.string.profile_menu_pricing')), route: 'pages/PricingPage' },
     { icon: '📊', label: Res.get($r('app.string.profile_menu_reports')), route: '' },
@@ -99,7 +88,6 @@ struct ProfilePage {
           const u: Record<string, Object> = curUser.user;
           this.userName = (u['name'] as string) || (u['email'] as string) || Res.get($r('app.string.profile_user_default'));
           this.userEmail = (u['email'] as string) || '';
-          this.userPhone = (u['phone'] as string) || '';
           this.userTier = (u['tier'] as string) || 'free';
         }
       }
@@ -131,66 +119,35 @@ struct ProfilePage {
       return;
     }
 
-    // 端点 404/未就绪时静默降级：保留上次统计，不白屏不崩溃（FR-061）
-    try {
-      const resumeResp: ApiResponse<ResumeTotalResponse> =
-        await this.networkAdapter.get<ResumeTotalResponse>('/v1/resume/list');
-      if (resumeResp.success && resumeResp.data) {
-        this.resumeCount = resumeResp.data.total || 0;
-      }
+    const resumeResp: ApiResponse<ResumeTotalResponse> =
+      await this.networkAdapter.get<ResumeTotalResponse>('/v1/resume/list');
+    if (resumeResp.success && resumeResp.data) {
+      this.resumeCount = resumeResp.data.total || 0;
+    }
 
-      const quotaResp: ApiResponse<QuotaResponse> =
-        await this.networkAdapter.get<QuotaResponse>('/v1/quota');
-      if (quotaResp.success && quotaResp.data) {
-        const records: QuotaRecord[] = quotaResp.data.records || [];
-        for (let i = 0; i < records.length; i++) {
-          if (records[i].resource === 'ask') {
-            const remaining: number = (records[i].daily_limit || 0) - (records[i].used || 0);
-            this.askRemaining = remaining > 0 ? remaining : 0;
-            break;
-          }
+    const quotaResp: ApiResponse<QuotaResponse> =
+      await this.networkAdapter.get<QuotaResponse>('/v1/quota');
+    if (quotaResp.success && quotaResp.data) {
+      const records: QuotaRecord[] = quotaResp.data.records || [];
+      for (let i = 0; i < records.length; i++) {
+        if (records[i].resource === 'ask') {
+          const remaining: number = (records[i].daily_limit || 0) - (records[i].used || 0);
+          this.askRemaining = remaining > 0 ? remaining : 0;
+          break;
         }
       }
+    }
 
-      const reportsResp: ApiResponse<ReportsTotalResponse> =
-        await this.networkAdapter.get<ReportsTotalResponse>('/v1/reports/list');
-      if (reportsResp.success && reportsResp.data) {
-        this.reportCount = reportsResp.data.total || 0;
-      }
-    } catch (_e) {
-      // 统计拉取失败：保留现有数值即可
+    const reportsResp: ApiResponse<ReportsTotalResponse> =
+      await this.networkAdapter.get<ReportsTotalResponse>('/v1/reports/list');
+    if (reportsResp.success && reportsResp.data) {
+      this.reportCount = reportsResp.data.total || 0;
     }
   }
 
   onPageShow(): void {
     // 从简历页等子页返回时刷新统计（首次进入由 init 兜底，此时 networkAdapter 可能未就绪）
     this.refreshStats();
-  }
-
-  /** 手机号脱敏：138****5745（不足 7 位原样返回） */
-  maskPhone(phone: string): string {
-    if (phone.length >= 7) {
-      return `${phone.substring(0, 3)}****${phone.substring(phone.length - 4)}`;
-    }
-    return phone;
-  }
-
-  /** 退出登录二次确认（对标 706） */
-  confirmLogout(): void {
-    AlertDialog.show({
-      title: Res.get($r('app.string.jf_profile_logout')),
-      message: Res.get($r('app.string.jf_profile_logout_confirm')),
-      alignment: DialogAlignment.Center,
-      primaryButton: {
-        value: Res.get($r('app.string.jf_btn_cancel')),
-        action: () => {
-        }
-      },
-      secondaryButton: {
-        value: Res.get($r('app.string.jf_btn_confirm')),
-        action: () => this.handleLogout()
-      }
-    });
   }
 
   handleLogout(): void {
@@ -255,59 +212,38 @@ struct ProfilePage {
 
   @Builder
   buildUserCard() {
-    // 蓝色渐变用户信息卡：手机号 + 退出登录（对标 706）
     Column() {
+      // 头像
       Row() {
-        // 头像
-        Column() {
-          Text(this.userName.charAt(0))
-            .fontSize(24)
-            .fontColor('#007DFF')
-            .fontWeight(FontWeight.Bold)
-        }
-        .width(52).height(52)
-        .borderRadius(26)
-        .backgroundColor('#FFFFFF')
-        .justifyContent(FlexAlign.Center)
-
-        Column() {
-          Text(this.userPhone !== '' ? this.maskPhone(this.userPhone) : this.userName)
-            .fontSize(18).fontWeight(FontWeight.Bold).fontColor('#FFFFFF')
-          Text(this.userEmail)
-            .fontSize(12).fontColor('#D6E9FF')
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-            .margin({ top: 3 })
-          Text(this.getTierLabel(this.userTier))
-            .fontSize(10).fontWeight(FontWeight.Medium)
-            .fontColor('#E8F2FF')
-            .padding({ left: 8, right: 8, top: 2, bottom: 2 })
-            .backgroundColor('#33FFFFFF')
-            .borderRadius(10)
-            .margin({ top: 5 })
-        }
-        .alignItems(HorizontalAlign.Start)
-        .layoutWeight(1)
-        .margin({ left: 14 })
-
-        // 卡内退出登录（二次确认）
-        Text($r('app.string.jf_profile_logout'))
-          .fontSize(13)
+        Text(this.userName.charAt(0))
+          .fontSize(28)
           .fontColor('#FFFFFF')
-          .padding({ left: 14, right: 14, top: 7, bottom: 7 })
-          .backgroundColor('#33FFFFFF')
-          .borderRadius(18)
-          .onClick(() => this.confirmLogout())
       }
-      .width('100%')
-      .alignItems(VerticalAlign.Center)
+      .width(72).height(72)
+      .borderRadius(36)
+      .backgroundColor($r('app.color.harmony_blue'))
+      .justifyContent(FlexAlign.Center)
+
+      Text(this.userName)
+        .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#1F2937')
+        .margin({ top: 14 })
+
+      Text(this.userEmail)
+        .fontSize(13).fontColor('#9CA3AF')
+        .margin({ top: 4 })
+
+      Text(this.getTierLabel(this.userTier))
+        .fontSize(12).fontWeight(FontWeight.Medium)
+        .fontColor(this.getTierColor(this.userTier))
+        .padding({ left: 14, right: 14, top: 4, bottom: 4 })
+        .backgroundColor(this.getTierColor(this.userTier) + '18')
+        .borderRadius(20)
+        .margin({ top: 10 })
     }
     .width('100%')
-    .padding({ top: 24, bottom: 24, left: 20, right: 20 })
-    .linearGradient({
-      angle: 135,
-      colors: [['#007DFF', 0], ['#4DA6FF', 1]]
-    })
+    .padding({ top: 40, bottom: 28 })
+    .backgroundColor('#FFFFFF')
+    .alignItems(HorizontalAlign.Center)
   }
 
   @Builder
@@ -439,6 +375,6 @@ struct ProfilePage {
       .height(50)
       .width('100%')
       .margin({ left: 20, right: 20, top: 24 })
-      .onClick(() => this.confirmLogout())
+      .onClick(() => this.handleLogout())
   }
 }

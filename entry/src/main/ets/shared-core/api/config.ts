@@ -19,6 +19,12 @@ export interface ApiClientConfig {
 /** 本地联调开关：true → 本地网关源；false → 云端生产源 */
 export const USE_LOCAL_GATEWAY = false;
 
+/**
+ * 招聘会场景开关，必须与后端 JOBFAIR_ENABLED 一致。
+ * 默认关闭：母舰不出现招聘会专区，星途 Tab 保持原来的岗位页。
+ */
+export const JOBFAIR_ENABLED = false;
+
 /** 栈主机（ServBay Mac）网关入口，端口固定 3333；此值仅为兜底默认，
  *  实际联调地址可在设置页（SettingsPage → GatewayConfig）运行时修改，
  *  存 Preferences（local_gateway_origin），重启应用后生效——不再硬编码 IP */

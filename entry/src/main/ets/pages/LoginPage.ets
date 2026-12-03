@@ -28,8 +28,8 @@ const COUNTDOWN_SECONDS = 60;
 @Entry
 @Component
 struct LoginPage {
-  // ── 登录模式：sms（默认）| email ──
-  @State loginMode: string = 'sms';
+  // 登录默认走邮箱。短信是某一场招聘会的入场方式，不作为全站默认。
+  @State loginMode: string = 'email';
   // ── 短信模式状态 ──
   @State region: string = 'cn';
   @State phone: string = '';

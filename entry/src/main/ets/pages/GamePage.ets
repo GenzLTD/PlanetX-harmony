@@ -13,6 +13,7 @@ import { Colors, Spacing, Typography } from '../theme';
 import { AppTabBar } from '../components/AppTabBar';
 import { getPersonalityEmoji } from '../personality/personalityBank';
 import { JobFairContent } from '../common/JobFairContent';
+import { JOBFAIR_ENABLED } from '../shared-core/api/config';
 import { ExternalLinkDialog } from '../components/ExternalLinkDialog';
 
 @Entry
@@ -110,8 +111,9 @@ struct GamePage {
 
           this.buildProfileCard()
 
-          // 招聘会服务专区（对标 693）：P1/P3 功能导航枢纽，不影响下方既有功能入口
-          this.buildJobFairZone()
+          if (JOBFAIR_ENABLED) {
+            this.buildJobFairZone()
+          }
 
           this.buildFeatureEntries()
         }
@@ -266,7 +268,7 @@ struct GamePage {
         .margin({ bottom: Spacing.SpaceSM })
 
       this.zoneEntry('📅', $r('app.string.jf_zone_appointment'), $r('app.string.jf_zone_appointment_desc'), 'pages/AppointmentPage')
-      this.zoneEntry('💼', $r('app.string.jf_zone_jobs'), $r('app.string.jf_zone_jobs_desc'), 'pages/HomePage')
+      this.zoneEntry('💼', $r('app.string.jf_zone_jobs'), $r('app.string.jf_zone_jobs_desc'), 'pages/JobFairJobsPage')
       this.zoneEntry('🏢', $r('app.string.jf_zone_companies'), $r('app.string.jf_zone_companies_desc'), 'pages/CompanyListPage')
       this.zoneEntry('🗺', $r('app.string.jf_zone_venue'), $r('app.string.jf_zone_venue_desc'), 'pages/VenueGuidePage')
       this.zoneEntry('📜', $r('app.string.jf_zone_policy'), $r('app.string.jf_zone_policy_desc'), 'pages/TalentPolicyPage')

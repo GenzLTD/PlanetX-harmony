@@ -238,7 +238,7 @@ struct ServiceRecordsPage {
             titleText: Res.get($r('app.string.jf_records_empty')),
             actionLabel: Res.get($r('app.string.jf_menu_jobs')),
             onAction: () => {
-              router.pushUrl({ url: 'pages/HomePage' });
+              router.pushUrl({ url: 'pages/JobFairJobsPage' });
             }
           })
         }

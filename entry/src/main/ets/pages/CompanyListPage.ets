@@ -3,7 +3,7 @@
  *
  * GET  /v1/companies               → 名称/展位号搜索 + attendance 筛选 + 计数 + 分页
  * POST /v1/favorites               → 收藏切换（未登录引导登录）
- * 企业点击 → HomePage（company_id/company_name 路由参数，复用 US2 岗位列表视图）
+ * 企业点击 → JobFairJobsPage（company_id/company_name 路由参数，招聘会岗位列表）
  * 失败降级：错误态 + 重试，不白屏。
  */
 import { promptAction, router } from '@kit.ArkUI';
@@ -288,12 +288,12 @@ struct CompanyListPage {
     promptAction.showToast({ message: Res.get($r('app.string.jf_location_placeholder')), duration: 2000 });
   }
 
-  /** 企业点击 → 该企业岗位列表（复用 HomePage 岗位列表视图） */
+  /** 企业点击 → 该企业在本场招聘会的岗位列表 */
   goCompanyJobs(companyId: string): void {
     const row: JfCompanyItem | null = this.findCompany(companyId);
     const name: string = row !== null ? row.name : '';
     router.pushUrl({
-      url: 'pages/HomePage',
+      url: 'pages/JobFairJobsPage',
       params: {
         'company_id': companyId as Object,
         'company_name': name as Object
