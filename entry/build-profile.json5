@@ -1,6 +1,12 @@
 {
   "apiType": "stageMode",
   "buildOption": {
+    "arkOptions": {
+      "buildProfileFields": {
+        "USE_LOCAL_GATEWAY": false,
+        "LOCAL_GATEWAY_ORIGIN": ""
+      }
+    },
     "resOptions": {
       "copyCodeResource": {
         "enable": false

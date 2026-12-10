@@ -2306,7 +2306,7 @@
     },
     {
       "name": "settings_gateway_input_hint",
-      "value": "e.g. http://192.168.3.96:3333"
+      "value": "e.g. http://<host>:3333"
     },
     {
       "name": "settings_gateway_save",

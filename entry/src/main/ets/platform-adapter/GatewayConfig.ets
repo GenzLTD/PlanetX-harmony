@@ -12,7 +12,8 @@
 import { preferences } from '@kit.ArkData';
 import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { USE_LOCAL_GATEWAY, LOCAL_GATEWAY_ORIGIN, CLOUD_BASE } from '../shared-core/api/config';
+import { USE_LOCAL_GATEWAY, LOCAL_GATEWAY_ORIGIN } from '../shared-core/api/gatewayProfile';
+import { CLOUD_BASE } from '../shared-core/api/config';
 
 const TAG = 'GatewayConfig';
 const DOMAIN = 0x0003;

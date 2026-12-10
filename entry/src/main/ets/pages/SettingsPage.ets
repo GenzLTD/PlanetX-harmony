@@ -11,7 +11,8 @@ import { router } from '@kit.ArkUI';
 import { promptAction } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { GatewayConfig } from '../platform-adapter/GatewayConfig';
-import { USE_LOCAL_GATEWAY, LOCAL_GATEWAY_ORIGIN, CLOUD_BASE } from '../shared-core/api/config';
+import { USE_LOCAL_GATEWAY, LOCAL_GATEWAY_ORIGIN } from '../shared-core/api/gatewayProfile';
+import { CLOUD_BASE } from '../shared-core/api/config';
 import { Res } from '../common/Res';
 
 @Entry
