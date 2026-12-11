@@ -426,13 +426,14 @@ function readFileAsMultipart(absPath: string, fileName: string): MultipartPayloa
     );
     const tail: Uint8Array = encoder.encodeInto(`\r\n--${boundary}--\r\n`);
     const fileView: Uint8Array = new Uint8Array(fileBytes);
-    const body: Uint8Array = new Uint8Array(head.byteLength + fileView.byteLength + tail.byteLength);
+    const bodyBuf: ArrayBuffer = new ArrayBuffer(head.byteLength + fileView.byteLength + tail.byteLength);
+    const body: Uint8Array = new Uint8Array(bodyBuf);
     body.set(head, 0);
     body.set(fileView, head.byteLength);
     body.set(tail, head.byteLength + fileView.byteLength);
     const payload: MultipartPayload = {
       boundary: boundary,
-      body: body.buffer
+      body: bodyBuf
     };
     return payload;
   } finally {
