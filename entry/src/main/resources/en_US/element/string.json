@@ -1578,7 +1578,7 @@
     },
     {
       "name": "resume_upload_success",
-      "value": "Uploaded successfully"
+      "value": "Saved. Local parsing continues in the background"
     },
     {
       "name": "resume_uploading",
@@ -1679,6 +1679,10 @@
     {
       "name": "jd_match_matching",
       "value": "Matching..."
+    },
+    {
+      "name": "jd_match_refining",
+      "value": "Preliminary overlap. The local model is still writing comments"
     },
     {
       "name": "jd_match_step_result",

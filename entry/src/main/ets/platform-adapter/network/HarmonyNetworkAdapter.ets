@@ -4,7 +4,8 @@
  */
 
 import http from '@ohos.net.http';
-import request from '@ohos.request';
+import fs from '@ohos.file.fs';
+import util from '@ohos.util';
 import { common } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import type { ApiResponse, RequestOptions } from '../../shared-core/types';
@@ -122,8 +123,11 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
 
   /**
    * 文件上传
-   * - formData 为 UploadFileRequest（含 filePath）时：走 @ohos.request.uploadFile 真实 multipart 上传
+   * - formData 为 UploadFileRequest（含 filePath）时：用 @ohos.net.http 一次送完 multipart
    * - 其他形态：维持 JSON POST 兼容旧行为
+   *
+   * 不用 @ohos.request.uploadFile。那条链路对本地 HTTP 会在正文传完前以结果码 14
+   *（Request failed）失败，网关又会无超时地等剩余正文。
    */
   async upload<T>(url: string, formData: Object): Promise<ApiResponse<T>> {
     const fileReq: UploadFileRequest | null = asUploadFileRequest(formData);
@@ -134,80 +138,60 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
   }
 
   /**
-   * multipart 文件上传（@ohos.request.uploadFile）
-   * 目标服务端契约：multipart 字段名 file（resume-service :3003 /v1/resume/upload 等）
+   * multipart 文件上传。字段名 file，与 resume-service /v1/resume/upload 一致。
+   * 正文带 Content-Length，一次写完，不再走 uploadFile。
    */
   private async uploadMultipart<T>(url: string, fileReq: UploadFileRequest): Promise<ApiResponse<T>> {
-    if (!this.context) {
-      const noCtx: ApiResponse<T> = {
-        success: false,
-        error: createError(ERROR_CODES.NETWORK_ERROR, 'Upload unavailable: context not initialized')
-      };
-      return noCtx;
-    }
-
     const fullUrl: string = url.startsWith('http') ? url : `${this.baseUrl}${url}`;
     const fileName: string = fileReq.fileName && fileReq.fileName.length > 0 ? fileReq.fileName : 'resume.txt';
-
-    // uri 规则：internal:// 原样；沙箱 cacheDir 绝对路径转 internal://cache/ 相对路径
-    let fileUri: string = fileReq.filePath;
-    if (!fileUri.startsWith('internal://')) {
-      const cacheDir: string = this.context.cacheDir;
-      if (fileUri.startsWith(cacheDir + '/')) {
-        fileUri = 'internal://cache/' + fileUri.substring(cacheDir.length + 1);
-      } else {
-        fileUri = 'internal://cache/' + fileUri.substring(fileUri.lastIndexOf('/') + 1);
-      }
+    const absPath: string = this.resolveCachePath(fileReq.filePath);
+    if (absPath.length === 0) {
+      const missing: ApiResponse<T> = {
+        success: false,
+        error: createError(ERROR_CODES.NETWORK_ERROR, 'Upload unavailable: cannot resolve file path')
+      };
+      return missing;
     }
 
-    // 请求头：Bearer 透传（Content-Type 由平台自动设为 multipart/form-data + boundary）
-    const header: Record<string, string> = {};
-    if (this.authToken) {
-      header['Authorization'] = `Bearer ${this.authToken}`;
-    }
-
-    const uploadConfig: request.UploadConfig = {
-      url: fullUrl,
-      header: header,
-      method: 'POST',
-      files: [{
-        filename: fileName,
-        name: 'file',
-        uri: fileUri,
-        type: 'application/octet-stream'
-      }],
-      data: []
-    };
-
-    hilog.info(DOMAIN, 'HTTP', 'UPLOAD %{public}s → %{public}s (%{public}s)', fileName, fullUrl, fileUri);
-
+    let packed: MultipartPayload;
     try {
-      const taskStates: Array<request.TaskState> = await new Promise<Array<request.TaskState>>(
-        (resolve, reject) => {
-          request.uploadFile(this.context!, uploadConfig).then((uploadTask: request.UploadTask) => {
-            uploadTask.on('complete', (states: Array<request.TaskState>) => {
-              resolve(states);
-            });
-            uploadTask.on('fail', (states: Array<request.TaskState>) => {
-              reject(new UploadTaskFailError(states));
-            });
-          }).catch((err: Error) => {
-            reject(err);
-          });
-        }
-      );
-
-      // complete：message 为服务端响应体
-      const state: request.TaskState = taskStates.length > 0
-        ? taskStates[0]
-        : { path: '', responseCode: 0, message: '' };
-      return parseBodyResponse<T>(200, state.message || '');
+      packed = readFileAsMultipart(absPath, fileName);
     } catch (error) {
-      if (error instanceof UploadTaskFailError) {
-        // fail：message 通常为服务端错误响应体（如 {"error":"convert_failed",...}），按错误状态解析
-        const msg: string = error.taskStates.length > 0 ? (error.taskStates[0].message || '') : '';
-        return parseBodyResponse<T>(400, msg);
-      }
+      const errMsg: string = (error as Error).message || 'Failed to read file';
+      hilog.error(DOMAIN, 'HTTP', 'UPLOAD READ FAILED: %{public}s', errMsg);
+      const readFail: ApiResponse<T> = {
+        success: false,
+        error: createError(ERROR_CODES.NETWORK_ERROR, errMsg)
+      };
+      return readFail;
+    }
+
+    const httpRequest = http.createHttp();
+    hilog.info(DOMAIN, 'HTTP', 'UPLOAD %{public}s → %{public}s (%{public}d bytes)',
+      fileName, fullUrl, packed.body.byteLength);
+    try {
+      const headers: Record<string, string> = this.buildHeaders({
+        'Content-Type': `multipart/form-data; boundary=${packed.boundary}`
+      });
+      const httpOptions: http.HttpRequestOptions = {
+        method: http.RequestMethod.POST,
+        header: headers,
+        extraData: packed.body,
+        connectTimeout: this.timeout,
+        readTimeout: this.timeout
+      };
+      const response: http.HttpResponse = await new Promise<http.HttpResponse>((resolve, reject) => {
+        httpRequest.request(fullUrl, httpOptions, (err: Error, data: http.HttpResponse) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve(data);
+          }
+        });
+      });
+      hilog.info(DOMAIN, 'HTTP', 'UPLOAD %{public}s → %{public}d', fullUrl, response.responseCode);
+      return parseBodyResponse<T>(response.responseCode, (response.result as string) || '');
+    } catch (error) {
       const errMsg: string = (error as Error).message || 'Upload failed';
       hilog.error(DOMAIN, 'HTTP', 'UPLOAD FAILED: %{public}s', errMsg);
       const result: ApiResponse<T> = {
@@ -215,7 +199,24 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
         error: createError(ERROR_CODES.NETWORK_ERROR, errMsg)
       };
       return result;
+    } finally {
+      httpRequest.destroy();
     }
+  }
+
+  /** internal://cache/ 相对名还原到本应用沙箱；绝对路径原样使用。 */
+  private resolveCachePath(filePath: string): string {
+    const cachePrefix: string = 'internal://cache/';
+    if (filePath.startsWith(cachePrefix)) {
+      if (this.context === undefined) {
+        return '';
+      }
+      return `${this.context.cacheDir}/${filePath.substring(cachePrefix.length)}`;
+    }
+    if (filePath.startsWith('internal://')) {
+      return '';
+    }
+    return filePath;
   }
 
   /**
@@ -306,16 +307,6 @@ export class HarmonyNetworkAdapter implements INetworkAdapter {
 // 文件级工具
 // ============================================================
 
-/** upload 任务 fail 事件包装（携带 TaskState 列表以便读取服务端错误体） */
-class UploadTaskFailError extends Error {
-  readonly taskStates: Array<request.TaskState>;
-
-  constructor(states: Array<request.TaskState>) {
-    super('upload task failed');
-    this.taskStates = states;
-  }
-}
-
 /** 识别 formData 是否为文件上传请求（UploadFileRequest 形态） */
 function asUploadFileRequest(formData: Object): UploadFileRequest | null {
   const candidate: UploadFileRequest = formData as UploadFileRequest;
@@ -390,10 +381,61 @@ function parseBodyResponse<T>(statusCode: number, bodyStr: string): ApiResponse<
     };
     return result;
   } catch (e) {
+    const plain: string = bodyStr.trim();
+    const shown: string = plain.length > 0 ? plain.substring(0, 180) : 'Request failed';
     const result: ApiResponse<T> = {
       success: false,
-      error: createError(ERROR_CODES.INTERNAL_ERROR, 'Request failed')
+      error: createError(ERROR_CODES.INTERNAL_ERROR, shown)
     };
     return result;
+  }
+}
+
+interface MultipartPayload {
+  boundary: string;
+  body: ArrayBuffer;
+}
+
+function sanitizeUploadFileName(name: string): string {
+  let out: string = '';
+  for (let i = 0; i < name.length; i++) {
+    const ch: string = name.charAt(i);
+    if (ch === '"' || ch === '\r' || ch === '\n' || ch === '\\') {
+      out += '_';
+    } else {
+      out += ch;
+    }
+  }
+  return out.length > 0 ? out : 'resume.txt';
+}
+
+/** 把沙箱文件包成一段带 Content-Length 的 multipart，字段名为 file。 */
+function readFileAsMultipart(absPath: string, fileName: string): MultipartPayload {
+  const file: fs.File = fs.openSync(absPath, fs.OpenMode.READ_ONLY);
+  try {
+    const stat: fs.Stat = fs.statSync(absPath);
+    const fileBytes: ArrayBuffer = new ArrayBuffer(stat.size);
+    if (stat.size > 0) {
+      fs.readSync(file.fd, fileBytes);
+    }
+    const boundary: string = `LoomaResume${Date.now().toString(16)}`;
+    const safeName: string = sanitizeUploadFileName(fileName);
+    const encoder: util.TextEncoder = new util.TextEncoder();
+    const head: Uint8Array = encoder.encodeInto(
+      `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${safeName}"\r\nContent-Type: application/octet-stream\r\n\r\n`
+    );
+    const tail: Uint8Array = encoder.encodeInto(`\r\n--${boundary}--\r\n`);
+    const fileView: Uint8Array = new Uint8Array(fileBytes);
+    const body: Uint8Array = new Uint8Array(head.byteLength + fileView.byteLength + tail.byteLength);
+    body.set(head, 0);
+    body.set(fileView, head.byteLength);
+    body.set(tail, head.byteLength + fileView.byteLength);
+    const payload: MultipartPayload = {
+      boundary: boundary,
+      body: body.buffer
+    };
+    return payload;
+  } finally {
+    fs.closeSync(file);
   }
 }

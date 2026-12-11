@@ -54,6 +54,7 @@ interface JdMatchResultData {
 interface JdMatchResponseData {
   match_id: string;
   resume_id: string;
+  status?: string;
   result: JdMatchResultData;
 }
 
@@ -113,6 +114,8 @@ struct JdMatchPage {
   @State parsedJob: JdParsedJobInfo | null = null;
   @State selectedResumeId: string = '';
   @State isMatching: boolean = false;
+  @State matchRefining: boolean = false;
+  private matchPollToken: number = 0;
   @State matchScorePct: number = -1;
   @State matchReasons: string[] = [];
   @State matchGaps: string[] = [];
@@ -211,7 +214,7 @@ struct JdMatchPage {
   // ── 第二步：选定简历后开始匹配 ──
 
   async startMatch(): Promise<void> {
-    if (this.isMatching || this.networkAdapter === null) {
+    if (this.isMatching || this.matchRefining || this.networkAdapter === null) {
       return;
     }
     if (this.jdText.trim().length < 20) {
@@ -231,17 +234,15 @@ struct JdMatchPage {
       const resp: ApiResponse<JdMatchResponseData> =
         await this.networkAdapter.post<JdMatchResponseData>('/v1/jobs/jd-match', reqBody);
       if (resp.success && resp.data && resp.data.result) {
-        const result: JdMatchResultData = resp.data.result;
-        this.matchScorePct = Math.round((result.score ?? 0) * 100);
-        this.matchReasons = result.reasons || [];
-        this.matchGaps = result.gaps || [];
-        this.matchSuggestions = result.suggestions || [];
-        this.lastMatchId = resp.data.match_id;
-        // 新一轮初次匹配后清空上一轮深度结果与常驻城市（JD 变了基准要重取）
-        this.deepResult = null;
-        this.deepQccSource = '';
-        this.deepCompanyName = '';
-        this.showCityInput = false;
+        this.applyMatchResult(resp.data, true);
+        if (resp.data.status === 'pending') {
+          this.matchRefining = true;
+          const token: number = Date.now();
+          this.matchPollToken = token;
+          this.pollMatch(resp.data.match_id, token);
+        } else {
+          this.matchRefining = false;
+        }
       } else {
         promptAction.showToast({
           message: resp.error?.message || Res.get($r('app.string.jd_match_failed')),
@@ -253,6 +254,50 @@ struct JdMatchPage {
     } finally {
       this.isMatching = false;
     }
+  }
+
+  /** 先展示重合度。pending 时继续轮询，模型写回后再替换评语。 */
+  private applyMatchResult(data: JdMatchResponseData, resetDeep: boolean): void {
+    const result: JdMatchResultData = data.result;
+    this.matchScorePct = Math.round((result.score ?? 0) * 100);
+    this.matchReasons = result.reasons || [];
+    this.matchGaps = result.gaps || [];
+    this.matchSuggestions = result.suggestions || [];
+    this.lastMatchId = data.match_id;
+    if (resetDeep) {
+      this.deepResult = null;
+      this.deepQccSource = '';
+      this.deepCompanyName = '';
+      this.showCityInput = false;
+    }
+  }
+
+  private async pollMatch(matchId: string, token: number): Promise<void> {
+    for (let i = 0; i < 40; i++) {
+      await this.waitMs(3000);
+      if (this.matchPollToken !== token || this.networkAdapter === null) {
+        return;
+      }
+      const resp: ApiResponse<JdMatchResponseData> =
+        await this.networkAdapter.get<JdMatchResponseData>(`/v1/jobs/jd-match/${matchId}`);
+      if (!resp.success || !resp.data || !resp.data.result) {
+        continue;
+      }
+      if (resp.data.status === 'processed' || resp.data.status === 'partial') {
+        this.applyMatchResult(resp.data, false);
+        this.matchRefining = false;
+        return;
+      }
+    }
+    this.matchRefining = false;
+  }
+
+  private waitMs(ms: number): Promise<void> {
+    return new Promise<void>((resolve: () => void) => {
+      setTimeout(() => {
+        resolve();
+      }, ms);
+    });
   }
 
   // ── 第三步：深度匹配（钱多事少离家近，QCC 二次匹配）──
@@ -720,7 +765,7 @@ struct JdMatchPage {
           .height(44)
           .width('100%')
           .margin({ top: 16 })
-          .enabled(!this.isMatching)
+          .enabled(!this.isMatching && !this.matchRefining)
           .onClick(() => {
             this.startMatch();
           })
@@ -765,7 +810,7 @@ struct JdMatchPage {
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.harmony_blue'))
-          Text($r('app.string.jd_match_score_unit'))
+          Text(this.matchRefining ? $r('app.string.jd_match_refining') : $r('app.string.jd_match_score_unit'))
             .fontSize(12)
             .fontColor('#9CA3AF')
             .margin({ top: 2 })

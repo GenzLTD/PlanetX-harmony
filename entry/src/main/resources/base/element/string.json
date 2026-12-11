@@ -1578,7 +1578,7 @@
     },
     {
       "name": "resume_upload_success",
-      "value": "上传成功"
+      "value": "已保存，本地解析在后台进行"
     },
     {
       "name": "resume_uploading",
@@ -1679,6 +1679,10 @@
     {
       "name": "jd_match_matching",
       "value": "匹配中…"
+    },
+    {
+      "name": "jd_match_refining",
+      "value": "初步重合度，本地模型正在补充评语"
     },
     {
       "name": "jd_match_step_result",
