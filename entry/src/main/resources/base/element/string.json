@@ -3619,6 +3619,74 @@
     {
       "name": "jf_policy_qr_hint",
       "value": "扫描二维码查看该地市人才政策详情（占位二维码，待运营替换）"
+    },
+    {
+      "name": "fair_match_title",
+      "value": "智能撮合"
+    },
+    {
+      "name": "fair_match_subtitle",
+      "value": "用一份简历匹配全部在招岗位，生成 Top 排行与提升建议"
+    },
+    {
+      "name": "fair_step_filter",
+      "value": "期望条件（选填）"
+    },
+    {
+      "name": "fair_city_hint",
+      "value": "城市，如 深圳"
+    },
+    {
+      "name": "fair_attendance_any",
+      "value": "不限"
+    },
+    {
+      "name": "fair_attendance_offline",
+      "value": "线下参展"
+    },
+    {
+      "name": "fair_attendance_online",
+      "value": "仅线上"
+    },
+    {
+      "name": "fair_btn_start",
+      "value": "开始智能撮合"
+    },
+    {
+      "name": "fair_matching",
+      "value": "正在评估全部岗位…"
+    },
+    {
+      "name": "fair_result_title",
+      "value": "撮合结果"
+    },
+    {
+      "name": "fair_result_empty",
+      "value": "没有符合条件的岗位，试试放宽城市或参会方式"
+    },
+    {
+      "name": "fair_report_saved",
+      "value": "报告已保存，可随时回看"
+    },
+    {
+      "name": "fair_funnel_summary",
+      "value": "共评估 %s 个岗位 · 为你精选 Top %s"
+    },
+    {
+      "name": "fair_funnel_detail",
+      "value": "检索 %s → 预排 %s → 深度评估 %s"
+    },
+    {
+      "name": "fair_need_resume",
+      "value": "请选择一份简历"
+    },
+    {
+      "name": "fair_failed",
+      "value": "撮合失败，请稍后重试"
+    },
+    {
+      "name": "fair_expand_hint",
+      "value": "点击卡片查看亮点 / 差距 / 建议"
     }
   ]
 }

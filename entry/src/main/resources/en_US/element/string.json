@@ -2527,6 +2527,74 @@
     {
       "name": "profile_menu_legal",
       "value": "Privacy & Legal"
+    },
+    {
+      "name": "fair_match_title",
+      "value": "Smart Match"
+    },
+    {
+      "name": "fair_match_subtitle",
+      "value": "Match one resume against every open job for a ranked shortlist"
+    },
+    {
+      "name": "fair_step_filter",
+      "value": "Preferences (optional)"
+    },
+    {
+      "name": "fair_city_hint",
+      "value": "City, e.g. Shenzhen"
+    },
+    {
+      "name": "fair_attendance_any",
+      "value": "Any"
+    },
+    {
+      "name": "fair_attendance_offline",
+      "value": "On-site"
+    },
+    {
+      "name": "fair_attendance_online",
+      "value": "Online only"
+    },
+    {
+      "name": "fair_btn_start",
+      "value": "Start Smart Match"
+    },
+    {
+      "name": "fair_matching",
+      "value": "Evaluating all jobs…"
+    },
+    {
+      "name": "fair_result_title",
+      "value": "Match Results"
+    },
+    {
+      "name": "fair_result_empty",
+      "value": "No matching jobs. Try relaxing city or attendance filters"
+    },
+    {
+      "name": "fair_report_saved",
+      "value": "Report saved for later review"
+    },
+    {
+      "name": "fair_funnel_summary",
+      "value": "Evaluated %s jobs · Top %s for you"
+    },
+    {
+      "name": "fair_funnel_detail",
+      "value": "Scanned %s → Pre-ranked %s → Deep-scored %s"
+    },
+    {
+      "name": "fair_need_resume",
+      "value": "Please select a resume"
+    },
+    {
+      "name": "fair_failed",
+      "value": "Match failed, please try again later"
+    },
+    {
+      "name": "fair_expand_hint",
+      "value": "Tap a card for highlights / gaps / actions"
     }
   ]
 }

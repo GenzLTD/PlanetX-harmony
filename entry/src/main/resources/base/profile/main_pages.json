@@ -22,6 +22,7 @@
     "pages/VenueGuidePage",
     "pages/TalentPolicyPage",
     "pages/JdMatchPage",
+    "pages/FairMatchPage",
     "pages/AiChatPage",
     "pages/QuizGamePage",
     "pages/FleetPage",

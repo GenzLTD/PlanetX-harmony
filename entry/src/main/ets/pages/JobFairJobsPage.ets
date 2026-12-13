@@ -538,6 +538,45 @@ struct JobFairJobsPage {
         bottom: Spacing.SpaceSM
       })
 
+      // ── 智能撮合入口（fair_match.v1：一份简历匹配全部岗位） ──
+      Row() {
+        Text('🤝')
+          .fontSize(24)
+        Column() {
+          Text($r('app.string.fair_match_title'))
+            .fontSize(Typography.FontBody)
+            .fontWeight(Typography.WeightBold)
+            .fontColor(Colors.TextPrimary)
+          Text($r('app.string.fair_match_subtitle'))
+            .fontSize(11)
+            .fontColor(Colors.TextTertiary)
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .margin({ top: 2 })
+        }
+        .alignItems(HorizontalAlign.Start)
+        .layoutWeight(1)
+        .margin({ left: Spacing.SpaceMD })
+
+        Text('›')
+          .fontSize(22)
+          .fontColor(Colors.TextTertiary)
+      }
+      .width('100%')
+      .alignItems(VerticalAlign.Center)
+      .padding({
+        left: Spacing.SpaceMD,
+        right: Spacing.SpaceMD,
+        top: Spacing.SpaceSM,
+        bottom: Spacing.SpaceSM
+      })
+      .margin({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, bottom: Spacing.SpaceSM })
+      .backgroundColor(Colors.BgCard)
+      .borderRadius(Spacing.RadiusMD)
+      .onClick(() => {
+        router.pushUrl({ url: 'pages/FairMatchPage' });
+      })
+
       // ── 内容区：加载 / 错误 / 空态 / 列表 ──
       if (this.isLoading) {
         Column() {
