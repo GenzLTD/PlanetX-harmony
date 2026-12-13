@@ -21,7 +21,7 @@ export interface ApiClientConfig {
  * 招聘会场景开关，必须与后端 JOBFAIR_ENABLED 一致。
  * 默认关闭：母舰不出现招聘会专区，星途 Tab 保持原来的岗位页。
  */
-export const JOBFAIR_ENABLED = false;
+export const JOBFAIR_ENABLED = true;
 
 /** 云端生产源（CN 106） */
 export const CLOUD_BASE = 'https://api.szbolent.com';
