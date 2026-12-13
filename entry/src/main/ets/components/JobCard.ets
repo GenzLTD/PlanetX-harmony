@@ -24,6 +24,8 @@ export struct JobCard {
 
   /** 卡片点击（进岗位详情） */
   onTap?: (jobId: string) => void;
+  /** 岗位匹配（组装 JD 文本进 JdMatchPage） */
+  onMatch?: (jobId: string) => void;
   /** 收藏/取消收藏 */
   onFavorite?: (jobId: string) => void;
   /** 投递简历 */
@@ -149,6 +151,22 @@ export struct JobCard {
         })
 
         Blank()
+
+        if (this.onMatch) {
+          Text($r('app.string.jf_btn_match'))
+            .fontSize(Typography.FontCaption)
+            .fontWeight(Typography.WeightMedium)
+            .fontColor(Colors.HarmonyBlue)
+            .backgroundColor(Colors.TagBlueBg)
+            .borderRadius(Spacing.RadiusCapsule)
+            .padding({ left: Spacing.SpaceMD, right: Spacing.SpaceMD, top: 6, bottom: 6 })
+            .margin({ right: Spacing.SpaceSM })
+            .onClick(() => {
+              if (this.onMatch) {
+                this.onMatch(this.jobId);
+              }
+            })
+        }
 
         Text(this.isApplyDone() ? $r('app.string.jf_job_applied') : $r('app.string.jf_job_apply'))
           .fontSize(Typography.FontCaption)

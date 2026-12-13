@@ -38,6 +38,8 @@ interface JobRawRow {
   salary?: string;
   salary_range?: string;
   tags?: string[];
+  description?: string;
+  requirements?: string[];
   attendance?: string;
   boothNo?: string;
   booth_no?: string;
@@ -221,6 +223,8 @@ struct JobFairJobsPage {
       companyName: raw.company || '',
       location: raw.location || '',
       tags: raw.tags || [],
+      description: raw.description || '',
+      requirements: raw.requirements || [],
       attendance: raw.attendance || '',
       boothNo: raw.boothNo || raw.booth_no || '',
       companyId: raw.companyId || raw.company_id || '',
@@ -246,6 +250,8 @@ struct JobFairJobsPage {
       companyName: row.companyName,
       location: row.location,
       tags: row.tags,
+      description: row.description,
+      requirements: row.requirements,
       attendance: row.attendance,
       boothNo: row.boothNo,
       companyId: row.companyId,
@@ -306,6 +312,33 @@ struct JobFairJobsPage {
   /** 匹配按钮：进入 JD 智能匹配（AI 岗位匹配入口） */
   goMatch(): void {
     router.pushUrl({ url: 'pages/JdMatchPage' });
+  }
+
+  /**
+   * 岗位级匹配（复用星途链路 JobDetailPage.benchmarkThisJob 模式）：
+   * 把该岗位组装成 JD 文本，带入 JdMatchPage 预填 → 选简历 → /v1/jobs/match。
+   */
+  matchJob(jobId: string): void {
+    const row: JfJobItem | null = this.findJob(jobId);
+    if (row === null) {
+      return;
+    }
+    const lines: string[] = [row.title];
+    if (row.description.length > 0) {
+      lines.push(row.description);
+    }
+    if (row.requirements.length > 0) {
+      lines.push('任职要求：');
+      row.requirements.forEach((req: string, idx: number) => {
+        lines.push(`${idx + 1}. ${req}`);
+      });
+    }
+    if (row.description.length === 0 && row.requirements.length === 0) {
+      // 列表未带描述：退化为无预填的通用匹配入口
+      this.goMatch();
+      return;
+    }
+    router.pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
   }
 
   /** 收藏切换（未登录引导登录） */
@@ -567,6 +600,9 @@ struct JobFairJobsPage {
                 applied: job.applied,
                 onTap: (jobId: string) => {
                   this.goJobDetail(jobId);
+                },
+                onMatch: (jobId: string) => {
+                  this.matchJob(jobId);
                 },
                 onFavorite: (jobId: string) => {
                   this.toggleFavorite(jobId);

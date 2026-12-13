@@ -20,6 +20,10 @@ export interface JfJobItem {
   companyName: string;
   location: string;
   tags: string[];
+  /** 岗位描述（≤4000 字，匹配时组装 JD 文本用） */
+  description: string;
+  /** 任职要求 */
+  requirements: string[];
   /** online_offline | online_only | ''（未知） */
   attendance: string;
   boothNo: string;

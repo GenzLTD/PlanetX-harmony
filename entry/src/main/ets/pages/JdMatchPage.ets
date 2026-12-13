@@ -2,16 +2,13 @@
  * JD 智能匹配页 — 成长对标机制（从粘贴 JD 开始）
  *
  * 对接后端端点:
- *   POST /v1/jobs/parse        → JD 原文 → 结构化职位（回显确认目标岗位）
- *   POST /v1/jobs/jd-match     → { jd_text, resume_id } → 适配度分析
- *                                （服务端按 resume_id 校验归属后取 PG 简历全文，
- *                                  未脱敏文本只打本机 Ollama，结果落库 doc_type='jd_match'）
- *   POST /v1/jobs/jd-deep-match → { match_id, company_name, resident_city, resident_district }
- *                                → 「钱多事少离家近」深度匹配：QCC（企查查）MCP 企业数据
- *                                  + JD 薪资 + 用户常驻定位三维打分，结果追加写回 PG
+ *   POST /v1/jobs/parse  → JD 原文 → 结构化职位（回显确认目标岗位）
+ *   POST /v1/jobs/match  → { resume_id, job_description } → Tatha 多维匹配打分
+ *                          （服务端按 resume_id 校验归属后取简历全文；
+ *                            overall 0-100 + fit_bullets / gap_analysis / improvement_plan）
  *
- * 常驻定位：LocationKit 权限申请 → getCurrentLocation → 逆地理编码取城市/区；
- * 任一环节不可用（权限拒绝/开关关闭/编码服务不可用）降级为手动输入常驻城市。
+ * 深度匹配（钱多事少离家近）依赖 job-service 的 jd-deep-match 端点，云端 Python 后端
+ * 暂未实现，入口先隐藏；常驻定位逻辑保留，待后端支持后恢复。
  */
 import { promptAction, router } from '@kit.ArkUI';
 import { abilityAccessCtrl, common, Permissions } from '@kit.AbilityKit';
@@ -43,25 +40,44 @@ interface JdParseRequest {
   text: string;
 }
 
-/** /v1/jobs/jd-match 返回的适配度结果（英文键名契约，score 0-1） */
-interface JdMatchResultData {
-  score: number;
-  reasons: string[];
-  gaps: string[];
-  suggestions: string[];
+/** /v1/jobs/match 单条差距项（gap_analysis 元素） */
+interface JobMatchGapItem {
+  skill?: string;
+  gap?: string;
+  suggestion?: string;
 }
 
-interface JdMatchResponseData {
-  match_id: string;
-  resume_id: string;
-  status?: string;
-  result: JdMatchResultData;
+/** /v1/jobs/match 单条匹配结果的打分结构（Tatha 多维评分） */
+interface JobMatchScoreData {
+  overall?: number;
+  summary?: string;
+  fit_bullets?: string[];
+  gap_analysis?: JobMatchGapItem[];
+  improvement_plan?: string;
 }
 
-/** POST /v1/jobs/jd-match 请求体 */
-interface JdMatchRequest {
-  jd_text: string;
+/** /v1/jobs/match 返回的单条匹配结果（仅取用字段） */
+interface JobMatchItemData {
+  scores?: JobMatchScoreData;
+  fit_bullets?: string[];
+  gap_analysis?: JobMatchGapItem[];
+  improvement_plan?: string;
+}
+
+/** POST /v1/jobs/match 响应 */
+interface JobMatchListResponse {
+  matches?: JobMatchItemData[];
+  total_evaluated?: number;
+}
+
+/** POST /v1/jobs/match 请求体（resume_id + 单岗 JD 文本） */
+interface JobMatchListRequest {
   resume_id: string;
+  job_description: string;
+  job_title?: string;
+  job_company?: string;
+  job_location?: string;
+  job_salary_range?: string;
 }
 
 /** 深度匹配三维结果（英文键名契约，0-1 两位小数，-1 为未知） */
@@ -114,8 +130,6 @@ struct JdMatchPage {
   @State parsedJob: JdParsedJobInfo | null = null;
   @State selectedResumeId: string = '';
   @State isMatching: boolean = false;
-  @State matchRefining: boolean = false;
-  private matchPollToken: number = 0;
   @State matchScorePct: number = -1;
   @State matchReasons: string[] = [];
   @State matchGaps: string[] = [];
@@ -214,7 +228,7 @@ struct JdMatchPage {
   // ── 第二步：选定简历后开始匹配 ──
 
   async startMatch(): Promise<void> {
-    if (this.isMatching || this.matchRefining || this.networkAdapter === null) {
+    if (this.isMatching || this.networkAdapter === null) {
       return;
     }
     if (this.jdText.trim().length < 20) {
@@ -227,22 +241,18 @@ struct JdMatchPage {
     }
     this.isMatching = true;
     try {
-      const reqBody: JdMatchRequest = {
-        jd_text: this.jdText.trim(),
-        resume_id: this.selectedResumeId
+      const reqBody: JobMatchListRequest = {
+        resume_id: this.selectedResumeId,
+        job_description: this.jdText.trim(),
+        job_title: this.parsedJob !== null ? (this.parsedJob.position ?? '') : '',
+        job_company: this.parsedJob !== null ? (this.parsedJob.company ?? '') : '',
+        job_location: this.parsedJob !== null ? (this.parsedJob.location ?? '') : '',
+        job_salary_range: this.parsedJob !== null ? (this.parsedJob.salary_range ?? '') : ''
       };
-      const resp: ApiResponse<JdMatchResponseData> =
-        await this.networkAdapter.post<JdMatchResponseData>('/v1/jobs/jd-match', reqBody);
-      if (resp.success && resp.data && resp.data.result) {
-        this.applyMatchResult(resp.data, true);
-        if (resp.data.status === 'pending') {
-          this.matchRefining = true;
-          const token: number = Date.now();
-          this.matchPollToken = token;
-          this.pollMatch(resp.data.match_id, token);
-        } else {
-          this.matchRefining = false;
-        }
+      const resp: ApiResponse<JobMatchListResponse> =
+        await this.networkAdapter.post<JobMatchListResponse>('/v1/jobs/match', reqBody);
+      if (resp.success && resp.data && resp.data.matches && resp.data.matches.length > 0) {
+        this.applyMatchResult(resp.data.matches[0]);
       } else {
         promptAction.showToast({
           message: resp.error?.message || Res.get($r('app.string.jd_match_failed')),
@@ -256,48 +266,69 @@ struct JdMatchPage {
     }
   }
 
-  /** 先展示重合度。pending 时继续轮询，模型写回后再替换评语。 */
-  private applyMatchResult(data: JdMatchResponseData, resetDeep: boolean): void {
-    const result: JdMatchResultData = data.result;
-    this.matchScorePct = Math.round((result.score ?? 0) * 100);
-    this.matchReasons = result.reasons || [];
-    this.matchGaps = result.gaps || [];
-    this.matchSuggestions = result.suggestions || [];
-    this.lastMatchId = data.match_id;
-    if (resetDeep) {
-      this.deepResult = null;
-      this.deepQccSource = '';
-      this.deepCompanyName = '';
-      this.showCityInput = false;
-    }
+  /** 渲染单岗匹配结果：overall → 环形分，要点/差距/建议三列表。 */
+  private applyMatchResult(match: JobMatchItemData): void {
+    const scores: JobMatchScoreData = match.scores ?? {};
+    const overall: number = scores.overall ?? 0;
+    this.matchScorePct = Math.max(0, Math.min(100, Math.round(overall)));
+    this.matchReasons = this.collectReasons(scores, match);
+    this.matchGaps = this.formatGapItems(scores.gap_analysis ?? match.gap_analysis ?? []);
+    this.matchSuggestions = this.formatPlanLines(scores.improvement_plan ?? match.improvement_plan ?? '');
+    this.deepResult = null;
+    this.deepQccSource = '';
+    this.deepCompanyName = '';
+    this.showCityInput = false;
   }
 
-  private async pollMatch(matchId: string, token: number): Promise<void> {
-    for (let i = 0; i < 40; i++) {
-      await this.waitMs(3000);
-      if (this.matchPollToken !== token || this.networkAdapter === null) {
-        return;
-      }
-      const resp: ApiResponse<JdMatchResponseData> =
-        await this.networkAdapter.get<JdMatchResponseData>(`/v1/jobs/jd-match/${matchId}`);
-      if (!resp.success || !resp.data || !resp.data.result) {
+  private collectReasons(scores: JobMatchScoreData, match: JobMatchItemData): string[] {
+    const bullets: string[] =
+      (scores.fit_bullets && scores.fit_bullets.length > 0) ? scores.fit_bullets : (match.fit_bullets ?? []);
+    if (bullets.length > 0) {
+      return bullets;
+    }
+    const summary: string = (scores.summary ?? '').trim();
+    return summary.length > 0 ? [summary] : [];
+  }
+
+  private formatGapItems(gaps: JobMatchGapItem[]): string[] {
+    const lines: string[] = [];
+    for (const gap of gaps) {
+      const skill: string = (gap.skill ?? '').trim();
+      if (skill.length === 0) {
         continue;
       }
-      if (resp.data.status === 'processed' || resp.data.status === 'partial') {
-        this.applyMatchResult(resp.data, false);
-        this.matchRefining = false;
-        return;
+      const gapText: string = (gap.gap ?? '').trim();
+      const tip: string = (gap.suggestion ?? '').trim();
+      let line: string = skill;
+      if (gapText.length > 0) {
+        line += '：' + gapText;
       }
+      if (tip.length > 0) {
+        line += '（建议：' + tip + '）';
+      }
+      lines.push(line);
     }
-    this.matchRefining = false;
+    return lines;
   }
 
-  private waitMs(ms: number): Promise<void> {
-    return new Promise<void>((resolve: () => void) => {
-      setTimeout(() => {
-        resolve();
-      }, ms);
-    });
+  private formatPlanLines(plan: string): string[] {
+    const lines: string[] = [];
+    const rawLines: string[] = plan.split('\n');
+    for (const rawLine of rawLines) {
+      let line: string = rawLine.trim();
+      if (line.length === 0) {
+        continue;
+      }
+      line = line.replace(/^#+\s*/, '')
+        .replace(/^[-*]\s*/, '')
+        .replace(/^\d+[.、)]\s*/, '')
+        .replace(/\*\*/g, '')
+        .trim();
+      if (line.length > 0) {
+        lines.push(line);
+      }
+    }
+    return lines;
   }
 
   // ── 第三步：深度匹配（钱多事少离家近，QCC 二次匹配）──
@@ -765,7 +796,7 @@ struct JdMatchPage {
           .height(44)
           .width('100%')
           .margin({ top: 16 })
-          .enabled(!this.isMatching && !this.matchRefining)
+          .enabled(!this.isMatching)
           .onClick(() => {
             this.startMatch();
           })
@@ -810,7 +841,7 @@ struct JdMatchPage {
             .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor($r('app.color.harmony_blue'))
-          Text(this.matchRefining ? $r('app.string.jd_match_refining') : $r('app.string.jd_match_score_unit'))
+          Text($r('app.string.jd_match_score_unit'))
             .fontSize(12)
             .fontColor('#9CA3AF')
             .margin({ top: 2 })
@@ -828,8 +859,6 @@ struct JdMatchPage {
       this.buildResultList($r('app.string.jd_match_reasons'), this.matchReasons, '✓', '#059669')
       this.buildResultList($r('app.string.jd_match_gaps'), this.matchGaps, '!', '#D97706')
       this.buildResultList($r('app.string.jd_match_suggestions'), this.matchSuggestions, '→', '#2563EB')
-
-      this.buildDeepMatchSection()
     }
     .width('100%')
     .alignItems(HorizontalAlign.Start)
