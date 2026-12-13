@@ -21,6 +21,7 @@ import type { ResumeListItem, ResumeListResponse, ResumeUploadResult } from '../
 import { Colors, Spacing, Typography } from '../theme';
 import { AntiPeepGuard, canUseAntiPeep } from '../security/AntiPeepGuard';
 import { Res } from '../common/Res';
+import { JobFairConsent } from '../common/JobFairConsent';
 
 @Entry
 @Component
@@ -35,12 +36,14 @@ struct ResumePage {
 
   private resumeApi: ResumeApi | null = null;
   private authAdapter: IAuthAdapter | null = null;
+  private networkAdapter: INetworkAdapter | null = null;
   private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
 
   aboutToAppear(): void {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
+    this.networkAdapter = adapters.network;
     this.attachAntiPeepGuard();
     this.init();
   }
@@ -152,7 +155,15 @@ struct ResumePage {
         filePath: `internal://cache/${destPath.substring(destPath.lastIndexOf('/') + 1)}`,
         fileName: fileName
       };
-      const resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
+      let resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
+      // 新注册用户首次上传返回 403 consent_required：弹窗引导授权 jobseeker_core 后重试一次
+      if (!resp.success && resp.error !== undefined && resp.error.code === 'consent_required'
+        && this.networkAdapter !== null) {
+        const granted: boolean = await JobFairConsent.ensureJobseekerConsent(this.networkAdapter);
+        if (granted) {
+          resp = await this.resumeApi.upload(uploadReq);
+        }
+      }
       if (resp.success) {
         promptAction.showToast({ message: $r('app.string.resume_upload_success'), duration: 1500 });
         this.isLoading = true;

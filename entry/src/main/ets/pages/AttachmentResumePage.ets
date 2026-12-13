@@ -21,6 +21,7 @@ import type { ResumeListItem, ResumeListResponse, ResumeUploadResult, ResumeDele
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
 import { EmptyState } from '../components/EmptyState';
+import { JobFairConsent } from '../common/JobFairConsent';
 
 /** 客户端上传大小上限：20MB */
 const MAX_UPLOAD_BYTES: number = 20 * 1024 * 1024;
@@ -39,6 +40,7 @@ struct AttachmentResumePage {
 
   private resumeApi: ResumeApi | null = null;
   private authAdapter: IAuthAdapter | null = null;
+  private networkAdapter: INetworkAdapter | null = null;
 
   // ==================== 生命周期 ====================
 
@@ -46,6 +48,7 @@ struct AttachmentResumePage {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
+    this.networkAdapter = adapters.network;
   }
 
   onPageShow(): void {
@@ -164,7 +167,15 @@ struct AttachmentResumePage {
         filePath: `internal://cache/${destPath.substring(destPath.lastIndexOf('/') + 1)}`,
         fileName: fileName
       };
-      const resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
+      let resp: ApiResponse<ResumeUploadResult> = await this.resumeApi.upload(uploadReq);
+      // 首次使用返回 403 consent_required：弹窗引导授权 jobseeker_core 后重试一次
+      if (!resp.success && resp.error !== undefined && resp.error.code === 'consent_required'
+        && this.networkAdapter !== null) {
+        const granted: boolean = await JobFairConsent.ensureJobseekerConsent(this.networkAdapter);
+        if (granted) {
+          resp = await this.resumeApi.upload(uploadReq);
+        }
+      }
       if (resp.success) {
         // 替换语义：新附件上传成功后删除旧附件
         if (replaceId.length > 0) {
