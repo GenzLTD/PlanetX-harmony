@@ -40,11 +40,20 @@ interface SessionsRawResp {
 
 interface AppointmentRawResp {
   already_booked?: boolean;
+  appointment?: MineRecordRaw;
 }
 
 interface MineRecordRaw {
   id?: string;
   role?: string;
+  phone?: string;
+  name?: string;
+  id_type?: string;
+  id_number?: string;
+  city?: string;
+  university?: string;
+  education?: string;
+  major?: string;
   session_id?: string;
   submitted_at?: string;
   session_date?: string;
@@ -65,6 +74,15 @@ interface SessionRow {
   remaining: number;
   full: boolean;
   closed: boolean;
+}
+
+/** 已预约记录（归一化，详情弹窗展示用） */
+interface MineRecord {
+  role: string;
+  name: string;
+  sessionLabel: string;
+  venue: string;
+  submittedAt: string;
 }
 
 // ── 请求体 ──
@@ -104,6 +122,7 @@ struct AppointmentPage {
   @State sessions: SessionRow[] = [];
   @State booked: boolean = false;
   @State bookedLabel: string = '';
+  @State mineRecord: MineRecord | null = null;
 
   private networkAdapter: INetworkAdapter | null = null;
   private authAdapter: IAuthAdapter | null = null;
@@ -198,15 +217,30 @@ struct AppointmentPage {
         this.booked = true;
         this.bookedLabel = (first.session_date ? first.session_date : '') + ' ' +
           (first.session_time_slot ? first.session_time_slot : '');
+        this.mineRecord = this.normalizeMine(first);
       } else {
         this.booked = false;
         this.bookedLabel = '';
+        this.mineRecord = null;
       }
     } catch (e) {
       // 已预约态读取失败不阻断预约表单
       this.booked = false;
       this.bookedLabel = '';
+      this.mineRecord = null;
     }
+  }
+
+  /** 后端预约记录 → 页内展示模型 */
+  private normalizeMine(raw: MineRecordRaw): MineRecord {
+    return {
+      role: raw.role ? raw.role : 'candidate',
+      name: raw.name ? raw.name : '',
+      sessionLabel: (raw.session_date ? raw.session_date : '') + ' ' +
+        (raw.session_time_slot ? raw.session_time_slot : ''),
+      venue: raw.session_venue ? raw.session_venue : '',
+      submittedAt: raw.submitted_at ? raw.submitted_at : ''
+    };
   }
 
   // ==================== 校验（必填 * 定位提示） ====================
@@ -282,14 +316,22 @@ struct AppointmentPage {
         await this.networkAdapter.post<AppointmentRawResp>(APPOINTMENTS.BOOK, body);
       if (resp.success) {
         this.booked = true;
-        let label: string = '';
-        for (let i = 0; i < this.sessions.length; i++) {
-          if (this.sessions[i].id === this.selectedSessionId) {
-            label = this.sessions[i].label;
-            break;
+        // POST 201 响应携带完整预约记录，直接归一化供详情弹窗使用
+        const appt: MineRecordRaw | undefined = resp.data ? resp.data.appointment : undefined;
+        if (appt !== undefined) {
+          const rec: MineRecord = this.normalizeMine(appt);
+          this.mineRecord = rec;
+          this.bookedLabel = rec.sessionLabel;
+        } else {
+          let label: string = '';
+          for (let i = 0; i < this.sessions.length; i++) {
+            if (this.sessions[i].id === this.selectedSessionId) {
+              label = this.sessions[i].label;
+              break;
+            }
           }
+          this.bookedLabel = label;
         }
-        this.bookedLabel = label;
         promptAction.showToast({ message: Res.get($r('app.string.jf_appointment_ok')), duration: 2000 });
       } else {
         const errCode: string = resp.error ? resp.error.code : '';
@@ -352,6 +394,35 @@ struct AppointmentPage {
       onAccept: (value: TextPickerResult) => {
         const idx: number = value.index ? Number(value.index) : 0;
         this.education = options[idx];
+      }
+    });
+  }
+
+  // ==================== 已预约详情 ====================
+
+  /** 已预约态点击卡片：弹窗展示预约详情（对应文案「点击可查看」） */
+  private showMineDetail(): void {
+    const rec: MineRecord | null = this.mineRecord;
+    if (rec === null) {
+      return;
+    }
+    const roleLabel: string = rec.role === 'staff'
+      ? Res.get($r('app.string.jf_role_staff'))
+      : Res.get($r('app.string.jf_role_candidate'));
+    const lines: string[] = [
+      Res.getf($r('app.string.jf_detail_role'), roleLabel),
+      Res.getf($r('app.string.jf_detail_name'), rec.name),
+      Res.getf($r('app.string.jf_detail_session'), rec.sessionLabel),
+      Res.getf($r('app.string.jf_detail_venue'), rec.venue),
+      Res.getf($r('app.string.jf_detail_submitted_at'), rec.submittedAt)
+    ];
+    AlertDialog.show({
+      title: Res.get($r('app.string.jf_appointment_detail_title')),
+      message: lines.join('\n'),
+      confirm: {
+        value: Res.get($r('app.string.jf_btn_confirm')),
+        action: (): void => {
+        }
       }
     });
   }
@@ -555,6 +626,9 @@ struct AppointmentPage {
         .layoutWeight(1)
         .justifyContent(FlexAlign.Center)
         .padding({ left: Spacing.SpaceMD, right: Spacing.SpaceMD })
+        .onClick(() => {
+          this.showMineDetail();
+        })
       } else {
         Scroll() {
           Column() {

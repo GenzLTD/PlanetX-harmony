@@ -3181,6 +3181,30 @@
       "value": "已提交预约，点击可查看"
     },
     {
+      "name": "jf_appointment_detail_title",
+      "value": "预约详情"
+    },
+    {
+      "name": "jf_detail_role",
+      "value": "参会类别：%s"
+    },
+    {
+      "name": "jf_detail_name",
+      "value": "参会人：%s"
+    },
+    {
+      "name": "jf_detail_session",
+      "value": "参会场次：%s"
+    },
+    {
+      "name": "jf_detail_venue",
+      "value": "参会场馆：%s"
+    },
+    {
+      "name": "jf_detail_submitted_at",
+      "value": "提交时间：%s"
+    },
+    {
       "name": "jf_appointment_required",
       "value": "请填写%s"
     },
