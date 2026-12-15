@@ -104,6 +104,19 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 - Mac 局域网 IP 若变（DHCP），以当次 `ipconfig getifaddr en0` 为准，两端同步更新。
 - 模拟器（Mate 60 RS）已装当前构建，走 `10.0.2.2:3333`，可先跑通 5 步预演。
 
+### 真机实测记录（2026-12-15，设备 23E0224625013901，5/5 通过）
+
+以 `local-gateway.env`（USE_LOCAL_GATEWAY=true + 192.168.3.96:3333）重编译注入后真机跑通：
+1. 冷启动邮箱登录 pairtest 成功；2. 「我的」pairtest@looma.test + 免费版 + 简历 1；
+3. 职位库见钉住职位；4. 详情标题/公司与列表一致；5. 「对标此岗」→ 解析职位 → 点选简历(✓) → 开始匹配 → **85%**（差距/建议齐全，取证 `e2e-verify/shots/realdevice-jdmatch-85.jpeg`）。
+母舰页读出 🪐 INTJ · Lv.1 · 10 XP——星舰链（looma.db）真机端亦通。
+
+**真机自动化经验（重要）：**
+- verify_ui（截图驱动）在密码框场景失效：真机系统「安全键盘」+「密码保险箱」属安全窗，截屏被强制渲染全黑。跑前先关：设置 → 安全和隐私 → 密码保险箱（保存提示）；安全键盘无法关闭。
+- 可靠替代：`hdc shell uitest dumpLayout`（布局树含 text/bounds，不受安全窗遮蔽）+ `uitest uiInput click x y` 坐标盲驱。密码提交后即不再涉及安全窗，后续页面可正常截屏取证。
+- JD 匹配页交互顺序：解析职位 → **点选简历卡片出 ✓**（`selectedResumeId` 空则 startMatch 静默返回）→ 开始匹配；按钮 y 坐标随解析内容变长而下移，每次点击前以最新 dumpLayout 为准。
+- 底栏实际四字为 **母舰 / 问答 / 星途 / 我的**（冻结表写的是「求职」）：待与 iOS 当前端底栏比对——若 iOS 仍为「求职」则为必须同项失配，需两端统一命名或更新冻结表。
+
 ## 六、审计取证点
 
 - PG（genzltd，ServBay :5432）：`documents`、`consents`、`quota_records`

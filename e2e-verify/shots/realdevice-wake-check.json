@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "fb900301-727c-471c-9bb2-48c14ab33d17",
+    "createdAt": "2026-12-15T13:23:04.326Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-verify/shots/realdevice-wake-check.jpeg",
+      "sha256": "677d629e257615a2d2730527fc88a9ed98e686dc535c7bf05a5eafa929cd86f4"
+    },
+    "requirements": {
+      "text": "判断这张 HarmonyOS 真机截图当前显示的内容：是黑屏/锁屏/防窥遮罩，还是应用的登录页或主界面？如果可见，描述页面上的关键元素（输入框、按钮文字、底部 Tab、邮箱账号等）。",
+      "sha256": "1a74b9f2677570f72cea94e85ed9fed0bfc6981c3c827f5a765520ff86a828c6"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "状态栏图标",
+        "visual_evidence": "屏幕左上角可见三个并排的小图标，分别为绿色对话气泡、绿色盾牌和蓝色USB符号。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "状态栏图标通常由 Image 组件渲染，用于显示系统通知或状态指示。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "底部导航条",
+        "visual_evidence": "屏幕底部中央有一条细长的灰色横条，这是全面屏手势的指示条。",
+        "component_candidates": [
+          {
+            "name": "Divider",
+            "confidence": 0.8,
+            "reason": "视觉上表现为一条细线，类似于 Divider 组件，但在系统层级通常由系统绘制。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "黑色背景区域",
+        "visual_evidence": "屏幕绝大部分区域为纯黑色，无其他可见内容。",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.7,
+            "reason": "作为页面布局的容器，背景色设置为黑色。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "屏幕主体内容为空（黑屏），仅显示系统状态栏和底部手势条，可能处于应用启动前的黑屏阶段、锁屏状态或防窥模式。"
+    ],
+    "uncertainties": [
+      "无法确定当前是应用内的黑屏加载状态，还是系统级的锁屏/息屏界面，因为缺乏应用特有的 UI 元素（如 Logo、输入框等）。"
+    ]
+  }
+}

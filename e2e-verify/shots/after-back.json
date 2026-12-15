@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "c11c8b08-3261-49f8-b032-73189a5edadb",
+    "createdAt": "2026-12-15T13:34:52.021Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-verify/shots/after-back.jpeg",
+      "sha256": "ac6ab3f4344743f82f08233e4738404711267be6d1e025084760819395986977"
+    },
+    "requirements": {
+      "text": "描述这张 HarmonyOS 真机截图显示的内容：还是黑屏吗？如果可见，说明页面上有什么（登录页元素、弹窗、按钮文字、账号信息等），以及是否有「密码保险箱」或保存密码相关弹窗。",
+      "sha256": "35cdd2178846003dcff703c726043377c88cc02782537bad8751ef8cf6a5bb7a"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "状态栏",
+        "visual_evidence": "屏幕顶部显示时间 09:34，以及电池、信号、WiFi 等系统图标。",
+        "component_candidates": [
+          {
+            "name": "StatusBar",
+            "confidence": 0.95,
+            "reason": "HarmonyOS 系统级状态栏，显示系统信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "应用图标网格",
+        "visual_evidence": "屏幕主体区域排列着多个应用图标，如“左邻右家”、“途虎养车”、“新浪邮箱”等。",
+        "component_candidates": [
+          {
+            "name": "Grid",
+            "confidence": 0.9,
+            "reason": "用于展示应用图标的网格布局容器。"
+          },
+          {
+            "name": "ForEach",
+            "confidence": 0.8,
+            "reason": "用于循环渲染应用图标列表。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "应用图标",
+        "visual_evidence": "具体的 APP 图标，例如“途虎养车”图标右上角带有红色的数字角标“30”。",
+        "component_candidates": [
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "显示应用图标的图片组件。"
+          },
+          {
+            "name": "Badge",
+            "confidence": 0.95,
+            "reason": "显示在图标右上角的红色数字通知角标。"
+          },
+          {
+            "name": "Text",
+            "confidence": 0.9,
+            "reason": "显示应用名称的文本组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "页面指示器",
+        "visual_evidence": "屏幕中下方有一排小圆点，表示当前处于第几页桌面。",
+        "component_candidates": [
+          {
+            "name": "Indicator",
+            "confidence": 0.95,
+            "reason": "用于显示多页内容的分页指示器组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "底部 Dock 栏",
+        "visual_evidence": "屏幕最底部固定显示的一排常用应用图标，包括“头条”、“微信”等。",
+        "component_candidates": [
+          {
+            "name": "Row",
+            "confidence": 0.8,
+            "reason": "用于水平排列底部固定图标的布局容器。"
+          },
+          {
+            "name": "Image",
+            "confidence": 0.9,
+            "reason": "显示 Dock 栏中的应用图标。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "截图显示的是 HarmonyOS 手机的主屏幕（桌面）界面，背景为深色星球壁纸。",
+      "界面包含状态栏、应用图标网格、页面指示器和底部 Dock 栏。",
+      "未发现登录页元素、弹窗或密码保险箱相关内容。"
+    ],
+    "uncertainties": []
+  }
+}
