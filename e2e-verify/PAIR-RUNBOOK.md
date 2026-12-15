@@ -74,8 +74,9 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 - origin 钉死 `CLOUD_BASE`（https://api.szbolent.com，决策记录）：本地 JWT 到云端换票被拒 → 「还进不了会场」+ 服务端 message，属预期。
 - 剔除项：attest/晋升/解散/嵌套圈/鸿蒙内核实现/Rust 实现——内核全在云端会场（GFCC 围坐会场 HTML 实测 200/29KB）。
 - 真机已验（2026-12-15，设备 23E0224625013901）：入口在位、失败态完整——`还进不了会场 / Invalid token: token failed looma and supabase verification`（云端真实拒绝消息）。
-- 待验（需生产账号，云端不认 pairtest）：成功态——云端 JWT 换得 circle_token → 会场页真入场。
+- **成功态已验**（2026-12-15，同设备，生产账号 beta_admin@looma.test）：云端契约三连全通——`POST /v1/auth/login` 200（user_id 40fe2ca2-…-de9bd2edbe6f，free）→ `POST /v1/auth/bridge {target:"circle"}` 200（circle_token 三段 HS256，expires_in 2592000）→ 真机云模式构建（USE_LOCAL_GATEWAY=false）登录后 我的 → 🎪 围坐会场 → 会场完整渲染：`已入场：40fe2ca2-3c1…`（beta_admin 前缀）、「2 席位」、建圈/入座/旁观按钮、GFCC 页脚，无失败文案。取证 `e2e-verify/shots/realdevice-circlevenue-cloud.jpeg`。
 - 环境注意：Mac `/etc/hosts:17` 把 `api.szbolent.com` 钉到 127.0.0.1（历史遗留）——Mac 侧探云端须 `curl --resolve api.szbolent.com:443:106.52.73.17`，模拟器同样受影响；真机自带 DNS 不受影响。
+- 成功态自动化经验：云模式构建后真机须先 `bm clean -n com.szbolent.planetx -d` 清掉旧本地 token，再走 隐私协议双勾选 → 邮箱登录 tab → `uitest uiInput inputText` 填账号密码 → 新用户引导角色三选一（无跳过）；**ArkWeb 页面内容会进 dumpLayout**（heading/button 等语义节点），Web 内自动化无需截图，纯布局树可驱。
 
 ## 三、画面层（5 步短脚本，两端各跑，同一 Tab 截图）
 
