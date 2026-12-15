@@ -1277,6 +1277,34 @@
       "value": "AI 助手"
     },
     {
+      "name": "profile_menu_circle",
+      "value": "围坐会场"
+    },
+    {
+      "name": "circle_venue_title",
+      "value": "围坐会场"
+    },
+    {
+      "name": "circle_exchanging",
+      "value": "正在换入场票…"
+    },
+    {
+      "name": "circle_entry_failed",
+      "value": "还进不了会场"
+    },
+    {
+      "name": "circle_no_ticket",
+      "value": "会场入场票没有签发"
+    },
+    {
+      "name": "circle_need_login",
+      "value": "还没有登录"
+    },
+    {
+      "name": "circle_network_error",
+      "value": "网络请求失败"
+    },
+    {
       "name": "profile_menu_points",
       "value": "积分中心"
     },

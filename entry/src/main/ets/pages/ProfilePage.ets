@@ -66,6 +66,7 @@ struct ProfilePage {
     { icon: '💎', label: Res.get($r('app.string.profile_menu_pricing')), route: 'pages/PricingPage' },
     { icon: '📊', label: Res.get($r('app.string.profile_menu_reports')), route: '' },
     { icon: '🤖', label: Res.get($r('app.string.profile_menu_ai')), route: 'pages/AiChatPage' },
+    { icon: '🎪', label: Res.get($r('app.string.profile_menu_circle')), route: 'pages/CircleVenuePage' },
     { icon: '🛡️', label: Res.get($r('app.string.profile_menu_legal')), route: 'pages/LegalPage' },
     { icon: '⚙️', label: Res.get($r('app.string.profile_menu_settings')), route: 'pages/SettingsPage' },
   ];

@@ -69,6 +69,14 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 | 合伙人 | 只读看板 | 有发岗页 |
 | 匹配入口 | 求职页内分段（解析简历 / 匹配岗位） | 岗位卡「匹配」直达（/v1/jobs/match） |
 
+**围坐会场（2026-12-15 起两端同壳，内核仅云端）：**
+- 壳：我的 → 🎪 围坐会场 → 已登录 JWT 经 `POST /v1/auth/bridge {target:"circle"}` 换 `circle_token`（三段 HS256 格式校验，同 iOS）→ Web 组件开 `{CLOUD_BASE}/circle/`，document-start 注入 `sessionStorage.gfcc_circle_token`（ArkWeb `ScriptItem`，`domStorageAccess(true)` 必须，票不进 URL）。
+- origin 钉死 `CLOUD_BASE`（https://api.szbolent.com，决策记录）：本地 JWT 到云端换票被拒 → 「还进不了会场」+ 服务端 message，属预期。
+- 剔除项：attest/晋升/解散/嵌套圈/鸿蒙内核实现/Rust 实现——内核全在云端会场（GFCC 围坐会场 HTML 实测 200/29KB）。
+- 真机已验（2026-12-15，设备 23E0224625013901）：入口在位、失败态完整——`还进不了会场 / Invalid token: token failed looma and supabase verification`（云端真实拒绝消息）。
+- 待验（需生产账号，云端不认 pairtest）：成功态——云端 JWT 换得 circle_token → 会场页真入场。
+- 环境注意：Mac `/etc/hosts:17` 把 `api.szbolent.com` 钉到 127.0.0.1（历史遗留）——Mac 侧探云端须 `curl --resolve api.szbolent.com:443:106.52.73.17`，模拟器同样受影响；真机自带 DNS 不受影响。
+
 ## 三、画面层（5 步短脚本，两端各跑，同一 Tab 截图）
 
 账号 `pairtest@looma.test`。每步写死期望，失败即停：

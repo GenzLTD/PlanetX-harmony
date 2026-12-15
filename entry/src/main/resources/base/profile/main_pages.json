@@ -24,6 +24,7 @@
     "pages/JdMatchPage",
     "pages/FairMatchPage",
     "pages/AiChatPage",
+    "pages/CircleVenuePage",
     "pages/QuizGamePage",
     "pages/FleetPage",
     "pages/MatchPage",
