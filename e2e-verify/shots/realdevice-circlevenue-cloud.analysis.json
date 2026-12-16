@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "a0b6acb2-cfbc-4192-8947-a3dfbce9b8af",
+    "createdAt": "2026-12-15T15:56:48.560Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-verify/shots/realdevice-circlevenue-cloud.jpeg",
+      "sha256": "6ba976d30194fd1a62f3e3d78555c617a56a38f38d1ec26050369792a4b15e21"
+    },
+    "requirements": {
+      "text": "这是鸿蒙真机上「围坐会场」页面的截图：上方应有页面标题「围坐会场」+ 返回箭头，下方是 Web 组件加载的 GFCC 围坐会场（含「已入场：40fe2ca2…」「退出」按钮、「2 席位」、组织者 A 建圈输入框、「建圈」按钮、「入座 · 参与确认」「只旁观 · 先只看」按钮、底部「GFCC 围坐会场 · 令牌仅用于本次测评」页脚）。请确认：1) 会场内容是否完整渲染（非空白/非加载中/非错误态）；2) 是否出现「还进不了会场」等失败文案；3) 列出实际可见的主要元素。",
+      "sha256": "0a5bc79876979d70fd26fa45c2c674b6c502f51dcf5bfde711e562183390a95d"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "页面标题",
+        "visual_evidence": "顶部导航栏居中显示的文本「围坐会场」",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "ArkUI 中用于显示静态文本的基础组件，通常配合 Navigation 或 TitleBar 使用。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "返回按钮",
+        "visual_evidence": "顶部导航栏左侧的向左箭头图标",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.9,
+            "reason": "通常作为导航栏的自定义返回按钮或系统默认返回控件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "状态栏信息",
+        "visual_evidence": "页面顶部显示的「已入场：4...」文本",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示简单的状态文本信息。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "退出按钮",
+        "visual_evidence": "顶部右侧的圆角矩形按钮，内含文本「退出」",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "标准的幽灵按钮（Ghost Button）或描边按钮样式，用于次要操作。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "席位卡片",
+        "visual_evidence": "包含「2 席位」标题、说明文本及操作区的白色圆角矩形区域",
+        "component_candidates": [
+          {
+            "name": "Column",
+            "confidence": 0.9,
+            "reason": "作为容器组件，内部垂直排列了标题、文本、输入框和按钮。"
+          },
+          {
+            "name": "Card",
+            "confidence": 0.85,
+            "reason": "视觉上呈现为带有阴影或边框的卡片式布局。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "说明文本",
+        "visual_evidence": "卡片内关于「组织者 A」、「旁观 C」等规则的灰色小字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于展示多行说明性文字。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "议题名输入框",
+        "visual_evidence": "左侧标有「议题名」的输入区域，提示文字为「写一个真议题名...」",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "标准的单行文本输入组件，带有 Placeholder 提示。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "圈号输入框",
+        "visual_evidence": "右侧标有「圈号」的输入区域，提示文字为「链接已带时无需填写」",
+        "component_candidates": [
+          {
+            "name": "TextInput",
+            "confidence": 0.95,
+            "reason": "标准的单行文本输入组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "建圈按钮",
+        "visual_evidence": "左下方的蓝色实心按钮，文本为「建圈」",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "主要操作按钮（Primary Button），使用高亮背景色强调。"
+          }
+        ]
+      },
+      {
+        "id": "component-10",
+        "name": "入座按钮",
+        "visual_evidence": "右下方的描边按钮，文本为「入座 · 参与确认」",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "次要操作按钮，采用描边样式（Line Button）。"
+          }
+        ]
+      },
+      {
+        "id": "component-11",
+        "name": "旁观按钮",
+        "visual_evidence": "最下方的描边按钮，文本为「只旁观 · 先只看」",
+        "component_candidates": [
+          {
+            "name": "Button",
+            "confidence": 0.95,
+            "reason": "次要操作按钮，采用描边样式。"
+          }
+        ]
+      },
+      {
+        "id": "component-12",
+        "name": "页脚文本",
+        "visual_evidence": "底部灰色的「GFCC 围坐会场 · 令牌仅用于本次测评...」文字",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示底部的版权或提示信息，字体较小且颜色较浅。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面内容已完整渲染，无加载占位符或错误提示。",
+      "界面布局清晰，主要分为顶部导航、状态栏、核心操作卡片和底部页脚。",
+      "交互元素（输入框、按钮）状态正常，无禁用或异常样式。"
+    ],
+    "uncertainties": []
+  }
+}
