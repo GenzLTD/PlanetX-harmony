@@ -102,6 +102,7 @@
   3. 客户端 release 包在真机云模式下：注销闭环可用、专区显隐与配置一致。
 - **【关键路径标志】** ★**是**——这两个接口不上云端，提审包的注销功能与招聘会专区开关即为死功能，审核实测会直接驳回；**此门禁未通过前不得提交审核**。
 - 备忘：本地栈（localhost:5200/5300）接口契约已验证（T005/T010），云端复验走 `curl --resolve api.szbolent.com:443:106.52.73.17 ...`。
+- **✅ 云端验证记录（2026-12-16）**：宿主 `5260799` + 核 `ad9448e` 双线部署后全链路实测通过——①一次性账号注册→`POST /v1/account/delete` 200 `{"ok":true,"deleted":true}`；②`GET /v1/app-config/jobfair` 200 fail-safe 默认隐藏；③注销后死 JWT 在核路由（compliance）与宿主路由（account/delete 重放）均 401；④原邮箱登录 `invalid_credentials`。期间发现并修复云端缺口：核进程（thomas-core 独立部署）缺 `_resolve_user` deleted_at 检查（thomas-core PR #5/`ad9448e` 直推 main + looma-zervi PIN 同步 `5260799`），修复前死 JWT 在核面路由 200。**剩余**：③条款后半（release 签名包真机云模式冒烟）待发布证书就绪后随 ③④ 一并执行。
 
 ---
 
