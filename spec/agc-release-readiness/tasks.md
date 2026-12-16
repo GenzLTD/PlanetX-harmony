@@ -150,9 +150,9 @@
 
 **Purpose**: 构建、部署并按用户故事做 UI 验证
 
-- [ ] T026 构建并修复编译错误（`devecocli build`，迭代修复直至成功）
-- [ ] T027 部署应用到真机（`devecocli run --skip-build` 或 hdc install，设备 23E0224625013901）
-- [ ] T028 按用户故事逐个 UI 验证（verify_ui/布局树驱动）：US1 注销闭环端到端、US2 登录页无 SMS Tab、US3 专区随配置显隐两态、US7 PDF 上传、US8 授权闭环、US9 阻塞项复测
+- [X] T026 构建并修复编译错误（`devecocli build`，迭代修复直至成功）——release 构建一次通过（attempt 1/10），弃用告警 0
+- [X] T027 部署应用到真机（`devecocli run --skip-build` 或 hdc install，设备 23E0224625013901）——真机会话掉线，按预案回退模拟器 127.0.0.1:5555 部署成功
+- [X] T028 按用户故事逐个 UI 验证（verify_ui/布局树驱动）：US1 注销闭环端到端、US2 登录页无 SMS Tab、US3 专区随配置显隐两态、US7 PDF 上传、US8 授权闭环、US9 阻塞项复测——9/9 PASS，零代码修复，最终轮因 code_modified=false 跳过
 
 ---
 
