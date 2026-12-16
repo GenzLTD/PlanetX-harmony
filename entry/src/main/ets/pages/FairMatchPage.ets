@@ -9,7 +9,7 @@
  * 游客 401 → 引导登录；403 consent_required → 引导授权后重试一次；
  * 400 no_jobs / 空结果 → 空态提示放宽条件。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -145,15 +145,15 @@ struct FairMatchPage {
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   goUploadResume(): void {
-    router.pushUrl({ url: 'pages/ResumePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/ResumePage' });
   }
 
   selectAttendance(attendance: string): void {
@@ -166,7 +166,7 @@ struct FairMatchPage {
       return;
     }
     if (this.selectedResumeId.length === 0) {
-      promptAction.showToast({ message: Res.get($r('app.string.fair_need_resume')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.fair_need_resume')), duration: 2000 });
       return;
     }
     if (this.networkAdapter === null) {
@@ -189,7 +189,7 @@ struct FairMatchPage {
       }
       this.applyFairResponse(resp);
     } catch (_) {
-      promptAction.showToast({ message: Res.get($r('app.string.fair_failed')), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.fair_failed')), duration: 2500 });
     } finally {
       this.isMatching = false;
     }
@@ -225,7 +225,7 @@ struct FairMatchPage {
         return;
       }
       this.resultShown = false;
-      promptAction.showToast({
+      this.getUIContext().getPromptAction().showToast({
         message: message.length > 0 ? message : Res.get($r('app.string.fair_failed')),
         duration: 2500
       });

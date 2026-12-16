@@ -7,8 +7,8 @@
  * - false 时地址只读展示，发布形态的开关语义另行决策。
  */
 
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { common } from '@kit.AbilityKit';
 import { GatewayConfig } from '../platform-adapter/GatewayConfig';
 import { USE_LOCAL_GATEWAY, LOCAL_GATEWAY_ORIGIN } from '../shared-core/api/gatewayProfile';
@@ -25,7 +25,7 @@ struct SettingsPage {
   private context: common.Context | null = null;
 
   aboutToAppear(): void {
-    this.context = getContext(this);
+    this.context = this.getUIContext().getHostContext() ?? null;
     this.switchNote = USE_LOCAL_GATEWAY
       ? $r('app.string.settings_gateway_switch_on')
       : $r('app.string.settings_gateway_switch_off');
@@ -53,11 +53,11 @@ struct SettingsPage {
     }
     const origin: string = this.gatewayInput.trim();
     if (!this.isValidOrigin(origin)) {
-      promptAction.showToast({ message: $r('app.string.settings_gateway_invalid_toast'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.settings_gateway_invalid_toast'), duration: 2000 });
       return;
     }
     await GatewayConfig.setLocalGatewayOrigin(this.context, origin);
-    promptAction.showToast({ message: $r('app.string.settings_gateway_saved_toast'), duration: 2500 });
+    this.getUIContext().getPromptAction().showToast({ message: $r('app.string.settings_gateway_saved_toast'), duration: 2500 });
     await this.refresh();
   }
 
@@ -66,7 +66,7 @@ struct SettingsPage {
       return;
     }
     await GatewayConfig.clearLocalGatewayOrigin(this.context);
-    promptAction.showToast({ message: $r('app.string.settings_gateway_cleared_toast'), duration: 2500 });
+    this.getUIContext().getPromptAction().showToast({ message: $r('app.string.settings_gateway_cleared_toast'), duration: 2500 });
     await this.refresh();
   }
 
@@ -78,7 +78,7 @@ struct SettingsPage {
           .fontSize(15)
           .fontColor($r('app.color.harmony_blue'))
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
         Blank()
         Text($r('app.string.settings_title'))

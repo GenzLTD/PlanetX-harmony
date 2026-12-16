@@ -4,7 +4,7 @@
  * 保留系统语境：搜索条 / 小艺建议 / 元服务徽章 /「即用即走」
  * 单一强 CTA：「立即测试」胶囊按钮
  */
-import { router } from '@kit.ArkUI';
+
 import {
   RadiusCard,
   RadiusButton,
@@ -163,7 +163,7 @@ struct ServiceEntryPage {
             .fontColor(TextInverse)
             .shadow(ShadowCTA)
             .onClick(() => {
-              router.pushUrl({ url: 'pages/GamePage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/GamePage' });
             })
         }
         .width('100%')

@@ -6,7 +6,7 @@
  * URL 未配置（空串）时点「允许」提示「链接配置中」。
  */
 
-import { promptAction } from '@kit.ArkUI';
+import { UIContext } from '@kit.ArkUI';
 import { JobFairContent } from '../common/JobFairContent';
 import type { JfExternalLink } from '../common/JobFairContent';
 import { Res } from '../common/Res';
@@ -17,9 +17,13 @@ export class ExternalLinkDialog {
   static show(linkKey: string): void {
     const link: JfExternalLink = JobFairContent.getLink(linkKey);
     const title: string = Res.getf($r('app.string.jf_link_dialog_title'), link.displayName);
+    const uiContext: UIContext | undefined = UIContext.getLastFocusedUIContext();
+    if (uiContext === undefined) {
+      return; // 无前台 UI 实例时静默放弃弹窗
+    }
 
     // 对标 702/703：单行提示文字 + 取消/允许双按钮（AlertDialog 按钮形态要求 message 必填）
-    AlertDialog.show({
+    uiContext.showAlertDialog({
       message: title,
       alignment: DialogAlignment.Center,
       primaryButton: {
@@ -42,7 +46,11 @@ export class ExternalLinkDialog {
   /** 允许后执行跳转；URL 未配置提示「链接配置中」 */
   private static open(link: JfExternalLink): void {
     if (link.url.length === 0) {
-      promptAction.showToast({
+      const uiContext: UIContext | undefined = UIContext.getLastFocusedUIContext();
+      if (uiContext === undefined) {
+        return;
+      }
+      uiContext.getPromptAction().showToast({
         message: Res.get($r('app.string.jf_link_not_ready')),
         duration: 2000
       });

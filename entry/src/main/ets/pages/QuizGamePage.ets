@@ -5,8 +5,8 @@
  * 每题 POST /v1/game/answer 提交 { session_id, question_id, option_ids }，
  * 完成后 GET /v1/game/result 结算，GET /v1/game/history 展示历史。
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
@@ -75,14 +75,14 @@ struct QuizGamePage {
 
   private startSession(): void {
     if (this.gameApi === null) {
-      promptAction.showToast({ message: $r('app.string.quizgame_offline') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.quizgame_offline') });
       return;
     }
     this.starting = true;
     this.gameApi.startQuiz().then((resp) => {
       this.starting = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_start_fail_retry')) });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_start_fail_retry')) });
         return;
       }
       this.sessionId = resp.data.session_id;
@@ -97,7 +97,7 @@ struct QuizGamePage {
       this.mode = 'question';
     }).catch(() => {
       this.starting = false;
-      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
@@ -111,7 +111,7 @@ struct QuizGamePage {
     this.gameApi.answerQuiz(this.sessionId, this.currentQuestion.id, [this.selectedOptionId]).then((resp) => {
       this.answering = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_submit_fail_retry')) });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_submit_fail_retry')) });
         return;
       }
       const answer: QuizAnswerResponse = resp.data;
@@ -119,7 +119,7 @@ struct QuizGamePage {
       this.sessionScore += answer.score;
     }).catch(() => {
       this.answering = false;
-      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
@@ -154,7 +154,7 @@ struct QuizGamePage {
     this.gameApi.getQuizResult(this.sessionId).then((resp) => {
       this.resultLoading = false;
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_result_fail')) });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.quizgame_result_fail')) });
         return;
       }
       this.result = resp.data;
@@ -162,12 +162,12 @@ struct QuizGamePage {
       this.loadHistory();
     }).catch(() => {
       this.resultLoading = false;
-      promptAction.showToast({ message: $r('app.string.quizgame_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.quizgame_network_error') });
     });
   }
 
   private goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   /** 选项序号字母 */

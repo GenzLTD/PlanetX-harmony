@@ -8,7 +8,7 @@
  * 参会人员类别单选（求职者/工作人员，字段动态切换）；
  * 必填 * 标注 + 格式校验定位提示；提交成功与已预约态展示。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -247,7 +247,7 @@ struct AppointmentPage {
 
   private requireField(label: string, value: string): boolean {
     if (value.trim().length === 0) {
-      promptAction.showToast({
+      this.getUIContext().getPromptAction().showToast({
         message: Res.getf($r('app.string.jf_appointment_required'), label),
         duration: 2000
       });
@@ -267,7 +267,7 @@ struct AppointmentPage {
       return;
     }
     if (!/^\d{11}$/.test(this.phone.trim())) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_phone_invalid')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_phone_invalid')), duration: 2000 });
       return;
     }
     if (!this.requireField(Res.get($r('app.string.jf_field_name')), this.name)) {
@@ -332,29 +332,29 @@ struct AppointmentPage {
           }
           this.bookedLabel = label;
         }
-        promptAction.showToast({ message: Res.get($r('app.string.jf_appointment_ok')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_appointment_ok')), duration: 2000 });
       } else {
         const errCode: string = resp.error ? resp.error.code : '';
         if (errCode === 'already_booked') {
           this.booked = true;
-          promptAction.showToast({ message: Res.get($r('app.string.jf_appointment_dup')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_appointment_dup')), duration: 2500 });
           this.loadMine();
         } else if (errCode === 'session_full') {
-          promptAction.showToast({ message: Res.get($r('app.string.jf_session_full')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_session_full')), duration: 2500 });
           this.loadSessions();
         } else if (errCode === 'session_closed') {
-          promptAction.showToast({ message: Res.get($r('app.string.jf_session_closed')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_session_closed')), duration: 2500 });
           this.loadSessions();
         } else {
           const errMsg: string = resp.error ? resp.error.message : '';
-          promptAction.showToast({
+          this.getUIContext().getPromptAction().showToast({
             message: errMsg.length > 0 ? errMsg : Res.get($r('app.string.jf_load_fail')),
             duration: 2500
           });
         }
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2500 });
     } finally {
       this.isSubmitting = false;
     }
@@ -369,7 +369,7 @@ struct AppointmentPage {
       Res.get($r('app.string.jf_id_type_passport')),
       Res.get($r('app.string.jf_id_type_hmt'))
     ];
-    TextPickerDialog.show({
+    this.getUIContext().showTextPickerDialog({
       range: options,
       selected: 0,
       onAccept: (value: TextPickerResult) => {
@@ -388,7 +388,7 @@ struct AppointmentPage {
       Res.get($r('app.string.jf_degree_associate')),
       Res.get($r('app.string.jf_degree_other'))
     ];
-    TextPickerDialog.show({
+    this.getUIContext().showTextPickerDialog({
       range: options,
       selected: 2,
       onAccept: (value: TextPickerResult) => {
@@ -416,7 +416,7 @@ struct AppointmentPage {
       Res.getf($r('app.string.jf_detail_venue'), rec.venue),
       Res.getf($r('app.string.jf_detail_submitted_at'), rec.submittedAt)
     ];
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: Res.get($r('app.string.jf_appointment_detail_title')),
       message: lines.join('\n'),
       confirm: {
@@ -430,11 +430,11 @@ struct AppointmentPage {
   // ==================== 导航 ====================
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   // ==================== 通用 Builder ====================

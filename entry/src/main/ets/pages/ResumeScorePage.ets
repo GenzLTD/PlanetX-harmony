@@ -7,7 +7,7 @@
  * 评分/优化分段切换；空简历引导（在线 → 完善在线简历；附件 → 上传附件简历）。
  * 参数：segment: 'score' | 'improve'（默认 score）；source: 'online' | 'attachment'。
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -132,7 +132,7 @@ struct ResumeScorePage {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.networkAdapter = adapters.network;
     this.authAdapter = adapters.auth;
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const seg = params['segment'] as string;
       if (seg === 'improve') {
@@ -343,19 +343,19 @@ struct ResumeScorePage {
   // ==================== 导航 ====================
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   /** 空简历引导：在线 → 完善在线简历；附件 → 上传附件简历 */
   goFillResume(): void {
     if (this.source === 'attachment') {
-      router.pushUrl({ url: 'pages/AttachmentResumePage' });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/AttachmentResumePage' });
     } else {
-      router.pushUrl({ url: 'pages/OnlineResumePage' });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/OnlineResumePage' });
     }
   }
 

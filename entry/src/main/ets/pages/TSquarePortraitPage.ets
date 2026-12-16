@@ -6,7 +6,7 @@
  * 拒绝者回声卡：涌现策略含 mbti_rejector 时置顶（隐藏路径叙事接住）。
  * 结果留页不留档：不写 game_profiles/timeline，本页是一次照镜子。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import { MbtiApi } from '../shared-core/api/mbtiApi';
@@ -74,7 +74,7 @@ struct TSquarePortraitPage {
     }
     const text: string = this.inputText.trim();
     if (text.length < MIN_TEXT_LENGTH) {
-      promptAction.showToast({ message: Res.get($r('app.string.sp_input_too_short')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.sp_input_too_short')), duration: 2000 });
       return;
     }
     this.isAnalyzing = true;
@@ -157,7 +157,7 @@ struct TSquarePortraitPage {
       Text('‹')
         .fontSize(26)
         .fontColor(Colors.TextPrimary)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
       Column() {
         Text($r('app.string.sp_title'))
           .fontSize(Typography.FontHeading)
@@ -211,7 +211,7 @@ struct TSquarePortraitPage {
         .backgroundColor(Colors.Brand)
         .width('60%')
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')

@@ -1,12 +1,13 @@
 /**
- * 登录页 — 短信验证码登录（默认）+ 邮箱登录保留（招聘会 US1，对标 691）
+ * 登录页 — 邮箱登录/注册 + 华为账号一键登录（默认）；短信验证码登录代码保留
+ * （招聘会 US1，对标 691；提审版 LOGIN_SMS_ENABLED=false 时短信 Tab 不渲染，US2）
  *
  * 短信模式：粤聚英才品牌头 + 手机号验证码登录标题 + 大陆/港澳台身份切换 +
  * 手机号/验证码表单 + 获取验证码 60s 倒计时 + 「登录 / 注册」+
  * 「验证码30分钟有效，重新获取后旧验证码失效」提示 + 「取消并返回」。
  * 邮箱模式：保留既有邮箱登录/注册 + 华为账号一键登录（零回归）。
  */
-import { router, promptAction } from '@kit.ArkUI';
+
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
 import { authentication } from '@kit.AccountKit';
@@ -24,6 +25,12 @@ const PRIVACY_URL = 'https://genz.ltd/legal/privacy.html';
 const TERMS_URL = 'https://genz.ltd/legal/terms.html';
 const HUAWEI_RED = '#DB2D35';
 const COUNTDOWN_SECONDS = 60;
+
+/**
+ * 提审版短信登录编译期门（US2）：false 时短信登录 Tab 不渲染、默认落在邮箱 Tab。
+ * 短信登录相关方法、路由、状态代码全部保留，招聘会场景需要时改回 true 即可恢复。
+ */
+const LOGIN_SMS_ENABLED = false;
 
 @Entry
 @Component
@@ -129,7 +136,7 @@ struct LoginPage {
     try {
       const result: SmsSendCodeResult = await this.authAdapter.sendSmsCode(this.phone.trim(), this.region);
       if (result.success) {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_code_sent')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_code_sent')), duration: 1500 });
         this.startCountdown();
         // 开发通道：本地/联调环境回带验证码，自动填入便于验收（FR-012）
         if (result.devCode && result.devCode.length > 0) {
@@ -193,7 +200,7 @@ struct LoginPage {
     // 打开浏览器前进行外链安全检测（防钓鱼/防恶意）
     const result: UrlSafetyResult = await UrlSafety.check(url);
     if (result.verdict === UrlSafetyVerdict.RISK) {
-      AlertDialog.show({
+      this.getUIContext().showAlertDialog({
         title: $r('app.string.login_url_risk_title'),
         message: Res.getf($r('app.string.login_url_risk_message'), result.threatLabel, url),
         primaryButton: {
@@ -205,7 +212,7 @@ struct LoginPage {
       return;
     }
     try {
-      const ctx = getContext(this) as common.UIAbilityContext;
+      const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
       ctx.openLink(url);
     } catch (_e) {
       // 打开失败不阻断登录
@@ -273,7 +280,7 @@ struct LoginPage {
       loginRequest.forceLogin = true;
       loginRequest.state = util.generateRandomUUID();
 
-      const controller = new authentication.AuthenticationController(getContext(this));
+      const controller = new authentication.AuthenticationController(this.getUIContext().getHostContext() as common.UIAbilityContext);
       const response = await controller.executeRequest(loginRequest) as authentication.LoginWithHuaweiIDResponse;
 
       const authorizationCode = response.data?.authorizationCode;
@@ -323,12 +330,12 @@ struct LoginPage {
    * 无星际身份先进引导页选择，否则直接进母舰。
    */
   private async enterApp(): Promise<void> {
-    const ctx = getContext(this);
-    const identity: string = await IdentityStore.load(ctx);
+    const hostCtx: common.Context | undefined = this.getUIContext().getHostContext();
+    const identity: string = hostCtx !== undefined ? await IdentityStore.load(hostCtx) : '';
     if (identity.length === 0) {
-      router.replaceUrl({ url: 'pages/OnboardingPage' });
+      this.getUIContext().getRouter().replaceUrl({ url: 'pages/OnboardingPage' });
     } else {
-      router.replaceUrl({ url: 'pages/GamePage' });
+      this.getUIContext().getRouter().replaceUrl({ url: 'pages/GamePage' });
     }
   }
 
@@ -500,7 +507,7 @@ struct LoginPage {
         .fontColor(Colors.HarmonyBlue)
         .margin({ top: Spacing.SpaceXL })
         .onClick(() => {
-          router.back();
+          this.getUIContext().getRouter().back();
         })
     }
     .width('100%')
@@ -656,52 +663,54 @@ struct LoginPage {
           .fontColor(Colors.HarmonyBlue)
           .backgroundColor(Color.Transparent)
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
       }
       .width('100%')
       .padding({ left: Spacing.SpaceMD, top: Spacing.SpaceMS })
 
-      // 登录方式分段：短信（默认）/ 邮箱
-      Row() {
-        Text($r('app.string.jf_login_tab_sms'))
-          .fontSize(Typography.FontBody)
-          .fontWeight(this.loginMode === 'sms' ? Typography.WeightMedium : Typography.WeightNormal)
-          .fontColor(this.loginMode === 'sms' ? Colors.HarmonyBlue : Colors.TextSecondary)
-          .textAlign(TextAlign.Center)
-          .height(36)
-          .layoutWeight(1)
-          .backgroundColor(this.loginMode === 'sms' ? Colors.TagBlueBg : Colors.BgCard)
-          .borderRadius({ topLeft: Spacing.RadiusCapsule, bottomLeft: Spacing.RadiusCapsule })
-          .border({ width: 1, color: this.loginMode === 'sms' ? Colors.HarmonyBlue : Colors.BorderLight })
-          .onClick(() => {
-            this.loginMode = 'sms';
-            this.errorMsg = '';
-            this.successMsg = '';
-          })
+      // 登录方式分段：短信 / 邮箱（提审版 LOGIN_SMS_ENABLED=false 时不渲染，仅邮箱登录）
+      if (LOGIN_SMS_ENABLED) {
+        Row() {
+          Text($r('app.string.jf_login_tab_sms'))
+            .fontSize(Typography.FontBody)
+            .fontWeight(this.loginMode === 'sms' ? Typography.WeightMedium : Typography.WeightNormal)
+            .fontColor(this.loginMode === 'sms' ? Colors.HarmonyBlue : Colors.TextSecondary)
+            .textAlign(TextAlign.Center)
+            .height(36)
+            .layoutWeight(1)
+            .backgroundColor(this.loginMode === 'sms' ? Colors.TagBlueBg : Colors.BgCard)
+            .borderRadius({ topLeft: Spacing.RadiusCapsule, bottomLeft: Spacing.RadiusCapsule })
+            .border({ width: 1, color: this.loginMode === 'sms' ? Colors.HarmonyBlue : Colors.BorderLight })
+            .onClick(() => {
+              this.loginMode = 'sms';
+              this.errorMsg = '';
+              this.successMsg = '';
+            })
 
-        Text($r('app.string.jf_login_tab_email'))
-          .fontSize(Typography.FontBody)
-          .fontWeight(this.loginMode === 'email' ? Typography.WeightMedium : Typography.WeightNormal)
-          .fontColor(this.loginMode === 'email' ? Colors.HarmonyBlue : Colors.TextSecondary)
-          .textAlign(TextAlign.Center)
-          .height(36)
-          .layoutWeight(1)
-          .backgroundColor(this.loginMode === 'email' ? Colors.TagBlueBg : Colors.BgCard)
-          .borderRadius({ topRight: Spacing.RadiusCapsule, bottomRight: Spacing.RadiusCapsule })
-          .border({ width: 1, color: this.loginMode === 'email' ? Colors.HarmonyBlue : Colors.BorderLight })
-          .onClick(() => {
-            this.loginMode = 'email';
-            this.errorMsg = '';
-            this.successMsg = '';
-          })
+          Text($r('app.string.jf_login_tab_email'))
+            .fontSize(Typography.FontBody)
+            .fontWeight(this.loginMode === 'email' ? Typography.WeightMedium : Typography.WeightNormal)
+            .fontColor(this.loginMode === 'email' ? Colors.HarmonyBlue : Colors.TextSecondary)
+            .textAlign(TextAlign.Center)
+            .height(36)
+            .layoutWeight(1)
+            .backgroundColor(this.loginMode === 'email' ? Colors.TagBlueBg : Colors.BgCard)
+            .borderRadius({ topRight: Spacing.RadiusCapsule, bottomRight: Spacing.RadiusCapsule })
+            .border({ width: 1, color: this.loginMode === 'email' ? Colors.HarmonyBlue : Colors.BorderLight })
+            .onClick(() => {
+              this.loginMode = 'email';
+              this.errorMsg = '';
+              this.successMsg = '';
+            })
+        }
+        .width('100%')
+        .margin({ top: Spacing.SpaceSM })
       }
-      .width('100%')
-      .margin({ top: Spacing.SpaceSM })
 
       Scroll() {
         Column() {
-          if (this.loginMode === 'sms') {
+          if (LOGIN_SMS_ENABLED && this.loginMode === 'sms') {
             this.SmsLoginForm()
           } else {
             this.EmailLoginForm()

@@ -9,7 +9,7 @@
  *
  * 数据读 JobFairContent（场馆/分区/占位平面图资源）。
  */
-import { router, promptAction } from '@kit.ArkUI';
+
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
 import { JobFairContent } from '../common/JobFairContent';
@@ -96,7 +96,7 @@ struct VenueGuidePage {
 
   /** 企业位置定位占位入口（展位信息待公布） */
   locateCompany(): void {
-    promptAction.showToast({
+    this.getUIContext().getPromptAction().showToast({
       message: $r('app.string.jf_location_placeholder'),
       duration: 1500
     });
@@ -107,7 +107,7 @@ struct VenueGuidePage {
       this.isFullscreen = false;
       return;
     }
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   build() {

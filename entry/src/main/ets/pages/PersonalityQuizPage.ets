@@ -5,8 +5,8 @@
  * 进度挂在 EntryAbility 已 persist 的两个键上，杀进程后续答；不存 selectedIndex。
  * 不放 AppTabBar。
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import { Colors, Spacing, Typography } from '../theme';
@@ -42,7 +42,7 @@ struct PersonalityQuizPage {
       // 离线模式：仍可答完，同步会跳过
     }
 
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const src: string = (params['source'] as string) || '';
       if (src === 'hub' || src === 'match' || src === 'fleet' || src === 'retake') {
@@ -152,7 +152,7 @@ struct PersonalityQuizPage {
     this.submitLoading = true;
     this.syncPersonality(personality, () => {
       this.clearProgress();
-      router.replaceUrl({
+      this.getUIContext().getRouter().replaceUrl({
         url: 'pages/PersonalityResultPage',
         params: { 'type': personality.name, 'source': this.source }
       });
@@ -175,7 +175,7 @@ struct PersonalityQuizPage {
       return null;
     }).then((missionResp) => {
       if (missionResp !== null && missionResp.success && missionResp.data) {
-        promptAction.showToast({ message: $r('app.string.pquiz_toast_mission', missionResp.data.xp_earned), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.pquiz_toast_mission', missionResp.data.xp_earned), duration: 2000 });
       }
       onDone();
     }).catch(() => {
@@ -265,7 +265,7 @@ struct PersonalityQuizPage {
             .fontSize(13)
             .fontColor(Colors.TextTertiary)
             .onClick(() => {
-              router.back();
+              this.getUIContext().getRouter().back();
             })
         }
         .width('92%')

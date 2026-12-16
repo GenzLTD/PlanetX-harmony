@@ -3,12 +3,12 @@
  *
  * 对接后端端点:
  *   GET    /v1/resume/list         → 我的简历列表
- *   POST   /v1/resume/upload       → multipart 上传（字段名 file，仅 UTF-8 纯文本）
+ *   POST   /v1/resume/upload   → multipart 上传（字段名 file，.txt/.md/.pdf/.docx）
  *   删除与小程序、iOS 一样先不放出来。
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.5 规范实现
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { common } from '@kit.AbilityKit';
 import { picker } from '@kit.CoreFileKit';
 import fs from '@ohos.file.fs';
@@ -56,7 +56,11 @@ struct ResumePage {
   attachAntiPeepGuard(): void {
     this.antiPeepSupported = canUseAntiPeep();
     if (this.antiPeepSupported) {
-      this.antiPeepGuard.attach(getContext(this), (active: boolean): void => {
+      const guardCtx = this.getUIContext().getHostContext();
+      if (guardCtx === undefined) {
+        return;
+      }
+      this.antiPeepGuard.attach(guardCtx, (active: boolean): void => {
         this.antiPeepProtected = active;
       });
     }
@@ -107,27 +111,28 @@ struct ResumePage {
 
   /**
    * 选择文档 → 拷入沙箱 cache → multipart 上传 /v1/resume/upload → 刷新列表。
-   * 服务端仅接受 UTF-8 纯文本（PDF/DOCX 返回 convert_failed），故选择器过滤 .txt/.md。
+   * 支持 .txt/.md 纯文本与 .pdf/.docx 文档（云端 resume-service 解析）；
+   * 服务端解析失败返回 convert_failed 时提示换文件重试。
    */
   async pickAndUpload(): Promise<void> {
     if (this.isUploading || !this.resumeApi) {
       return;
     }
 
-    const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
-    // 1. 文档选择器（仅纯文本，对齐服务端 MarkItDown 未接入的现状）
+    // 1. 文档选择器（纯文本 + PDF/DOCX，云端 resume-service 已支持文档解析）
     let uris: Array<string> = [];
     try {
       const docPicker: picker.DocumentViewPicker = new picker.DocumentViewPicker(ctx);
       uris = await docPicker.select({
-        fileSuffixFilters: ['.txt', '.md'],
+        fileSuffixFilters: ['.txt', '.md', '.pdf', '.docx'],
         maxSelectNumber: 1
       });
     } catch (err) {
       const errMsg: string = (err as Error).message || '';
       if (errMsg.length > 0 && !errMsg.includes('cancel')) {
-        promptAction.showToast({ message: Res.getf($r('app.string.resume_picker_error'), errMsg), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.resume_picker_error'), errMsg), duration: 2000 });
       }
       return;
     }
@@ -165,21 +170,21 @@ struct ResumePage {
         }
       }
       if (resp.success) {
-        promptAction.showToast({ message: $r('app.string.resume_upload_success'), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.resume_upload_success'), duration: 1500 });
         this.isLoading = true;
         await this.loadResumes();
       } else {
         const errCode: string = resp.error?.code || '';
         const errMsg: string = resp.error?.message || Res.get($r('app.string.resume_upload_failed_retry'));
         if (errCode === 'convert_failed') {
-          promptAction.showToast({ message: $r('app.string.resume_txt_only'), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.resume_txt_only'), duration: 2500 });
         } else {
-          promptAction.showToast({ message: Res.getf($r('app.string.resume_upload_error'), errMsg), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.resume_upload_error'), errMsg), duration: 2500 });
         }
       }
     } catch (err) {
       const reason: string = (err as Error).message || Res.get($r('app.string.resume_unknown_error'));
-      promptAction.showToast({ message: Res.getf($r('app.string.resume_upload_error'), reason), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.resume_upload_error'), reason), duration: 2500 });
     } finally {
       // 4. 清理沙箱临时文件
       try {
@@ -195,7 +200,7 @@ struct ResumePage {
   // ── 导航 ──
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   // ── 格式化 ──
@@ -328,7 +333,7 @@ struct ResumePage {
         .width(160)
         .margin({ top: 20 })
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')

@@ -3,7 +3,7 @@
  * 六扇门：职业/身份/诗/信任/自我/迷雾。锁定态显示迷雾遮罩而非隐藏。
  * 域名与 icon/color 与后端 DOMAIN_CONTENT 逐字对齐。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
 
@@ -72,7 +72,7 @@ struct DomainGatePage {
       Text('‹')
         .fontSize(26)
         .fontColor(Colors.TextPrimary)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
       Column() {
         Text($r('app.string.gate_title'))
           .fontSize(Typography.FontHeading)
@@ -160,16 +160,16 @@ struct DomainGatePage {
     .borderRadius(Spacing.RadiusLG)
     .margin({ top: Spacing.SpaceLG })
     .onClick(() => {
-      router.pushUrl({ url: 'pages/QuizGamePage' });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/QuizGamePage' });
     })
   }
 
   private openGate(gate: DomainGateItem): void {
     if (!gate.unlocked) {
-      promptAction.showToast({ message: Res.get($r('app.string.gate_locked')), duration: 1500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.gate_locked')), duration: 1500 });
       return;
     }
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/NarrativeDomainPage',
       params: { 'domain': gate.name, 'color': gate.color, 'icon': gate.icon }
     });

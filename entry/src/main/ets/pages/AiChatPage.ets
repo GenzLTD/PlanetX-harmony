@@ -11,7 +11,7 @@
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.6 规范实现
  */
-import { router, promptAction } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -213,7 +213,7 @@ struct AiChatPage {
     if (!this.networkAdapter) {
       return false;
     }
-    const dialog = await promptAction.showDialog({
+    const dialog = await this.getUIContext().getPromptAction().showDialog({
       title: $r('app.string.chat_consent_dialog_title'),
       message: $r('app.string.chat_consent_dialog_message'),
       buttons: [
@@ -264,7 +264,7 @@ struct AiChatPage {
   // ── 导航 ──
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   /** 点击快捷问题即发送（复用 /v1/ask 链路，US10） */

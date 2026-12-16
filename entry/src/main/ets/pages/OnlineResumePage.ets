@@ -7,7 +7,7 @@
  * 功能标签：评分 / 优化 / 匹配 / 预览导出（预览导出为页内切换）
  * 四板块动态增删 + 清空全部内容（二次确认）+ 必填校验提示。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -345,14 +345,14 @@ struct OnlineResumePage {
   async saveDoc(): Promise<void> {
     // 必填校验：姓名 / 手机号
     if (this.name.trim().length === 0) {
-      promptAction.showToast({
+      this.getUIContext().getPromptAction().showToast({
         message: Res.getf($r('app.string.jf_field_required'), Res.get($r('app.string.jf_field_name'))),
         duration: 2000
       });
       return;
     }
     if (this.phone.trim().length === 0) {
-      promptAction.showToast({
+      this.getUIContext().getPromptAction().showToast({
         message: Res.getf($r('app.string.jf_field_required'), Res.get($r('app.string.jf_field_phone'))),
         duration: 2000
       });
@@ -367,13 +367,13 @@ struct OnlineResumePage {
       const resp: ApiResponse<object> =
         await this.networkAdapter.put<object>(ONLINE_RESUME.SAVE, body);
       if (resp.success) {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_resume_saved')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_resume_saved')), duration: 1500 });
       } else {
         const msg: string = resp.error ? resp.error.message : Res.get($r('app.string.jf_resume_save_fail'));
-        promptAction.showToast({ message: msg, duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: msg, duration: 2000 });
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_resume_save_fail')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_resume_save_fail')), duration: 2000 });
     } finally {
       this.isSaving = false;
     }
@@ -387,7 +387,7 @@ struct OnlineResumePage {
       return;
     }
     if (text.trim().length === 0) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_score_empty_guide')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_score_empty_guide')), duration: 2000 });
       return;
     }
     this.isPolishing = true;
@@ -409,7 +409,7 @@ struct OnlineResumePage {
           }
         }
         if (example.length > 0) {
-          AlertDialog.show({
+          this.getUIContext().showAlertDialog({
             title: Res.get($r('app.string.jf_ai_polish')),
             message: example,
             primaryButton: {
@@ -425,7 +425,7 @@ struct OnlineResumePage {
             }
           });
         } else {
-          AlertDialog.show({
+          this.getUIContext().showAlertDialog({
             title: Res.get($r('app.string.jf_ai_polish')),
             message: advice.length > 0 ? advice : Res.get($r('app.string.jf_polish_ok')),
             primaryButton: {
@@ -436,10 +436,10 @@ struct OnlineResumePage {
           });
         }
       } else {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_polish_fail')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_polish_fail')), duration: 2000 });
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_polish_fail')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_polish_fail')), duration: 2000 });
     } finally {
       this.isPolishing = false;
     }
@@ -589,21 +589,21 @@ struct OnlineResumePage {
 
   /** 功能标签：评分 / 优化 / 匹配 / 预览导出 */
   goScore(): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/ConfirmServicePage',
       params: { 'service': 'score' as Object, 'source': 'online' as Object } as Record<string, Object>
     });
   }
 
   goOptimize(): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/ResumeScorePage',
       params: { 'segment': 'improve' as Object, 'source': 'online' as Object } as Record<string, Object>
     });
   }
 
   goMatch(): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/ConfirmServicePage',
       params: { 'service': 'match' as Object, 'source': 'online' as Object } as Record<string, Object>
     });
@@ -628,7 +628,7 @@ struct OnlineResumePage {
 
   /** 清空全部内容（二次确认） */
   confirmClearAll(): void {
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: Res.get($r('app.string.jf_clear_all')),
       message: Res.get($r('app.string.jf_clear_confirm')),
       primaryButton: {
@@ -655,11 +655,11 @@ struct OnlineResumePage {
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   // ==================== 通用 Builder ====================

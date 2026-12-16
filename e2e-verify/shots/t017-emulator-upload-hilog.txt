@@ -1,0 +1,2 @@
+12-16 15:36:25.743 21623 21623 I A00001/HTTP: UPLOAD corrupt_resume.pdf → https://api.szbolent.com/v1/resume/upload (234 bytes)
+12-16 15:36:25.864 21623 21623 I A00001/HTTP: UPLOAD https://api.szbolent.com/v1/resume/upload → 422

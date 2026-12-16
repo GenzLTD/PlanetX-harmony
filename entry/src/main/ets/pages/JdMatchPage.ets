@@ -10,7 +10,7 @@
  * 深度匹配（钱多事少离家近）依赖 job-service 的 jd-deep-match 端点，云端 Python 后端
  * 暂未实现，入口先隐藏；常驻定位逻辑保留，待后端支持后恢复。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { abilityAccessCtrl, common, Permissions } from '@kit.AbilityKit';
 import { geoLocationManager } from '@kit.LocationKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
@@ -156,7 +156,7 @@ struct JdMatchPage {
     this.networkAdapter = adapters.network;
     this.resumeApi = new ResumeApi(adapters.network);
     this.authAdapter = adapters.auth;
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const jdPrefill = (params['jdText'] as string) || '';
       if (jdPrefill) {
@@ -202,7 +202,7 @@ struct JdMatchPage {
       return;
     }
     if (this.jdText.trim().length < 20) {
-      promptAction.showToast({ message: $r('app.string.jd_match_need_jd'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_need_jd'), duration: 2000 });
       return;
     }
     this.isParsing = true;
@@ -213,13 +213,13 @@ struct JdMatchPage {
       if (resp.success && resp.data && resp.data.parsed) {
         this.parsedJob = resp.data.parsed;
       } else {
-        promptAction.showToast({
+        this.getUIContext().getPromptAction().showToast({
           message: resp.error?.message || Res.get($r('app.string.jd_match_parse_failed')),
           duration: 2500
         });
       }
     } catch (_) {
-      promptAction.showToast({ message: $r('app.string.jd_match_parse_failed'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_parse_failed'), duration: 2500 });
     } finally {
       this.isParsing = false;
     }
@@ -232,11 +232,11 @@ struct JdMatchPage {
       return;
     }
     if (this.jdText.trim().length < 20) {
-      promptAction.showToast({ message: $r('app.string.jd_match_need_jd'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_need_jd'), duration: 2000 });
       return;
     }
     if (this.selectedResumeId.length === 0) {
-      promptAction.showToast({ message: $r('app.string.jd_match_need_resume'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_need_resume'), duration: 2000 });
       return;
     }
     this.isMatching = true;
@@ -254,13 +254,13 @@ struct JdMatchPage {
       if (resp.success && resp.data && resp.data.matches && resp.data.matches.length > 0) {
         this.applyMatchResult(resp.data.matches[0]);
       } else {
-        promptAction.showToast({
+        this.getUIContext().getPromptAction().showToast({
           message: resp.error?.message || Res.get($r('app.string.jd_match_failed')),
           duration: 2500
         });
       }
     } catch (_) {
-      promptAction.showToast({ message: $r('app.string.jd_match_failed'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_failed'), duration: 2500 });
     } finally {
       this.isMatching = false;
     }
@@ -353,7 +353,7 @@ struct JdMatchPage {
     this.deepLocating = true;
     this.showCityInput = false;
     try {
-      const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+      const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
       const atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
       const perms: Array<Permissions> = [
         'ohos.permission.APPROXIMATELY_LOCATION',
@@ -384,13 +384,13 @@ struct JdMatchPage {
       if (this.deepCity.length === 0) {
         // 权限拒绝 / 定位开关关闭 / 逆地理不可用 → 手动输入兜底
         this.showCityInput = true;
-        promptAction.showToast({ message: $r('app.string.jd_deep_need_city'), duration: 2500 });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_deep_need_city'), duration: 2500 });
       } else {
         await this.startDeepMatch();
       }
     } catch (_) {
       this.showCityInput = true;
-      promptAction.showToast({ message: $r('app.string.jd_deep_need_city'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_deep_need_city'), duration: 2500 });
     } finally {
       this.deepLocating = false;
     }
@@ -446,13 +446,13 @@ struct JdMatchPage {
         this.deepQccSource = resp.data.deep_match.qcc?.source ?? '';
         this.deepCompanyName = resp.data.deep_match.company_name ?? '';
       } else {
-        promptAction.showToast({
+        this.getUIContext().getPromptAction().showToast({
           message: resp.error?.message || Res.get($r('app.string.jd_deep_failed')),
           duration: 2500
         });
       }
     } catch (_) {
-      promptAction.showToast({ message: $r('app.string.jd_deep_failed'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_deep_failed'), duration: 2500 });
     } finally {
       this.isDeepMatching = false;
     }
@@ -477,11 +477,11 @@ struct JdMatchPage {
   // ── 导航与格式化 ──
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goUploadResume(): void {
-    router.pushUrl({ url: 'pages/ResumePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/ResumePage' });
   }
 
   formatDate(dateStr: string): string {
@@ -589,7 +589,7 @@ struct JdMatchPage {
         .width(160)
         .margin({ top: 20 })
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')

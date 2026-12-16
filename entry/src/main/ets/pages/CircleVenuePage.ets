@@ -10,7 +10,7 @@
  * origin 钉死 CLOUD_BASE（决策 2026-12-15）：本地联调时本地 JWT 到
  * 云端换票被拒 → 展示失败态「还进不了会场」，属预期行为。
  */
-import { router } from '@kit.ArkUI';
+
 import { http } from '@kit.NetworkKit';
 import { webview } from '@kit.ArkWeb';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -128,7 +128,7 @@ struct CircleVenuePage {
           .fontSize(22)
           .fontColor('#111827')
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
         Text(Res.get($r('app.string.circle_venue_title')))
           .fontSize(17)

@@ -8,7 +8,7 @@
  * POST /v1/application            → 投递（复用既有端点；无简历引导、重复投递提示）
  * 失败降级：错误态 + 重试，不白屏。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -94,7 +94,7 @@ struct JobFairJobsPage {
     this.networkAdapter = adapters.network;
     this.authAdapter = adapters.auth;
 
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const cid = params['company_id'] as string;
       const cname = params['company_name'] as string;
@@ -291,7 +291,7 @@ struct JobFairJobsPage {
 
   /** 筛选按钮：快捷选择参会方式（与 FilterChips 同步） */
   openFilterDialog(): void {
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: Res.get($r('app.string.jf_btn_filter')),
       message: Res.get($r('app.string.jf_filter_dialog_message')),
       primaryButton: {
@@ -311,7 +311,7 @@ struct JobFairJobsPage {
 
   /** 匹配按钮：进入 JD 智能匹配（AI 岗位匹配入口） */
   goMatch(): void {
-    router.pushUrl({ url: 'pages/JdMatchPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/JdMatchPage' });
   }
 
   /**
@@ -338,14 +338,14 @@ struct JobFairJobsPage {
       this.goMatch();
       return;
     }
-    router.pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
   }
 
   /** 收藏切换（未登录引导登录） */
   async toggleFavorite(jobId: string): Promise<void> {
     if (!this.isLoggedIn) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_fav_need_login')), duration: 2000 });
-      router.pushUrl({ url: 'pages/LoginPage' });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_fav_need_login')), duration: 2000 });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
       return;
     }
     if (this.networkAdapter === null) {
@@ -370,11 +370,11 @@ struct JobFairJobsPage {
           if (retry.success && retry.data) {
             this.replaceJobRow(this.cloneJob(row, retry.data.favorited, row.applied));
           } else if (retry.error) {
-            promptAction.showToast({ message: retry.error.message, duration: 2000 });
+            this.getUIContext().getPromptAction().showToast({ message: retry.error.message, duration: 2000 });
           }
         }
       } else {
-        promptAction.showToast({ message: resp.error.message, duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error.message, duration: 2000 });
       }
     }
   }
@@ -382,8 +382,8 @@ struct JobFairJobsPage {
   /** 投递（复用 /v1/application；无简历引导上传、重复投递提示） */
   async applyJob(jobId: string): Promise<void> {
     if (!this.isLoggedIn) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_apply_need_login')), duration: 2000 });
-      router.pushUrl({ url: 'pages/LoginPage' });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_need_login')), duration: 2000 });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
       return;
     }
     const row: JfJobItem | null = this.findJob(jobId);
@@ -391,7 +391,7 @@ struct JobFairJobsPage {
       return;
     }
     if (row.applied) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_apply_dup')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_dup')), duration: 2000 });
       return;
     }
     if (this.networkAdapter === null) {
@@ -402,8 +402,8 @@ struct JobFairJobsPage {
     const listResp: ApiResponse<ResumeListResponse> =
       await this.networkAdapter.get<ResumeListResponse>(RESUME.LIST);
     if (!listResp.success || !listResp.data || !listResp.data.resumes || listResp.data.resumes.length === 0) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_apply_need_resume')), duration: 2000 });
-      router.pushUrl({ url: 'pages/ResumePage' });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_need_resume')), duration: 2000 });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/ResumePage' });
       return;
     }
     const resumeId: string = listResp.data.resumes[0].id;
@@ -414,23 +414,23 @@ struct JobFairJobsPage {
       await this.networkAdapter.post<JfApplicationResp>(APPLICATION.SUBMIT, body);
     if (resp.success && resp.data) {
       if (resp.data.already_exists) {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_apply_dup')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_dup')), duration: 2000 });
       } else {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_apply_ok')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_ok')), duration: 1500 });
       }
       this.replaceJobRow(this.cloneJob(row, row.favorite, true));
     } else if (resp.error) {
-      promptAction.showToast({ message: resp.error.message, duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: resp.error.message, duration: 2000 });
     }
   }
 
   /** 企业位置（占位：T031 场馆导览承接，当前提示待公布） */
   showLocationPlaceholder(jobId: string): void {
-    promptAction.showToast({ message: Res.get($r('app.string.jf_location_placeholder')), duration: 2000 });
+    this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_location_placeholder')), duration: 2000 });
   }
 
   goJobDetail(jobId: string): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/JobDetailPage',
       params: { 'job_id': jobId as Object } as Record<string, Object>
     });
@@ -446,7 +446,7 @@ struct JobFairJobsPage {
           Text('‹')
             .fontSize(26)
             .fontColor(Colors.TextPrimary)
-            .onClick(() => router.back())
+            .onClick(() => this.getUIContext().getRouter().back())
         }
         Text(this.companyFilterName.length > 0 ? this.companyFilterName : Res.get($r('app.string.jf_jobs_title')))
           .fontSize(Typography.FontHeading)
@@ -574,7 +574,7 @@ struct JobFairJobsPage {
       .backgroundColor(Colors.BgCard)
       .borderRadius(Spacing.RadiusMD)
       .onClick(() => {
-        router.pushUrl({ url: 'pages/FairMatchPage' });
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/FairMatchPage' });
       })
 
       // ── 内容区：加载 / 错误 / 空态 / 列表 ──

@@ -9,7 +9,7 @@
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.8 规范实现
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -70,7 +70,7 @@ struct JobManagePage {
   private networkAdapter: INetworkAdapter | null = null;
 
   aboutToAppear(): void {
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     // 如果传入 job_id 则是编辑模式
     if (params && params['job_id']) {
       this.jobId = params['job_id'] as string;
@@ -207,11 +207,11 @@ struct JobManagePage {
   // ── 导航 ──
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goCandidates(post: JobPostItem): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/CandidateListPage',
       params: { 'job_id': post.id as Object } as Record<string, Object>
     });

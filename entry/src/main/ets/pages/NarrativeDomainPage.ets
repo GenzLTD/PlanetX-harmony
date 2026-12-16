@@ -5,7 +5,7 @@
  * 选择步守卫：choices 非空时必须落子才能继续；choice 后渲染 consequence。
  * 完成页：出口按切片 §4 落位（切片 0 职业域 = T-space 定价页 openLink）。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { common } from '@kit.AbilityKit';
 import { systemShare } from '@kit.ShareKit';
 import { uniformTypeDescriptor as utd } from '@kit.ArkData';
@@ -74,7 +74,7 @@ struct NarrativeDomainPage {
     this.authAdapter = adapters.auth;
     this.narrativeApi = new NarrativeApi(this.networkAdapter);
     this.referralApi = new ReferralApi(this.networkAdapter);
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       this.domain = (params['domain'] as string) || '';
       this.domainColor = (params['color'] as string) || this.domainColor;
@@ -190,14 +190,14 @@ struct NarrativeDomainPage {
     try {
       const resp = await this.narrativeApi.act1Choice(this.sessionId, index);
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.ndp_error')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.ndp_error')), duration: 2000 });
         this.isBusy = false;
         return;
       }
       this.applyChoice(resp.data);
       this.isBusy = false;
     } catch (error) {
-      promptAction.showToast({ message: Res.get($r('app.string.ndp_error')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.ndp_error')), duration: 2000 });
       this.isBusy = false;
     }
   }
@@ -265,10 +265,10 @@ struct NarrativeDomainPage {
   private openExit(): void {
     const url: string = TSPACE_PRICING_URL + encodeURIComponent(this.domain);
     try {
-      const ctx = getContext(this) as common.UIAbilityContext;
+      const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
       ctx.openLink(url);
     } catch (error) {
-      promptAction.showToast({ message: Res.get($r('app.string.ndp_exit_failed')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.ndp_exit_failed')), duration: 2000 });
     }
   }
 
@@ -339,7 +339,7 @@ struct NarrativeDomainPage {
       const packOpts: image.PackingOption = { format: 'image/png', quality: 100 };
       const buffer: ArrayBuffer = await packer.packToData(pixelMap, packOpts);
       packer.release();
-      const ctx = getContext(this) as common.UIAbilityContext;
+      const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
       const path: string = `${ctx.cacheDir}/poetry_ticket_${Date.now()}.png`;
       const file = fileIo.openSync(path, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE | fileIo.OpenMode.TRUNC);
       fileIo.writeSync(file.fd, buffer);
@@ -363,7 +363,7 @@ struct NarrativeDomainPage {
       this.isSharing = false;
     } catch (error) {
       this.isSharing = false;
-      promptAction.showToast({ message: Res.get($r('app.string.pt_share_failed')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pt_share_failed')), duration: 2000 });
     }
   }
 
@@ -393,7 +393,7 @@ struct NarrativeDomainPage {
       Text('‹')
         .fontSize(26)
         .fontColor(Colors.TextPrimary)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
       Text(`${this.domainIcon} ${this.domain}`)
         .fontSize(Typography.FontTitle)
         .fontWeight(Typography.WeightBold)
@@ -450,7 +450,7 @@ struct NarrativeDomainPage {
         .backgroundColor(Colors.Brand)
         .width('60%')
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')
@@ -751,7 +751,7 @@ struct NarrativeDomainPage {
             .width('100%')
             .margin({ top: Spacing.SpaceML })
             .onClick(() => {
-              router.pushUrl({ url: 'pages/ProfileArchivePage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/ProfileArchivePage' });
             })
         } else if (this.domain === '信任域') {
           // 切片 4 信任域出口：裂变网络看板（真实核销边 · 六度分隔诚实可视化）
@@ -765,7 +765,7 @@ struct NarrativeDomainPage {
               .width('100%')
               .margin({ top: Spacing.SpaceML })
               .onClick(() => {
-                router.pushUrl({ url: 'pages/TrustGraphPage' });
+                this.getUIContext().getRouter().pushUrl({ url: 'pages/TrustGraphPage' });
               })
             Text($r('app.string.ndp_exit_trust_sub'))
               .fontSize(Typography.FontCaption)
@@ -786,7 +786,7 @@ struct NarrativeDomainPage {
               .width('100%')
               .margin({ top: Spacing.SpaceML })
               .onClick(() => {
-                router.pushUrl({ url: 'pages/TSquarePortraitPage' });
+                this.getUIContext().getRouter().pushUrl({ url: 'pages/TSquarePortraitPage' });
               })
             Text($r('app.string.ndp_exit_self_sub'))
               .fontSize(Typography.FontCaption)
@@ -846,7 +846,7 @@ struct NarrativeDomainPage {
           .backgroundColor(Color.Transparent)
           .width('100%')
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
       }
       .width('100%')

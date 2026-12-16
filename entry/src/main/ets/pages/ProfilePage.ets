@@ -2,8 +2,8 @@
  * 个人中心页
  * 展示用户信息 + 功能菜单（简历/问答配额/报告/设置）
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
 import type { AuthUser, ApiResponse } from '../platform-adapter/platform-types';
@@ -155,7 +155,7 @@ struct ProfilePage {
     if (this.authAdapter) {
       this.authAdapter.logout();
     }
-    router.replaceUrl({ url: 'pages/Index' });
+    this.getUIContext().getRouter().replaceUrl({ url: 'pages/Index' });
   }
 
   getTierLabel(tier: string): string {
@@ -313,9 +313,9 @@ struct ProfilePage {
         .backgroundColor('#FFFFFF')
         .onClick(() => {
           if (item.route) {
-            router.pushUrl({ url: item.route });
+            this.getUIContext().getRouter().pushUrl({ url: item.route });
           } else {
-            promptAction.showToast({ message: $r('app.string.profile_toast_coming', item.label), duration: 1500 });
+            this.getUIContext().getPromptAction().showToast({ message: $r('app.string.profile_toast_coming', item.label), duration: 1500 });
           }
         })
 
@@ -359,7 +359,7 @@ struct ProfilePage {
       .borderRadius(14)
       .margin({ left: 20, right: 20 })
       .onClick(() => {
-        router.pushUrl({ url: 'pages/PartnerBoardPage' });
+        this.getUIContext().getRouter().pushUrl({ url: 'pages/PartnerBoardPage' });
       })
     }
     .width('100%')

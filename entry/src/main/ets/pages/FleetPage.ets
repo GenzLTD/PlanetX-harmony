@@ -6,8 +6,8 @@
  * POST /v1/game/fleet/join   凭舰队 ID 或 8 位邀请码入队
  * POST /v1/game/fleet/leave  退出（舰长不可退出，需解散）
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { pasteboard } from '@kit.BasicServicesKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
@@ -86,11 +86,11 @@ struct FleetPage {
     }
     const name: string = this.fleetName.trim();
     if (name.length === 0) {
-      promptAction.showToast({ message: $r('app.string.fleet_toast_name_required') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_name_required') });
       return;
     }
     if (name.length > 50) {
-      promptAction.showToast({ message: $r('app.string.fleet_toast_name_too_long') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_name_too_long') });
       return;
     }
     this.creating = true;
@@ -98,19 +98,19 @@ struct FleetPage {
       this.creating = false;
       if (!resp.success) {
         if (resp.error?.code === 'already_in_fleet') {
-          promptAction.showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
           this.loadMyFleet();
         } else {
-          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_create_failed')) });
+          this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_create_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_created'), name, resp.data?.invite_code ?? ''), duration: 3000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.fleet_toast_created'), name, resp.data?.invite_code ?? ''), duration: 3000 });
       this.fleetName = '';
       this.loadMyFleet();
     }).catch(() => {
       this.creating = false;
-      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -122,7 +122,7 @@ struct FleetPage {
     }
     const code: string = this.joinCode.trim();
     if (code.length === 0) {
-      promptAction.showToast({ message: $r('app.string.fleet_toast_join_code_required') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_join_code_required') });
       return;
     }
     this.joining = true;
@@ -130,21 +130,21 @@ struct FleetPage {
       this.joining = false;
       if (!resp.success) {
         if (resp.error?.code === 'not_found') {
-          promptAction.showToast({ message: $r('app.string.fleet_toast_invite_not_found') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_invite_not_found') });
         } else if (resp.error?.code === 'already_in_fleet') {
-          promptAction.showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_already_in_fleet') });
           this.loadMyFleet();
         } else {
-          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_join_failed')) });
+          this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_join_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_joined'), resp.data?.fleet_name ?? '') });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.fleet_toast_joined'), resp.data?.fleet_name ?? '') });
       this.joinCode = '';
       this.loadMyFleet();
     }).catch(() => {
       this.joining = false;
-      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -154,7 +154,7 @@ struct FleetPage {
     if (this.gameApi === null || this.fleet === null || this.leaving) {
       return;
     }
-    const dialog = await promptAction.showDialog({
+    const dialog = await this.getUIContext().getPromptAction().showDialog({
       title: $r('app.string.fleet_leave_fleet'),
       message: Res.getf($r('app.string.fleet_dialog_leave_message'), this.fleet.name),
       buttons: [
@@ -170,17 +170,17 @@ struct FleetPage {
       this.leaving = false;
       if (!resp.success) {
         if (resp.error?.code === 'captain_cannot_leave') {
-          promptAction.showToast({ message: $r('app.string.fleet_toast_captain_cannot_leave') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_captain_cannot_leave') });
         } else {
-          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_leave_failed')) });
+          this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.fleet_toast_leave_failed')) });
         }
         return;
       }
-      promptAction.showToast({ message: $r('app.string.fleet_toast_left') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_left') });
       this.loadMyFleet();
     }).catch(() => {
       this.leaving = false;
-      promptAction.showToast({ message: $r('app.string.fleet_toast_network_error') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.fleet_toast_network_error') });
     });
   }
 
@@ -194,14 +194,14 @@ struct FleetPage {
     const inviteCode: string = fleet.invite_code;
     const data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, inviteCode);
     pasteboard.getSystemPasteboard().setData(data).then(() => {
-      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_copied'), inviteCode) });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.fleet_toast_copied'), inviteCode) });
     }).catch((_error: BusinessError) => {
-      promptAction.showToast({ message: Res.getf($r('app.string.fleet_toast_invite_code'), inviteCode) });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.fleet_toast_invite_code'), inviteCode) });
     });
   }
 
   private goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   build() {

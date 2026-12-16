@@ -2,7 +2,7 @@
  * 合伙人看板。只读 GET /v1/job-posts。
  * 免费档 forbidden 时沿用付费关闭说明。不提供发布、候选人和例子职位。
  */
-import { router } from '@kit.ArkUI';
+
 import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
@@ -112,7 +112,7 @@ struct PartnerBoardPage {
           .fontSize(15)
           .fontColor('#6B3FA0')
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
         Blank()
         Text($r('app.string.pboard_title'))

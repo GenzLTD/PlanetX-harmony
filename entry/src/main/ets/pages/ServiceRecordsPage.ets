@@ -3,7 +3,7 @@
  *
  * GET /v1/service-records → 匹配/评分/优化/预约记录倒序列表 + 空状态
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -162,11 +162,11 @@ struct ServiceRecordsPage {
   // ==================== 导航 ====================
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   // ==================== 构建 ====================
@@ -238,7 +238,7 @@ struct ServiceRecordsPage {
             titleText: Res.get($r('app.string.jf_records_empty')),
             actionLabel: Res.get($r('app.string.jf_menu_jobs')),
             onAction: () => {
-              router.pushUrl({ url: 'pages/JobFairJobsPage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/JobFairJobsPage' });
             }
           })
         }

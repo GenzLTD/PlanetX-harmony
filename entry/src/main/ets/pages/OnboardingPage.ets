@@ -6,7 +6,7 @@
  * 2) best-effort 同步后端（仅提交 identity，避免空 personality_type 盖掉真实测评结果）；
  * 3) replaceUrl 进母舰。
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import { IdentityStore } from '../common/IdentityStore';
@@ -75,7 +75,7 @@ struct OnboardingPage {
       }
     }
 
-    router.replaceUrl({ url: 'pages/GamePage' });
+    this.getUIContext().getRouter().replaceUrl({ url: 'pages/GamePage' });
   }
 
   build() {

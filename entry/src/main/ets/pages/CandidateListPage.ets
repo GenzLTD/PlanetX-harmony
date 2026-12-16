@@ -6,7 +6,7 @@
  *
  * 按 HARMONY_FRONTEND_ALIGNMENT.md §3.7 规范实现
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -68,7 +68,7 @@ struct CandidateListPage {
   private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
 
   aboutToAppear(): void {
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       this.jobId = (params['job_id'] as string) || '';
     }
@@ -84,7 +84,11 @@ struct CandidateListPage {
   attachAntiPeepGuard(): void {
     this.antiPeepSupported = canUseAntiPeep();
     if (this.antiPeepSupported) {
-      this.antiPeepGuard.attach(getContext(this), (active: boolean): void => {
+      const guardCtx = this.getUIContext().getHostContext();
+      if (guardCtx === undefined) {
+        return;
+      }
+      this.antiPeepGuard.attach(guardCtx, (active: boolean): void => {
         this.antiPeepProtected = active;
       });
     }
@@ -127,7 +131,7 @@ struct CandidateListPage {
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   @Builder

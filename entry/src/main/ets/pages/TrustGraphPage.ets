@@ -7,7 +7,7 @@
  *   每条边可核验（哪张码、何时核销）；hub 只在个人网络内统计。
  * 空图是主态：漏斗卡主角化，不放假数据。
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import { ReferralApi } from '../shared-core/api/referralApi';
@@ -53,7 +53,7 @@ struct TrustGraphPage {
       const resp = await this.referralApi.graph();
       if (!resp.success || !resp.data) {
         this.phase = 'error';
-        this.errorMsg = (resp.error ? resp.error.message : '') || Res.get($r('app.string.tg_error'));
+        this.errorMsg = Res.get($r('app.string.tg_error'));
         return;
       }
       this.graph = resp.data;
@@ -117,7 +117,7 @@ struct TrustGraphPage {
       Text('‹')
         .fontSize(26)
         .fontColor(Colors.TextPrimary)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
       Column() {
         Text($r('app.string.tg_title'))
           .fontSize(Typography.FontHeading)
@@ -171,7 +171,7 @@ struct TrustGraphPage {
         .backgroundColor(Colors.Brand)
         .width('60%')
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')

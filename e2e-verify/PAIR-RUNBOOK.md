@@ -52,7 +52,7 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 
 | 能力 | 判据 |
 |---|---|
-| 底栏 | 四个字：母舰 / 问答 / 求职 / 我的 |
+| 底栏 | 四个字：母舰 / 问答 / 星途 / 我的（2026-12-16 双端核实定稿：iOS `App/ZerviApp.swift:28` `Label("星途")`；鸿蒙真机实测同为「星途」。此前冻结表写「求职」系过时记录，作废——见 §五 真机实测记录） |
 | 邮箱登录 | `/v1/auth/login` 同账号同 user.id |
 | 「我的」 | 邮箱、免费版、简历条数 |
 | 简历列表条数 | `/v1/resume/list` total |
@@ -124,7 +124,7 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 - verify_ui（截图驱动）在密码框场景失效：真机系统「安全键盘」+「密码保险箱」属安全窗，截屏被强制渲染全黑。跑前先关：设置 → 安全和隐私 → 密码保险箱（保存提示）；安全键盘无法关闭。
 - 可靠替代：`hdc shell uitest dumpLayout`（布局树含 text/bounds，不受安全窗遮蔽）+ `uitest uiInput click x y` 坐标盲驱。密码提交后即不再涉及安全窗，后续页面可正常截屏取证。
 - JD 匹配页交互顺序：解析职位 → **点选简历卡片出 ✓**（`selectedResumeId` 空则 startMatch 静默返回）→ 开始匹配；按钮 y 坐标随解析内容变长而下移，每次点击前以最新 dumpLayout 为准。
-- 底栏实际四字为 **母舰 / 问答 / 星途 / 我的**（冻结表写的是「求职」）：待与 iOS 当前端底栏比对——若 iOS 仍为「求职」则为必须同项失配，需两端统一命名或更新冻结表。
+- 底栏实际四字为 **母舰 / 问答 / 星途 / 我的**：已于 2026-12-16 双端核实收口——iOS `App/ZerviApp.swift:28` 即 `Label("星途")`，鸿蒙真机实测同；冻结表已更新为「星途」，此前「求职」记录过时作废。
 
 ## 六、审计取证点
 
@@ -146,3 +146,67 @@ DELETE FROM quota_records WHERE user_id='243f7abc-e8e2-4bdd-8eca-4d4e17fc0ffb';
 - consent 的 grant 走网关（本地 PG），revoke 落 looma 核（looma.db）——撤回同意与授权不同库。
 - `/api/v1/user/profile` 401（user-service 不认网关 JWT），未迁移面。
 - 新账号首次走星舰/问答，须同样在 looma.db 补 users 行（+ ask_rag），否则 401/403。
+
+## 八、T019 七项授权闭环实测（2026-12-16，模拟器 + 云端 api.szbolent.com）
+
+release 包（混淆规则修复后）装模拟器，beta_admin@looma.test 走 App 端闭环；云端 API 复验用一次性账号 t016shapetest@looma.test（用后全 scope 撤回清理）。App hilog 链当场观测（buffer 噪音大已轮转，结论以截图+当场记录为准）。
+
+**逐项结果（7/7）**：
+
+| Scope | App 端闭环 | 云端 API 复验 | 取证 |
+|---|---|---|---|
+| jobseeker_core | ✅ 撤回(二次确认)→行变未授权→上传 403→授权弹窗「求职核心处理」→允许→grant 200→重试 422（门禁先于解析）→行恢复已授权 | T018 已全量 | shots/t019-jobseeker-*.png、t019-legal-baseline.png |
+| ask_rag | ✅ 问答 403→弹窗「AI 知识库问答」→同意→回答；再撤回→再问 403（门禁重新生效）→再授→回答 | T018 已循环 | shots/t019-askrag-*.png |
+| credit_query | ⚠️ App 入口不可达：招聘会专区被 app-config 404 fail-safe 隐藏→JobDetailPage「查企业」无法触达（设计如此，非缺陷） | ✅ grant→check-company 200（QCC 全量数据）；revoke→403 consent_required | curl 记录（当场） |
+| report_share | N/A：后端有门禁（match-reports/<id>/share）但 App 无调用方（能力预留） | ✅ revoke→share 403 consent_required；grant→同一请求过门禁进业务校验 400 | curl 记录（当场） |
+| navigator_memory | N/A：声明式授权，后端无 require_consent 门禁、App 无授权流程 | ✅ grant→status granted→revoke→status revoked（状态一致） | curl 记录（当场） |
+| profile_share | 同上 | ✅ 同上 | curl 记录（当场） |
+| mbti_analyze | 同上 | ✅ 同上 | curl 记录（当场） |
+
+**终态**（shots/t019-legal-final-state.png）：jobseeker_core 已授权、ask_rag 已授权（两项 App 端实测后恢复），其余 5 项未授权——与基线一致，无脏数据。授权管理行规则核实：已授权行显示「已授权+撤回」，未授权行仅显示「未授权」（无撤回按钮）；LegalPage 无重授入口，重授只能走各功能页 consent 弹窗（上传/问答/查企业），符合「主动触发才授权」的设计。
+
+**测试后清理**：corrupt_resume.pdf 已从 Download/浏览器/ 删除且最近删除清空；一次性账号 13 条 consent 记录全部 revoked。
+
+## 九、T020 定位降级实测 + JD 匹配云端断点（2026-12-16，模拟器 + 云端）
+
+**定位降级（T020 本体）——PASS**：
+- 权限状态核实（atm dump -t -b）：ohos.permission.LOCATION / APPROXIMATELY_LOCATION 均 grantStatus=-1（拒绝/未授权），满足「关闭定位权限」前置条件。
+- 星途 tab → HomePage「JD 智能匹配」→ JdMatchPage：页面正常渲染（第一步粘贴 JD + 解析职位 + 第二步选简历 + 开始匹配），无崩溃、无报错弹窗、无权限弹窗。取证：shots/t020-jdmatch-initial-location-denied.png。
+- 全流程实测：粘贴 JD（ArkTS 前端岗）→ 解析 200（目标职位卡回显：深圳/面议/ArkTS/ArkUI）→ 选 cloud_test_resume.txt → 开始匹配 → 云端 400 → 友好 toast，页面持续可交互不崩溃。hilog：shots/t020-jdmatch-hilog.txt；事后状态：shots/t020-jdmatch-post-attempt.png。
+- **定位流程实况**：JdMatchPage 的深度匹配（钱多事少离家近）+ LocationKit 定位 + 手动城市兜底整段为**不可达死代码**——acd0993（12-13）退役幻影端点 /v1/jobs/jd-deep-match 时把 buildDeepMatchSection 挂空（build() 不再调用 + lastMatchId 无赋值点），定位请求在当前构建中**从不发生**。因此「定位权限拒绝」对 JdMatchPage 零影响（终极形态的优雅降级：无定位依赖）；「提供手动选择城市降级路径」验收项按 N/A 记录（功能已退役，非降级缺陷）。
+- 遗留风险（交 T021/T023 分级）：module.json5 仍声明 LOCATION + APPROXIMATELY_LOCATION（含 reason），但无可达代码请求——AGC 审核可能质疑「申请权限与业务功能不匹配」；建议提审前决策：删除权限声明+死代码段，或保留待深度匹配复活。
+
+**阻塞级发现（交 T021 走查清单 → T022 修复）：云端 /v1/jobs/match 不支持 resume_id，JD 匹配主流程对云端 400**：
+- App 侧 startMatch 只持 resume_id（acd0993 设计：/v1/resume/list 仅回 extracted 摘要，全文在 documents.metadata.markdown，客户端拿不到全文）。
+- 后端修复已存在：9aad0f3（/v1/jobs/match 支持 resume_id，已在 origin/main，12-13 17:11 推送），但**云端未部署**——curl 实证：{resume_id, job_description} → 400 "resume_text required"；{resume_text, ...} → 200 全量匹配结果。
+- 时间线还原：12-13 云端曾热修（.bak-20261213-jdmatch）并实机验证 200（28% 环形分全渲染）；后续云端重新部署（走 repo 代码）把热修冲掉 → 端上复现 400。
+- 修复路径选项（T022 决策）：① 按发布流程把含 9aad0f3 的 origin/main 部署到 106 云端（注意本地仓库落后 origin/main 7 commit 且有本特性未提交变更，部署须走 CI/deploy-looma-106.sh 钉版流程，不可从本地工作树直推）；② 服务器端重新热修（短期，但再次部署仍会冲掉）；③ 端侧兼容改造（无全文来源，不可行）。
+- 影响面：星途 tab JD 匹配主链路（核心功能）对云端用户全断——**提审前必须解决**。
+
+## 十、agc-release-readiness 收口汇总（T024，2026-12-16）
+
+提审前四策略/两记录/一挂载，逐项如下。
+
+### 1. SMS 隐藏策略（双层门，均已核实）
+- **客户端（编译期门）**：`LoginPage.ets` 顶部常量 `LOGIN_SMS_ENABLED = false`（T008）——false 时短信登录 Tab 整组不渲染、默认落邮箱 Tab；短信校验/倒计时/发送/登录方法与状态**全部保留不删**（提审版隐藏入口，代码留待后续版本恢复）。release 包已核实无 SMS Tab。
+- **服务端（FLASK_ENV 门，零改动核实）**：`sms_auth_routes.py` `_is_dev_channel()`——`dev_code` 仅在 `FLASK_ENV ∈ {development, testing}` 或 `TESTING=true` 时随下发响应回带；生产环境响应不带 `dev_code`（仅脱敏日志）。本特性对该文件零改动。
+
+### 2. 招聘会专区远程开关策略（fail-safe 隐藏）
+- **后端**：`GET /v1/app-config/jobfair`（公开无鉴权）读 `app_config` 键 `jobfair_zone`；**无行 / 损坏 JSON 一律返回 enabled=false**（T009）；`PUT` 需 admin。
+- **客户端**：`GamePage.ets`（T011）`JOBFAIR_ENABLED` 编译门 + 远程 `enabled=true` **双重门控**；异步拉取不阻塞首帧；拉取失败/超时/解析失败/关闭/离线均不渲染专区。
+- **云端现状**：`app_config` 无行 → 专区隐藏（T019/T021 实测 fail-safe 生效，设计如此非缺陷）。上线专区 = 云端部署含 app_config_routes 的后端后 `PUT enabled=true`。
+
+### 3. 注销闭环记录（US1，本地全通，云端待部署）
+- **后端**：`POST /v1/account/delete` + `users.deleted_at` 软删迁移 + `account_deletions` 审计表（T002/T004，looma-zervi）。
+- **本地契约验证 PASS**（T005）：登录 → 注销 200 → 原 JWT 调 `/v1/compliance/consent/status` 得 401 → 原邮箱原密码登录失败 → 重复注销 401。
+- **客户端**（T006/T007）：LegalPage「注销账号」二次确认 → 服务端真实注销 → 清本机会话 → 回登录页；401 顺带清本地；文案八条重写为端内注销口径、无「邮件申请」残留。
+- **云端门禁**：注销 API **未部署**——RELEASE-CHECKLIST ⑧ 明确：注销 API 与配置接口随 looma 云端上线后才能提审验证（与 §九 B1/B3 同一次部署解决）。
+
+### 4. consent 本地劈裂记录（开发态，不影响提审）
+- **本地栈**：grant/revoke 劈裂（本地网关 vs looma 两套存储，开发态）——按 T018 任务口径**仅记录不修**；release 包走云端，与本地劈裂无关。
+- **云端**（T018 一次性账号全量核实）：**无劈裂**——grant/revoke/status 三接口同一存储、jobseeker_core 级联撤回 6 子 scope、门禁先于解析（403 consent_required）、re-grant 恢复；测试后已恢复基线。
+
+### 5. 走查清单挂载
+- **四 Tab 走查分级摩擦点清单**：`e2e-verify/T021-WALKTHROUGH-FRICTION-LIST.md`（覆盖矩阵 + 阻塞 B1-B3 / 观感 C1-C4 / 信息 I1-I4 + 无网限制说明 + §五 T022 修复与复测结果）。
+- **后续版本清单**：`docs/FOLLOWUP-BACKLOG.md`（观感级 4 项 + 信息级 4 项归档；确认提审包仅含 T022 阻塞级处置两处改动、无观感级新改动）。
+- 关联取证：`shots/t019-*`（授权闭环）、`shots/t020-*`（定位降级+JD 匹配断点）、`shots/t021-*`（走查）、`shots/t022-trustgraph-degraded.jpeg`（裂变网络降级复测）。

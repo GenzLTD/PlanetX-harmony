@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "status": "ok",
+  "producer": {
+    "tool": "recognize_ui_components",
+    "model": "Qwen3_5_397B_A17B_w8a8_single",
+    "invocationId": "382dc4ec-190c-4d4a-815d-d7f730b81014",
+    "createdAt": "2026-12-16T10:59:56.857Z"
+  },
+  "inputs": {
+    "image": {
+      "path": "e2e-verify/shots/t021-system-settings.png",
+      "sha256": "1238a58cfb663a9fc28b56da90fc36e5abeaa48df326341e4838dbaf90bcb16b"
+    },
+    "requirements": {
+      "text": "这是鸿蒙模拟器的系统设置页面截图。请列出页面上可见的设置项名称（尤其关注：WLAN/无线网络、以太网、网络连接相关的入口），以及页面整体结构（是否是设置主页面、左侧/右侧布局、有哪些一级菜单）。",
+      "sha256": "952ab761346a1229570d7bcd8dc203fdf1a61823246bae9e1105425e7fc1e8f0"
+    }
+  },
+  "analysis": {
+    "canvas": {
+      "width": 1260,
+      "height": 2720
+    },
+    "visible_components": [
+      {
+        "id": "component-1",
+        "name": "设置标题",
+        "visual_evidence": "页面顶部左侧显示大号加粗文字“设置”。",
+        "component_candidates": [
+          {
+            "name": "Text",
+            "confidence": 0.95,
+            "reason": "用于显示页面标题文本。"
+          }
+        ]
+      },
+      {
+        "id": "component-2",
+        "name": "账号信息卡片",
+        "visual_evidence": "顶部包含头像、手机号（135******11）、描述文字（华为账号...）及右侧箭头的圆角矩形区域。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "作为列表项展示账号入口，包含图标、文本和导航箭头。"
+          },
+          {
+            "name": "Column",
+            "confidence": 0.8,
+            "reason": "用于垂直排列头像、标题和副标题等子组件。"
+          }
+        ]
+      },
+      {
+        "id": "component-3",
+        "name": "云空间入口",
+        "visual_evidence": "账号卡片下方，显示“云空间”文字及右侧蓝色云朵图标的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "标准的设置列表项样式，用于跳转至云空间页面。"
+          }
+        ]
+      },
+      {
+        "id": "component-4",
+        "name": "设备名称条目",
+        "visual_evidence": "显示手机图标、设备名称（135******11-emulator）及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "典型的设置菜单项，包含图标、主文本和导航指示器。"
+          }
+        ]
+      },
+      {
+        "id": "component-5",
+        "name": "WLAN 设置项",
+        "visual_evidence": "显示蓝色WiFi图标、文字“WLAN”、状态“已开启”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.95,
+            "reason": "包含图标、标题、状态文本和导航箭头的标准列表项。"
+          }
+        ]
+      },
+      {
+        "id": "component-6",
+        "name": "桌面和个性化",
+        "visual_evidence": "显示红色刷子图标、文字“桌面和个性化”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-7",
+        "name": "显示和亮度",
+        "visual_evidence": "显示绿色眼睛图标、文字“显示和亮度”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-8",
+        "name": "声音和振动",
+        "visual_evidence": "显示紫色喇叭图标、文字“声音和振动”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-9",
+        "name": "通知和状态栏",
+        "visual_evidence": "显示紫色铃铛图标、文字“通知和状态栏”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-10",
+        "name": "系统",
+        "visual_evidence": "显示蓝色齿轮图标、文字“系统”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-11",
+        "name": "应用和元服务",
+        "visual_evidence": "显示橙色四格图标、文字“应用和元服务”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-12",
+        "name": "关怀和无障碍",
+        "visual_evidence": "显示橙色手指图标、文字“关怀和无障碍”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-13",
+        "name": "存储",
+        "visual_evidence": "显示绿色数据库图标、文字“存储”及右侧箭头的条目。",
+        "component_candidates": [
+          {
+            "name": "ListItem",
+            "confidence": 0.9,
+            "reason": "设置菜单中的标准导航项。"
+          }
+        ]
+      },
+      {
+        "id": "component-14",
+        "name": "设置列表容器",
+        "visual_evidence": "所有设置项垂直排列，形成可滚动的列表结构。",
+        "component_candidates": [
+          {
+            "name": "List",
+            "confidence": 0.95,
+            "reason": "用于展示垂直排列的多个设置选项，支持滚动。"
+          },
+          {
+            "name": "Scroll",
+            "confidence": 0.8,
+            "reason": "包裹内容以支持页面滚动。"
+          }
+        ]
+      }
+    ],
+    "global_observations": [
+      "页面为典型的鸿蒙系统设置主页，采用单列垂直布局。",
+      "顶部为用户账号概览卡片，下方为具体的功能设置列表。",
+      "列表项统一采用“左侧图标 + 中间文本/状态 + 右侧箭头”的布局模式。",
+      "部分列表项（如WLAN）右侧包含额外的状态文本（如“已开启”）。"
+    ],
+    "uncertainties": []
+  }
+}

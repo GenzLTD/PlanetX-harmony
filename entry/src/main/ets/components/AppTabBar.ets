@@ -1,7 +1,7 @@
 /**
  * 与小程序、iOS 相同的四个入口。当前页用 replaceUrl，避免 Tab 越点越深。
  */
-import { router } from '@kit.ArkUI';
+
 import { Colors, Typography } from '../theme';
 
 @Component
@@ -35,7 +35,7 @@ export struct AppTabBar {
     .height('100%')
     .onClick(() => {
       if (this.current !== key) {
-        router.replaceUrl({ url: url });
+        this.getUIContext().getRouter().replaceUrl({ url: url });
       }
     })
   }

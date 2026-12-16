@@ -96,7 +96,8 @@ export function showSystemMaskLayer(windowId: number): Promise<boolean> {
  * 页面级防窥守卫。
  *
  * 用法（敏感页）：
- *   aboutToAppear:     this.guard.attach(getContext(this), (active) => { this.protected = active; })
+ *   aboutToAppear:     const ctx = this.getUIContext().getHostContext();
+ *                      if (ctx !== undefined) { this.guard.attach(ctx, (active) => { this.protected = active; }); }
  *   aboutToDisappear:  this.guard.detach()
  */
 export class AntiPeepGuard {

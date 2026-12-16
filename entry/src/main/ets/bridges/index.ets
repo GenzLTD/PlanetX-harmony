@@ -4,7 +4,7 @@
  * 用法：
  *   import { createOhosRequestFn, createStorageFromContext } from '../bridges';
  *
- *   const storage = await createStorageFromContext(getContext(this));
+ *   const storage = await createStorageFromContext(this.getUIContext().getHostContext());
  *   const client = new HarmonyApiClient({
  *     baseURL: 'https://api.looma.com',
  *     requestFn: createOhosRequestFn(),

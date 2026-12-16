@@ -7,7 +7,7 @@
  * 弹窗引导 → 用户允许 → POST /v1/compliance/consent/grant → 调用方重试原请求。
  */
 
-import { promptAction } from '@kit.ArkUI';
+import { UIContext } from '@kit.ArkUI';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 
 /** 授权状态响应：GET /v1/compliance/consent/status */
@@ -27,7 +27,11 @@ export class JobFairConsent {
 
   /** 弹窗引导授权 jobseeker_core；用户允许则调用授权端点，返回是否授权成功 */
   static async ensureJobseekerConsent(adapter: INetworkAdapter): Promise<boolean> {
-    const dialog = await promptAction.showDialog({
+    const uiContext: UIContext | undefined = UIContext.getLastFocusedUIContext();
+    if (uiContext === undefined) {
+      return false; // 无前台 UI 实例时无法弹窗，视为用户未授权
+    }
+    const dialog = await uiContext.getPromptAction().showDialog({
       title: $r('app.string.jf_consent_title'),
       message: $r('app.string.jf_consent_message'),
       buttons: [

@@ -1582,7 +1582,7 @@
     },
     {
       "name": "resume_txt_only",
-      "value": "暂只支持纯文本简历（.txt / .md）"
+      "value": "简历解析失败，请换一份 .txt / .md / .pdf / .docx 试试"
     },
     {
       "name": "resume_unknown_error",
@@ -2494,35 +2494,43 @@
     },
     {
       "name": "legal_delete_hint",
-      "value": "注销后将匿名化邮箱、账号标识等信息；审计日志按法规留存。当前可完成本机退出并邮件申请服务端注销。"
+      "value": "注销即刻生效且不可恢复：邮箱、账号标识等信息将被删除或匿名化，简历等数据无法找回；审计日志按法规留存不少于6个月。"
     },
     {
       "name": "legal_delete_btn",
-      "value": "申请注销账号"
+      "value": "注销账号"
     },
     {
       "name": "legal_delete_confirm_title",
-      "value": "申请注销账号"
+      "value": "注销账号"
     },
     {
       "name": "legal_delete_confirm_msg",
-      "value": "将清除本机登录态，并复制运营邮箱（%s）。请邮件申请服务端注销；我们将对标识信息匿名化处理。是否继续？"
+      "value": "注销即刻生效且不可恢复。邮箱、账号标识等信息将被删除或匿名化，简历等数据无法找回。确定要注销吗？"
     },
     {
       "name": "legal_delete_confirm_ok",
-      "value": "继续注销"
+      "value": "确认注销"
     },
     {
       "name": "legal_delete_done_title",
-      "value": "本机已退出"
+      "value": "注销完成"
     },
     {
       "name": "legal_delete_done_msg",
-      "value": "请将复制的邮箱用于发送注销申请（主题：账号注销）。服务端注销接口上线后将改为应用内一键完成。"
+      "value": "账号已在服务端完成注销，本机登录态已清除，相关标识信息已匿名化处理。"
     },
     {
       "name": "legal_delete_done_ok",
       "value": "知道了"
+    },
+    {
+      "name": "legal_delete_session_expired",
+      "value": "登录已失效，请重新登录"
+    },
+    {
+      "name": "legal_toast_delete_failed",
+      "value": "注销失败，请稍后重试"
     },
     {
       "name": "legal_copy_btn",

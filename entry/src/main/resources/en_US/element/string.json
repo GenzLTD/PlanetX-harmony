@@ -1554,7 +1554,7 @@
     },
     {
       "name": "resume_txt_only",
-      "value": "Only plain text resumes (.txt / .md) are supported"
+      "value": "Resume parsing failed. Try another .txt / .md / .pdf / .docx file"
     },
     {
       "name": "resume_unknown_error",

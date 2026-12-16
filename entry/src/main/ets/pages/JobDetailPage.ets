@@ -2,7 +2,7 @@
  * 岗位详情页
  * 接收路由参数 job_id，调用 /v1/jobs/:job_id 展示详情
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -56,7 +56,7 @@ struct JobDetailPage {
   private antiPeepGuard: AntiPeepGuard = new AntiPeepGuard();
 
   aboutToAppear(): void {
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       this.jobId = (params['job_id'] as string) || '';
     }
@@ -72,7 +72,11 @@ struct JobDetailPage {
   attachAntiPeepGuard(): void {
     this.antiPeepSupported = canUseAntiPeep();
     if (this.antiPeepSupported) {
-      this.antiPeepGuard.attach(getContext(this), (active: boolean): void => {
+      const guardCtx = this.getUIContext().getHostContext();
+      if (guardCtx === undefined) {
+        return;
+      }
+      this.antiPeepGuard.attach(guardCtx, (active: boolean): void => {
         this.antiPeepProtected = active;
       });
     }
@@ -126,7 +130,7 @@ struct JobDetailPage {
         return true;
       }
     }
-    const dialog = await promptAction.showDialog({
+    const dialog = await this.getUIContext().getPromptAction().showDialog({
       title: $r('app.string.jobdt_consent_title'),
       message: $r('app.string.jobdt_consent_message'),
       buttons: [
@@ -205,7 +209,7 @@ struct JobDetailPage {
         }
         .width(36).height(36)
         .backgroundColor(Color.Transparent)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
 
         Text($r('app.string.jobdt_title'))
           .fontSize(18)
@@ -436,7 +440,7 @@ struct JobDetailPage {
         lines.push(`${idx + 1}. ${req}`);
       });
     }
-    router.pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/JdMatchPage', params: { jdText: lines.join('\n') } });
   }
 
   @Builder

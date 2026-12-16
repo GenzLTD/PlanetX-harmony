@@ -3,10 +3,10 @@
  * （镜像小程序 pages/legal；提审要求：完整政策可读、撤权可点、注销流程可验证）
  *
  * 红线：未登录（或未授权）不发起合规网络请求 — 授权区降级为静态说明。
- * 服务端注销 API 未就绪：本页走「撤回全部授权 + 清本机会话 + 邮件引导」口径。
+ * 注销走服务端真实闭环：POST /v1/account/delete（带 JWT）→ 清本机会话 → 回登录页。
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { pasteboard } from '@kit.BasicServicesKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
@@ -25,6 +25,12 @@ interface ConsentStatusResponse {
   status?: Record<string, boolean>;
 }
 
+/** 注销响应体：POST /v1/account/delete */
+interface DeleteAccountResponse {
+  ok?: boolean;
+  deleted?: boolean;
+}
+
 /** 授权行视图模型 */
 class ScopeRow {
   scope: string;
@@ -40,6 +46,7 @@ class ScopeRow {
 
 const CONSENT_STATUS_URL = '/v1/compliance/consent/status';
 const CONSENT_REVOKE_URL = '/v1/compliance/consent/revoke';
+const ACCOUNT_DELETE_URL = '/v1/account/delete';
 
 @Entry
 @Component
@@ -128,7 +135,7 @@ struct LegalPage {
 
   private async doRevoke(row: ScopeRow): Promise<void> {
     if (this.networkAdapter === null) {
-      promptAction.showToast({ message: $r('app.string.legal_toast_offline'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_offline'), duration: 2000 });
       return;
     }
     const payload: Record<string, Object> = { 'scope': row.scope };
@@ -136,13 +143,13 @@ struct LegalPage {
       const resp: ApiResponse<Object> =
         await this.networkAdapter.post<Object>(CONSENT_REVOKE_URL, payload);
       if (resp.success) {
-        promptAction.showToast({ message: $r('app.string.legal_toast_revoked'), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_revoked'), duration: 1500 });
         await this.refreshScopes();
       } else {
-        promptAction.showToast({ message: $r('app.string.legal_toast_revoke_failed'), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_revoke_failed'), duration: 2000 });
       }
     } catch (_) {
-      promptAction.showToast({ message: $r('app.string.legal_toast_revoke_failed'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_revoke_failed'), duration: 2000 });
     }
   }
 
@@ -150,19 +157,20 @@ struct LegalPage {
   private handleCopyContact(): void {
     const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, LegalInfo.OPERATOR_CONTACT);
     pasteboard.getSystemPasteboard().setData(data).then(() => {
-      promptAction.showToast({ message: $r('app.string.legal_toast_copied'), duration: 1500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_copied'), duration: 1500 });
     }).catch(() => {
       // 复制失败不阻断
     });
   }
 
   /**
-   * 注销账号：撤回全部授权（尽力）→ 清本机会话 → 引导邮件申请服务端注销。
+   * 注销账号（二次确认）：调服务端 POST /v1/account/delete 真实注销
+   * → 清本机会话 → 回登录页；失败 toast；401（会话失效/账号已不存在）清本地回登录页。
    */
   private handleDeleteAccount(): void {
     this.getUIContext().showAlertDialog({
       title: $r('app.string.legal_delete_confirm_title'),
-      message: $r('app.string.legal_delete_confirm_msg', LegalInfo.OPERATOR_CONTACT),
+      message: $r('app.string.legal_delete_confirm_msg'),
       buttons: [
         {
           value: $r('app.string.legal_cancel'),
@@ -181,37 +189,54 @@ struct LegalPage {
   }
 
   private async doDeleteAccount(): Promise<void> {
-    // 1) 尽力撤回全部授权（失败不阻断本地清理）
-    if (this.networkAdapter !== null) {
-      for (let i = 0; i < REVOCABLE_SCOPES.length; i++) {
-        const payload: Record<string, Object> = { 'scope': REVOCABLE_SCOPES[i] };
-        try {
-          await this.networkAdapter.post<Object>(CONSENT_REVOKE_URL, payload);
-        } catch (_) {
-          // ignore
-        }
-      }
+    if (this.networkAdapter === null) {
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_offline'), duration: 2000 });
+      return;
     }
-    // 2) 复制运营邮箱 + 清本机会话
-    const contactData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, LegalInfo.OPERATOR_CONTACT);
-    pasteboard.getSystemPasteboard().setData(contactData).catch(() => {
-    });
-    if (this.authAdapter) {
-      this.authAdapter.logout();
+    let resp: ApiResponse<DeleteAccountResponse> | null = null;
+    try {
+      resp = await this.networkAdapter.post<DeleteAccountResponse>(ACCOUNT_DELETE_URL);
+    } catch (_) {
+      resp = null;
     }
-    // 3) 引导文案 + 回启动页
-    this.getUIContext().showAlertDialog({
-      title: $r('app.string.legal_delete_done_title'),
-      message: $r('app.string.legal_delete_done_msg'),
-      buttons: [
-        {
-          value: $r('app.string.legal_delete_done_ok'),
-          action: (): void => {
-            router.replaceUrl({ url: 'pages/Index' });
+    if (resp !== null && resp.success) {
+      // 注销成功：清本机会话 → 提示 → 回登录页
+      await this.clearLocalSession();
+      this.getUIContext().showAlertDialog({
+        title: $r('app.string.legal_delete_done_title'),
+        message: $r('app.string.legal_delete_done_msg'),
+        buttons: [
+          {
+            value: $r('app.string.legal_delete_done_ok'),
+            action: (): void => {
+              this.getUIContext().getRouter().replaceUrl({ url: 'pages/LoginPage' });
+            }
           }
-        }
-      ]
-    });
+        ]
+      });
+      return;
+    }
+    const errCode: string = resp !== null && resp.error !== undefined ? resp.error.code : '';
+    if (errCode === 'unauthorized') {
+      // 会话已失效（账号已在服务端注销/令牌过期）：顺带清本地回登录页
+      await this.clearLocalSession();
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_delete_session_expired'), duration: 2000 });
+      this.getUIContext().getRouter().replaceUrl({ url: 'pages/LoginPage' });
+      return;
+    }
+    this.getUIContext().getPromptAction().showToast({ message: $r('app.string.legal_toast_delete_failed'), duration: 2000 });
+  }
+
+  /** 清本机会话（登录态、令牌缓存），尽力而为不阻断 */
+  private async clearLocalSession(): Promise<void> {
+    if (this.authAdapter === null) {
+      return;
+    }
+    try {
+      await this.authAdapter.logout();
+    } catch (_) {
+      // 清理失败不阻断注销主流程
+    }
   }
 
   build() {
@@ -222,7 +247,7 @@ struct LegalPage {
           .fontSize(Typography.FontBody)
           .fontColor(Colors.HarmonyBlue)
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
         Blank()
         Text($r('app.string.legal_title'))

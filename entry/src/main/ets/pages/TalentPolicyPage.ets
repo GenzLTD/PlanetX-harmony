@@ -8,7 +8,7 @@
  *
  * 数据读 JobFairContent.POLICY_CITIES（广东 21 地市）。
  */
-import { router } from '@kit.ArkUI';
+
 import { Colors, Spacing, Typography } from '../theme';
 import { Res } from '../common/Res';
 import { JobFairContent } from '../common/JobFairContent';
@@ -95,7 +95,7 @@ struct TalentPolicyPage {
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   build() {

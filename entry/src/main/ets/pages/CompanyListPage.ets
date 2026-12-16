@@ -6,7 +6,7 @@
  * 企业点击 → JobFairJobsPage（company_id/company_name 路由参数，招聘会岗位列表）
  * 失败降级：错误态 + 重试，不白屏。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -248,8 +248,8 @@ struct CompanyListPage {
   /** 收藏切换（未登录引导登录） */
   async toggleFavorite(companyId: string): Promise<void> {
     if (!this.isLoggedIn) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_fav_need_login')), duration: 2000 });
-      router.pushUrl({ url: 'pages/LoginPage' });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_fav_need_login')), duration: 2000 });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
       return;
     }
     if (this.networkAdapter === null) {
@@ -274,25 +274,25 @@ struct CompanyListPage {
           if (retry.success && retry.data) {
             this.replaceCompanyRow(this.cloneCompany(row, retry.data.favorited));
           } else if (retry.error) {
-            promptAction.showToast({ message: retry.error.message, duration: 2000 });
+            this.getUIContext().getPromptAction().showToast({ message: retry.error.message, duration: 2000 });
           }
         }
       } else {
-        promptAction.showToast({ message: resp.error.message, duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error.message, duration: 2000 });
       }
     }
   }
 
   /** 企业位置（占位：T031 场馆导览承接） */
   showLocationPlaceholder(companyId: string): void {
-    promptAction.showToast({ message: Res.get($r('app.string.jf_location_placeholder')), duration: 2000 });
+    this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_location_placeholder')), duration: 2000 });
   }
 
   /** 企业点击 → 该企业在本场招聘会的岗位列表 */
   goCompanyJobs(companyId: string): void {
     const row: JfCompanyItem | null = this.findCompany(companyId);
     const name: string = row !== null ? row.name : '';
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/JobFairJobsPage',
       params: {
         'company_id': companyId as Object,
@@ -302,7 +302,7 @@ struct CompanyListPage {
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   // ==================== 构建 ====================

@@ -10,8 +10,8 @@
  * 文案按显示名查 personality/personalityBank，不解析 personality_detail
  * （鸿蒙存 `tagline | desc` 拼接串，iOS 存 JSON，两端格式不同）。
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { pasteboard } from '@kit.BasicServicesKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
@@ -43,7 +43,7 @@ struct PersonalityResultPage {
       // 离线模式：只能读参数
     }
 
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const src: string = (params['source'] as string) || '';
       if (src.length > 0) {
@@ -112,9 +112,9 @@ struct PersonalityResultPage {
     const text: string = this.getShareText();
     const data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, text);
     pasteboard.getSystemPasteboard().setData(data).then(() => {
-      promptAction.showToast({ message: $r('app.string.result_copy_success'), duration: 1500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.result_copy_success'), duration: 1500 });
     }).catch((_error: BusinessError) => {
-      promptAction.showToast({ message: $r('app.string.result_copy_failed'), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.result_copy_failed'), duration: 2000 });
     });
   }
 
@@ -137,7 +137,7 @@ struct PersonalityResultPage {
   private retake(): void {
     AppStorage.setOrCreate('px_personality_step', 0);
     AppStorage.setOrCreate('px_personality_counts', '{}');
-    router.replaceUrl({
+    this.getUIContext().getRouter().replaceUrl({
       url: 'pages/PersonalityQuizPage',
       params: { 'source': this.callerSource() }
     });
@@ -158,7 +158,7 @@ struct PersonalityResultPage {
             .fontSize(Typography.FontBody)
             .fontColor(Colors.TextSecondary)
             .onClick((): void => {
-              router.back();
+              this.getUIContext().getRouter().back();
             })
         }
         .width('100%')
@@ -201,7 +201,7 @@ struct PersonalityResultPage {
               .backgroundColor(Colors.HarmonyBlue)
               .borderRadius(Spacing.RadiusCapsule)
               .onClick((): void => {
-                router.back();
+                this.getUIContext().getRouter().back();
               })
           }
           .width('100%')
@@ -320,7 +320,7 @@ struct PersonalityResultPage {
               .borderRadius(Spacing.RadiusCapsule)
               .border({ width: 1, color: Colors.BorderDefault })
               .onClick((): void => {
-                router.back();
+                this.getUIContext().getRouter().back();
               })
           }
           .width('100%')

@@ -5,7 +5,7 @@
  * 套餐来自本地静态副本（shared-core/constants/StaticPaymentPlans.ets ← payment.v1.json CN）。
  * 本版本不开放付费：结算关闭，无模拟支付路径。
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -88,7 +88,7 @@ struct PricingPage {
           .fontSize(Typography.FontBody)
           .fontColor(Colors.HarmonyBlue)
           .onClick(() => {
-            router.back();
+            this.getUIContext().getRouter().back();
           })
         Blank()
         Text($r('app.string.pricing_title'))

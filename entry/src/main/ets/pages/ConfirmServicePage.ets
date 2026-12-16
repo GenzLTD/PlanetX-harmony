@@ -9,7 +9,7 @@
  *
  * 参数：service: 'match' | 'score'；source: 'online' | 'attachment'（可选，默认 online）。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -62,7 +62,7 @@ struct ConfirmServicePage {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.networkAdapter = adapters.network;
     this.authAdapter = adapters.auth;
-    const params = router.getParams() as Record<string, Object>;
+    const params = this.getUIContext().getRouter().getParams() as Record<string, Object>;
     if (params) {
       const svc = params['service'] as string;
       if (svc === 'score') {
@@ -232,7 +232,7 @@ struct ConfirmServicePage {
 
   /** 评分服务的分段切换：优化 → ResumeScorePage（优化段） */
   goOptimizeSegment(): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/ResumeScorePage',
       params: { 'segment': 'improve' as Object, 'source': this.source as Object } as Record<string, Object>
     });
@@ -241,33 +241,33 @@ struct ConfirmServicePage {
   /** 主按钮：确认并开始匹配 / 评分（空简历拦截） */
   confirmStart(): void {
     if (!this.sourceReady()) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_confirm_need_resume')), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_confirm_need_resume')), duration: 2500 });
       return;
     }
     if (this.service === 'score') {
-      router.pushUrl({
+      this.getUIContext().getRouter().pushUrl({
         url: 'pages/ResumeScorePage',
         params: { 'segment': 'score' as Object, 'source': this.source as Object } as Record<string, Object>
       });
     } else {
-      router.pushUrl({ url: 'pages/JdMatchPage' });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/JdMatchPage' });
     }
   }
 
   goOnlineResume(): void {
-    router.pushUrl({ url: 'pages/OnlineResumePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/OnlineResumePage' });
   }
 
   goAttachmentResume(): void {
-    router.pushUrl({ url: 'pages/AttachmentResumePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/AttachmentResumePage' });
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   // ==================== 构建 ====================

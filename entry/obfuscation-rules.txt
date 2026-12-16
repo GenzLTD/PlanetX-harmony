@@ -17,8 +17,21 @@
 # -keep-property-name: specifies property names that you want to keep
 # -keep-global-name: specifies names that you want to keep in the global scope
 
--enable-property-obfuscation
+# 注意（2026-12-16，agc-release-readiness T014/T016 实测）：
+# 禁用 -enable-property-obfuscation。开启后 ArkGuard 会重命名 LoomaAuthRaw 等接口的
+# 属性访问（data.access_token），而 JSON.parse 产出的运行时键名不变，导致登录后
+# token 提取为 undefined → 全部鉴权请求 401（missing Authorization）。如需恢复属性
+# 混淆，必须先为全部服务端响应字段补 -keep-property-name 白名单并逐接口回归实测。
+#
+# 注意（2026-12-16，agc-release-readiness T016 实测）：
+# 禁用 -enable-export-obfuscation。开启后 ArkGuard 会重命名 apiRoutes.ets 的导出
+# （RESUME_LIST→t277 等），但消费方 shared-core/api/*.ets 均为命名空间导入
+# （import * as R + R.RESUME_LIST），属性访问端未同步重命名（属性混淆已关），
+# 运行时 R.RESUME_LIST === undefined → buildFullUrl(undefined) 抛错且早于 HTTP
+# 日志 → ResumeApi/GameApi/MbtiApi/NarrativeApi/ReferralApi/TimelineApi 全部
+# 请求静默失败（我的简历页恒显空态）。路由 URL 本身是 abc 中的字符串常量，
+# 混淆导出名不增加防护。如需恢复，须先把 6 个 api 文件改为具名导入并逐接口回归。
+
 -enable-toplevel-obfuscation
 -enable-filename-obfuscation
--enable-export-obfuscation
 -remove-log

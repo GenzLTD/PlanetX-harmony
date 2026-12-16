@@ -4,9 +4,13 @@
  * 星际档案（人格 / XP / 舰队）+ 三个功能入口（星海答题 / 舰队 / 星域匹配）。
  * 人格测评在 pages/PersonalityQuizPage，结果在 pages/PersonalityResultPage。
  * 本页是路由栈里的 tab 根页，打开这两页用 pushUrl。
+ * 招聘会专区（US3）：JOBFAIR_ENABLED 编译门 + /v1/app-config/jobfair 远程开关，
+ * 拉取失败/关闭/超时一律不渲染（fail-safe 隐藏），标题/副标题用配置返回值。
  */
-import { router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
+import type { INetworkAdapter } from '../platform-adapter/interfaces';
+import type { ApiResponse } from '../platform-adapter/platform-types';
 import { GameApi } from '../shared-core/api/gameApi';
 import type { GameProfile } from '../shared-core/types/game';
 import { Colors, Spacing, Typography } from '../theme';
@@ -16,18 +20,32 @@ import { JobFairContent } from '../common/JobFairContent';
 import { JOBFAIR_ENABLED } from '../shared-core/api/config';
 import { ExternalLinkDialog } from '../components/ExternalLinkDialog';
 
+/** 招聘会专区远程配置响应：GET /v1/app-config/jobfair */
+interface JobFairConfigResponse {
+  enabled?: boolean;
+  title?: string;
+  subtitle?: string;
+  updated_at?: string;
+}
+
+const JOBFAIR_CONFIG_URL = '/v1/app-config/jobfair';
+
 @Entry
 @Component
 struct GamePage {
   private gameApi: GameApi | null = null;
+  private networkAdapter: INetworkAdapter | null = null;
 
   @State profile: GameProfile | null = null;
   @State profileLoading: boolean = true;
+  /** 招聘会专区远程配置（US3）：null = 未拉到/关闭/失败，专区一律隐藏（fail-safe） */
+  @State jobfairConfig: JobFairConfigResponse | null = null;
 
   aboutToAppear(): void {
     try {
       const adapters = PlatformAdapterFactory.getAdapters();
       this.gameApi = new GameApi(adapters.network);
+      this.networkAdapter = adapters.network;
     } catch (_) {
       // 离线模式
     }
@@ -36,6 +54,25 @@ struct GamePage {
   /** 从结果页返回时刷新档案。首次进入也会走到这里。 */
   onPageShow(): void {
     this.loadProfile();
+    this.loadJobfairConfig();
+  }
+
+  /** 异步拉取招聘会专区远程开关；不阻塞首帧，失败/关闭/超时一律不渲染专区 */
+  private loadJobfairConfig(): void {
+    if (this.networkAdapter === null) {
+      this.jobfairConfig = null;
+      return;
+    }
+    this.networkAdapter.get<JobFairConfigResponse>(JOBFAIR_CONFIG_URL).then((resp: ApiResponse<JobFairConfigResponse>) => {
+      const data: JobFairConfigResponse | undefined = resp.success ? resp.data : undefined;
+      if (data !== undefined && data.enabled === true) {
+        this.jobfairConfig = data;
+      } else {
+        this.jobfairConfig = null;
+      }
+    }).catch(() => {
+      this.jobfairConfig = null;
+    });
   }
 
   private loadProfile(): void {
@@ -58,7 +95,7 @@ struct GamePage {
 
   /** 已有人格：压结果页。不带换栈，返回仍是母舰。 */
   private openResult(name: string): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/PersonalityResultPage',
       params: { 'type': name, 'source': 'hub' }
     });
@@ -73,7 +110,7 @@ struct GamePage {
       AppStorage.setOrCreate('px_personality_step', 0);
       AppStorage.setOrCreate('px_personality_counts', '{}');
     }
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/PersonalityQuizPage',
       params: { 'source': 'hub' }
     });
@@ -111,7 +148,7 @@ struct GamePage {
 
           this.buildProfileCard()
 
-          if (JOBFAIR_ENABLED) {
+          if (JOBFAIR_ENABLED && this.jobfairConfig !== null) {
             this.buildJobFairZone()
           }
 
@@ -259,13 +296,22 @@ struct GamePage {
   @Builder
   buildJobFairZone() {
     Column() {
-      Text($r('app.string.jf_service_zone_title'))
+      Text(this.jobfairZoneTitle())
         .fontSize(Typography.FontSubtitle)
         .fontWeight(Typography.WeightBold)
         .fontColor(Colors.TextPrimary)
         .width('100%')
         .alignSelf(ItemAlign.Start)
         .margin({ bottom: Spacing.SpaceSM })
+
+      if (this.jobfairZoneSubtitle().length > 0) {
+        Text(this.jobfairZoneSubtitle())
+          .fontSize(Typography.FontCaption)
+          .fontColor(Colors.TextTertiary)
+          .width('100%')
+          .alignSelf(ItemAlign.Start)
+          .margin({ bottom: Spacing.SpaceSM })
+      }
 
       this.zoneEntry('📅', $r('app.string.jf_zone_appointment'), $r('app.string.jf_zone_appointment_desc'), 'pages/AppointmentPage')
       this.zoneEntry('💼', $r('app.string.jf_zone_jobs'), $r('app.string.jf_zone_jobs_desc'), 'pages/JobFairJobsPage')
@@ -351,7 +397,7 @@ struct GamePage {
     .borderRadius(Spacing.RadiusMD)
     .margin({ bottom: Spacing.SpaceSM })
     .onClick(() => {
-      router.pushUrl({ url: targetUrl });
+      this.getUIContext().getRouter().pushUrl({ url: targetUrl });
     })
   }
 
@@ -403,8 +449,26 @@ struct GamePage {
       offsetY: 4
     })
     .onClick(() => {
-      router.pushUrl({ url: targetUrl });
+      this.getUIContext().getRouter().pushUrl({ url: targetUrl });
     })
+  }
+
+  /** 专区标题：远程配置非空时用配置值，否则回退本地资源文案 */
+  private jobfairZoneTitle(): string | Resource {
+    const cfg: JobFairConfigResponse | null = this.jobfairConfig;
+    if (cfg !== null && cfg.title !== undefined && cfg.title.length > 0) {
+      return cfg.title;
+    }
+    return $r('app.string.jf_service_zone_title');
+  }
+
+  /** 专区副标题：远程配置无值时返回空串（不渲染该行） */
+  private jobfairZoneSubtitle(): string {
+    const cfg: JobFairConfigResponse | null = this.jobfairConfig;
+    if (cfg !== null && cfg.subtitle !== undefined) {
+      return cfg.subtitle;
+    }
+    return '';
   }
 
   /** 等级公式与后端一致：level = floor(sqrt(xp/100)) + 1 */

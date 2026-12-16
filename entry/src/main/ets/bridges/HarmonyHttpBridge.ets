@@ -122,7 +122,7 @@ export function createOhosRequestFn(): HarmonyRequestFn {
  *   const client = new HarmonyApiClient({
  *     baseURL: 'https://api.looma.com',
  *     requestFn: createOhosRequestFn(),
- *     uploadFn: createOhosUploadFn(getContext(this)),
+ *     uploadFn: createOhosUploadFn(this.getUIContext().getHostContext()),
  *     storage,
  *   });
  */

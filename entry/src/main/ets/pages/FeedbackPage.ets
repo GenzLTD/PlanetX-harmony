@@ -3,7 +3,7 @@
  *
  * POST /v1/feedback → 文本输入（长度校验）+ 提交成功提示 + 空内容拦截
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -66,12 +66,12 @@ struct FeedbackPage {
   async submit(): Promise<void> {
     // 空内容拦截
     if (this.content.trim().length === 0) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_feedback_empty')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_feedback_empty')), duration: 2000 });
       return;
     }
     // 长度校验
     if (this.content.length > MAX_CONTENT_CHARS) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_feedback_too_long')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_feedback_too_long')), duration: 2000 });
       return;
     }
     if (this.networkAdapter === null || this.isSubmitting) {
@@ -85,21 +85,21 @@ struct FeedbackPage {
       if (resp.success) {
         this.submitted = true;
         this.content = '';
-        promptAction.showToast({ message: Res.get($r('app.string.jf_feedback_ok')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_feedback_ok')), duration: 2000 });
       } else {
         const errCode: string = resp.error ? resp.error.code : '';
         if (errCode === 'payload_too_large') {
-          promptAction.showToast({ message: Res.get($r('app.string.jf_feedback_too_long')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_feedback_too_long')), duration: 2500 });
         } else {
           const errMsg: string = resp.error ? resp.error.message : '';
-          promptAction.showToast({
+          this.getUIContext().getPromptAction().showToast({
             message: errMsg.length > 0 ? errMsg : Res.get($r('app.string.jf_feedback_empty')),
             duration: 2500
           });
         }
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2500 });
     } finally {
       this.isSubmitting = false;
     }
@@ -108,11 +108,11 @@ struct FeedbackPage {
   // ==================== 导航 ====================
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   // ==================== 构建 ====================

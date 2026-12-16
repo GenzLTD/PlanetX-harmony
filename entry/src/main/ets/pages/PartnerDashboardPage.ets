@@ -14,7 +14,7 @@
  *   - 后端字段：id, title, company, description, requirements, status,
  *     user_id, created_at, updated_at
  */
-import { router } from '@kit.ArkUI';
+
 import { Res } from '../common/Res';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter, INetworkAdapter } from '../platform-adapter/interfaces';
@@ -145,14 +145,14 @@ struct PartnerDashboardPage {
   // ==================== 操作 ====================
 
   goJobDetail(jobId: string): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/JobDetailPage',
       params: { 'job_id': jobId as Object } as Record<string, Object>
     });
   }
 
   goCandidates(jobId: string): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/CandidateListPage',
       params: { 'job_id': jobId as Object } as Record<string, Object>
     });
@@ -162,7 +162,7 @@ struct PartnerDashboardPage {
     if (this.isFreeUser) {
       return;
     }
-    router.pushUrl({ url: 'pages/JobManagePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/JobManagePage' });
   }
 
   getStatusLabel(status: string): string {

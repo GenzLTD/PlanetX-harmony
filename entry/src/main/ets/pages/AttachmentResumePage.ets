@@ -8,7 +8,7 @@
  * 空状态：回形针图标 + 「还没有附件简历」+ 格式说明；
  * 底部：「上传简历」（浅色）+「完善在线简历」（蓝色）。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { common } from '@kit.AbilityKit';
 import { picker } from '@kit.CoreFileKit';
 import fs from '@ohos.file.fs';
@@ -105,7 +105,7 @@ struct AttachmentResumePage {
     if (this.isUploading || this.resumeApi === null) {
       return;
     }
-    const ctx: common.UIAbilityContext = getContext(this) as common.UIAbilityContext;
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
 
     // 1. 文档选择器（仅 PDF / DOCX）
     let uris: string[] = [];
@@ -118,7 +118,7 @@ struct AttachmentResumePage {
     } catch (err) {
       const errMsg: string = (err as Error).message ? (err as Error).message : '';
       if (errMsg.length > 0 && !errMsg.includes('cancel')) {
-        promptAction.showToast({ message: errMsg, duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: errMsg, duration: 2000 });
       }
       return;
     }
@@ -140,7 +140,7 @@ struct AttachmentResumePage {
       }
     }
     if (!suffixOk) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_file_type_invalid')), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_file_type_invalid')), duration: 2500 });
       return;
     }
 
@@ -158,7 +158,7 @@ struct AttachmentResumePage {
       // 4. 大小校验（≤ 20MB）
       const stat: fs.Stat = fs.statSync(destPath);
       if (stat.size > MAX_UPLOAD_BYTES) {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_file_too_large')), duration: 2500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_file_too_large')), duration: 2500 });
         return;
       }
 
@@ -181,20 +181,20 @@ struct AttachmentResumePage {
         if (replaceId.length > 0) {
           await this.deleteSilently(replaceId);
         }
-        promptAction.showToast({ message: Res.get($r('app.string.jf_upload_ok')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_upload_ok')), duration: 1500 });
         await this.loadList();
       } else {
         const errCode: string = resp.error ? resp.error.code : '';
         const errMsg: string = resp.error ? resp.error.message : '';
         if (errCode === 'convert_failed' || errCode === 'bad_request') {
-          promptAction.showToast({ message: errMsg.length > 0 ? errMsg : Res.get($r('app.string.jf_file_type_invalid')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: errMsg.length > 0 ? errMsg : Res.get($r('app.string.jf_file_type_invalid')), duration: 2500 });
         } else {
-          promptAction.showToast({ message: Res.get($r('app.string.jf_upload_fail')), duration: 2500 });
+          this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_upload_fail')), duration: 2500 });
         }
       }
     } catch (err) {
       const reason: string = (err as Error).message ? (err as Error).message : '';
-      promptAction.showToast({
+      this.getUIContext().getPromptAction().showToast({
         message: reason.length > 0 ? reason : Res.get($r('app.string.jf_upload_fail')),
         duration: 2500
       });
@@ -225,7 +225,7 @@ struct AttachmentResumePage {
   // ==================== 删除（二次确认） ====================
 
   confirmDelete(item: ResumeListItem): void {
-    AlertDialog.show({
+    this.getUIContext().showAlertDialog({
       title: Res.get($r('app.string.jf_attachment_title')),
       message: Res.get($r('app.string.jf_attachment_delete_confirm')),
       primaryButton: {
@@ -249,15 +249,15 @@ struct AttachmentResumePage {
     try {
       const resp: ApiResponse<ResumeDeleteResponse> = await this.resumeApi.delete(resumeId);
       if (resp.success) {
-        promptAction.showToast({ message: Res.get($r('app.string.jf_attachment_deleted')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_attachment_deleted')), duration: 1500 });
       } else {
-        promptAction.showToast({
+        this.getUIContext().getPromptAction().showToast({
           message: resp.error ? resp.error.message : Res.get($r('app.string.jf_load_fail')),
           duration: 2000
         });
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2000 });
     } finally {
       await this.loadList();
     }
@@ -268,7 +268,7 @@ struct AttachmentResumePage {
   viewItem(item: ResumeListItem): void {
     const extracted = item.extracted;
     if (extracted && extracted.summary && extracted.summary.length > 0) {
-      AlertDialog.show({
+      this.getUIContext().showAlertDialog({
         title: item.title ? item.title : item.filename,
         message: extracted.summary,
         primaryButton: {
@@ -278,7 +278,7 @@ struct AttachmentResumePage {
         }
       });
     } else {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_parse_pending')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_parse_pending')), duration: 2000 });
     }
   }
 
@@ -322,15 +322,15 @@ struct AttachmentResumePage {
   // ==================== 导航 ====================
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   goOnlineResume(): void {
-    router.pushUrl({ url: 'pages/OnlineResumePage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/OnlineResumePage' });
   }
 
   // ==================== 构建 ====================

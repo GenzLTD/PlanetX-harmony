@@ -7,8 +7,8 @@
  * - 未同意前不发任何网络请求（AGC 提审硬要求）。
  * 平台初始化完成后检查登录态与星际身份，决定首屏去向（enter 语义）。
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { common } from '@kit.AbilityKit';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { IAuthAdapter } from '../platform-adapter/interfaces';
@@ -63,11 +63,11 @@ struct Index {
   /** 同意并继续：双勾选校验 → 双持久化 → 进业务流 */
   private onAgree(): void {
     if (!this.privacyChecked) {
-      promptAction.showToast({ message: $r('app.string.idx_toast_need_privacy'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.idx_toast_need_privacy'), duration: 2500 });
       return;
     }
     if (!this.ageChecked) {
-      promptAction.showToast({ message: $r('app.string.idx_toast_need_age'), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.idx_toast_need_age'), duration: 2500 });
       return;
     }
     const ctx = this.getUIContext().getHostContext();
@@ -91,7 +91,7 @@ struct Index {
 
   /** 打开站内法务页（完整政策/用户协议；未登录时授权区降级为静态说明） */
   private openLegalPage(): void {
-    router.pushUrl({ url: 'pages/LegalPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LegalPage' });
   }
 
   /** 登录后去向：无星际身份先进引导页，否则进母舰（镜像小程序 enter.ts） */
@@ -121,7 +121,7 @@ struct Index {
           retries++;
           if (retries >= 30) {
             this.statusText = Res.get($r('app.string.idx_status_timeout_offline'));
-            setTimeout(() => { router.replaceUrl({ url: 'pages/GamePage' }); }, 800);
+            setTimeout(() => { this.getUIContext().getRouter().replaceUrl({ url: 'pages/GamePage' }); }, 800);
             return;
           }
         }
@@ -134,12 +134,12 @@ struct Index {
       const targetPage = isLoggedIn ? await this.resolveLoggedInTarget() : 'pages/LoginPage';
 
       setTimeout(() => {
-        router.replaceUrl({ url: targetPage });
+        this.getUIContext().getRouter().replaceUrl({ url: targetPage });
       }, 500);
     } catch (error) {
       this.statusText = Res.getf($r('app.string.idx_status_init_failed'), String(error));
       setTimeout(() => {
-        router.replaceUrl({ url: 'pages/GamePage' });
+        this.getUIContext().getRouter().replaceUrl({ url: 'pages/GamePage' });
       }, 2000);
     }
   }

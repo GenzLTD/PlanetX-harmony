@@ -5,7 +5,7 @@
  * 成长记录面：GET /v1/timeline 消费 + 手写补录（项目经历/本周记录/职业抉择）。
  * 身份主体：当前 looma 登录用户（JWT）；不接 Supabase 共识网络。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import { TimelineApi } from '../shared-core/api/timelineApi';
@@ -118,7 +118,7 @@ struct AddRecordDialog {
           .layoutWeight(1)
           .onClick(() => {
             if (!this.title.trim()) {
-              promptAction.showToast({ message: Res.get($r('app.string.pa_record_title_empty')), duration: 1500 });
+              this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_record_title_empty')), duration: 1500 });
               return;
             }
             this.onSave(this.kind, this.title.trim(), this.summary.trim());
@@ -261,7 +261,7 @@ struct ProfileArchivePage {
   /** 保存这一版的我 → identity_snapshot 入流（多次重构各留一版） */
   private async saveSnapshot(): Promise<void> {
     if (!this.manifesto.trim()) {
-      promptAction.showToast({ message: Res.get($r('app.string.pa_snapshot_empty')), duration: 1500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_snapshot_empty')), duration: 1500 });
       return;
     }
     if (!this.timelineApi) {
@@ -272,14 +272,14 @@ struct ProfileArchivePage {
       const resp = await this.timelineApi.saveIdentitySnapshot(
         this.manifesto.trim(), this.selectedValueTags, this.selectedInterestTags);
       if (resp.success) {
-        promptAction.showToast({ message: Res.get($r('app.string.pa_snapshot_saved')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_snapshot_saved')), duration: 2000 });
         await this.loadArchive();
         this.scrollToGrowth();
       } else {
-        promptAction.showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.pa_error')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.pa_error')), duration: 2000 });
       }
     } catch (error) {
-      promptAction.showToast({ message: Res.get($r('app.string.pa_error')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_error')), duration: 2000 });
     }
     this.isSavingSnapshot = false;
   }
@@ -293,14 +293,14 @@ struct ProfileArchivePage {
       const resp = await this.timelineApi.createEvent(kind, title, summary);
       if (resp.success) {
         this.addDialogController.close();
-        promptAction.showToast({ message: Res.get($r('app.string.pa_record_saved')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_record_saved')), duration: 1500 });
         await this.loadArchive();
         this.scrollToGrowth();
       } else {
-        promptAction.showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.pa_error')), duration: 2000 });
+        this.getUIContext().getPromptAction().showToast({ message: (resp.error ? resp.error.message : '') || Res.get($r('app.string.pa_error')), duration: 2000 });
       }
     } catch (error) {
-      promptAction.showToast({ message: Res.get($r('app.string.pa_error')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.pa_error')), duration: 2000 });
     }
   }
 
@@ -376,7 +376,7 @@ struct ProfileArchivePage {
       Text('‹')
         .fontSize(26)
         .fontColor(Colors.TextPrimary)
-        .onClick(() => router.back())
+        .onClick(() => this.getUIContext().getRouter().back())
       Column() {
         Text($r('app.string.pa_title'))
           .fontSize(Typography.FontHeading)
@@ -430,7 +430,7 @@ struct ProfileArchivePage {
         .backgroundColor(Colors.Brand)
         .width('60%')
         .onClick(() => {
-          router.pushUrl({ url: 'pages/LoginPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
         })
     }
     .width('100%')

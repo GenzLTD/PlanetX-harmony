@@ -7,8 +7,8 @@
  * GET  /v1/game/match/consensus    待处理 / 已验证共识列表
  * POST /v1/game/mission-complete   共识 verified 后完成 match 任务领 XP
  */
-import { router } from '@kit.ArkUI';
-import { promptAction } from '@kit.ArkUI';
+
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import { GameApi } from '../shared-core/api/gameApi';
 import type { GameProfile, FleetMatchResponse, MatchConsensusItem } from '../shared-core/types/game';
@@ -105,26 +105,26 @@ struct MatchPage {
       this.loadConsensus();
     }).catch(() => {
       this.matching = false;
-      promptAction.showToast({ message: $r('app.string.match_err_network') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
   private handleMatchError(code: string, fallbackMsg: string): void {
     if (code === 'personality_required') {
-      promptAction.showToast({ message: $r('app.string.match_err_personality_required') });
-      router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_personality_required') });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
       return;
     }
     if (code === 'fleet_required') {
-      promptAction.showToast({ message: $r('app.string.match_err_fleet_required') });
-      router.pushUrl({ url: 'pages/FleetPage' });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_fleet_required') });
+      this.getUIContext().getRouter().pushUrl({ url: 'pages/FleetPage' });
       return;
     }
     if (code === 'fleet_too_small') {
-      promptAction.showToast({ message: $r('app.string.match_err_fleet_too_small') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_fleet_too_small') });
       return;
     }
-    promptAction.showToast({ message: fallbackMsg });
+    this.getUIContext().getPromptAction().showToast({ message: fallbackMsg });
   }
 
   // ── 共识确认 ──
@@ -137,20 +137,20 @@ struct MatchPage {
     this.gameApi.matchAcknowledge(consensusId, action).then((resp) => {
       this.acknowledgingId = '';
       if (!resp.success || !resp.data) {
-        promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_operation_failed')) });
+        this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_operation_failed')) });
         return;
       }
       if (action === 'reject') {
-        promptAction.showToast({ message: $r('app.string.match_ack_rejected') });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_ack_rejected') });
       } else if (resp.data.status === 'verified') {
-        promptAction.showToast({ message: $r('app.string.match_ack_verified') });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_ack_verified') });
       } else {
-        promptAction.showToast({ message: $r('app.string.match_ack_accepted') });
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_ack_accepted') });
       }
       this.loadConsensus();
     }).catch(() => {
       this.acknowledgingId = '';
-      promptAction.showToast({ message: $r('app.string.match_err_network') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
@@ -168,25 +168,25 @@ struct MatchPage {
         const code: string = resp.error?.code ?? '';
         if (code === 'already_completed') {
           this.missionDone = true;
-          promptAction.showToast({ message: $r('app.string.match_mission_done_toast') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_mission_done_toast') });
         } else if (code === 'consensus_required') {
-          promptAction.showToast({ message: $r('app.string.match_err_consensus_required') });
+          this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_consensus_required') });
         } else {
-          promptAction.showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_mission_failed')) });
+          this.getUIContext().getPromptAction().showToast({ message: resp.error?.message || Res.get($r('app.string.match_err_mission_failed')) });
         }
         return;
       }
       this.missionDone = true;
-      promptAction.showToast({ message: Res.getf($r('app.string.match_mission_complete_toast'), `${resp.data.xp_earned}`), duration: 2500 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.getf($r('app.string.match_mission_complete_toast'), `${resp.data.xp_earned}`), duration: 2500 });
       this.loadGuard();
     }).catch(() => {
       this.missionCompleting = false;
-      promptAction.showToast({ message: $r('app.string.match_err_network') });
+      this.getUIContext().getPromptAction().showToast({ message: $r('app.string.match_err_network') });
     });
   }
 
   private goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   /** 共识状态 → 中文提示 */
@@ -264,12 +264,12 @@ struct MatchPage {
       // 前置：人格
       if (this.profile !== null && (this.profile.personality_type ?? '').length === 0) {
         this.buildGuardCard('🪐', $r('app.string.match_guard_quiz_title'), $r('app.string.match_guard_quiz_subtitle'), $r('app.string.match_guard_quiz_btn'), () => {
-          router.pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/PersonalityQuizPage', params: { 'source': 'match' } });
         })
       } else if (this.profile !== null && this.profile.fleet === null) {
         // 前置：舰队
         this.buildGuardCard('🚀', $r('app.string.match_guard_fleet_title'), $r('app.string.match_guard_fleet_subtitle'), $r('app.string.match_guard_fleet_btn'), () => {
-          router.pushUrl({ url: 'pages/FleetPage' });
+          this.getUIContext().getRouter().pushUrl({ url: 'pages/FleetPage' });
         })
       } else {
         // 就绪：匹配卡

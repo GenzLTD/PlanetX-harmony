@@ -6,7 +6,7 @@
  *
  * 岗位/企业分类 Tab、列表、取消收藏、跳转详情、空状态。
  */
-import { promptAction, router } from '@kit.ArkUI';
+
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter, IAuthAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -143,12 +143,12 @@ struct FavoritesPage {
   /** 跳转详情：岗位 → 岗位详情；企业 → 母舰岗位页（企业岗位钻取） */
   goDetail(row: FavRow): void {
     if (row.favType === 'job') {
-      router.pushUrl({
+      this.getUIContext().getRouter().pushUrl({
         url: 'pages/JobDetailPage',
         params: { 'job_id': row.targetId as Object } as Record<string, Object>
       });
     } else {
-      router.pushUrl({
+      this.getUIContext().getRouter().pushUrl({
         url: 'pages/JobFairJobsPage',
         params: { 'company_id': row.targetId as Object, 'company_name': row.title as Object } as Record<string, Object>
       });
@@ -172,25 +172,25 @@ struct FavoritesPage {
           }
         }
         this.rows = next;
-        promptAction.showToast({ message: Res.get($r('app.string.jf_unfav_ok')), duration: 1500 });
+        this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_unfav_ok')), duration: 1500 });
       } else {
         const errMsg: string = resp.error ? resp.error.message : '';
-        promptAction.showToast({
+        this.getUIContext().getPromptAction().showToast({
           message: errMsg.length > 0 ? errMsg : Res.get($r('app.string.jf_load_fail')),
           duration: 2000
         });
       }
     } catch (e) {
-      promptAction.showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2000 });
+      this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_load_fail')), duration: 2000 });
     }
   }
 
   goBack(): void {
-    router.back();
+    this.getUIContext().getRouter().back();
   }
 
   goLogin(): void {
-    router.pushUrl({ url: 'pages/LoginPage' });
+    this.getUIContext().getRouter().pushUrl({ url: 'pages/LoginPage' });
   }
 
   private formatDate(dateStr: string): string {
@@ -324,9 +324,9 @@ struct FavoritesPage {
                 : Res.get($r('app.string.jf_companies_title')),
               onAction: () => {
                 if (this.activeTab === 'job') {
-                  router.pushUrl({ url: 'pages/JobFairJobsPage' });
+                  this.getUIContext().getRouter().pushUrl({ url: 'pages/JobFairJobsPage' });
                 } else {
-                  router.pushUrl({ url: 'pages/CompanyListPage' });
+                  this.getUIContext().getRouter().pushUrl({ url: 'pages/CompanyListPage' });
                 }
               }
             })

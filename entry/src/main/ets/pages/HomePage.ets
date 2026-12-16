@@ -2,7 +2,6 @@
  * 星途 — 职位库 GET /v1/jobs/list，简历从这里进入。
  * 失败时只显示错误，不塞例子职位。
  */
-import { router } from '@kit.ArkUI';
 import { PlatformAdapterFactory } from '../platform-adapter/PlatformFactory';
 import type { INetworkAdapter } from '../platform-adapter/interfaces';
 import type { ApiResponse } from '../platform-adapter/platform-types';
@@ -48,7 +47,7 @@ struct HomePage {
     this.networkAdapter = adapters.network;
   }
 
-  /** onPageShow 在首次进入 + router.back 返回时都会触发 */
+  /** onPageShow 在首次进入与返回时都会触发 */
   onPageShow(): void {
     this.init();
   }
@@ -113,7 +112,7 @@ struct HomePage {
   // ==================== 导航 ====================
 
   goJobDetail(jobId: string): void {
-    router.pushUrl({
+    this.getUIContext().getRouter().pushUrl({
       url: 'pages/JobDetailPage',
       params: { 'job_id': jobId as Object } as Record<string, Object>
     });
@@ -169,7 +168,7 @@ struct HomePage {
             .height(36)
             .padding({ left: Spacing.SpaceLG, right: Spacing.SpaceLG })
             .onClick(() => {
-              router.pushUrl({ url: 'pages/ResumePage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/ResumePage' });
             })
 
           Button($r('app.string.home_btn_jd_match'))
@@ -181,7 +180,7 @@ struct HomePage {
             .height(36)
             .padding({ left: Spacing.SpaceLG, right: Spacing.SpaceLG })
             .onClick(() => {
-              router.pushUrl({ url: 'pages/JdMatchPage' });
+              this.getUIContext().getRouter().pushUrl({ url: 'pages/JdMatchPage' });
             })
         }
         .margin({ top: Spacing.SpaceMS })
