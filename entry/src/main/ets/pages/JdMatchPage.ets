@@ -151,6 +151,30 @@ struct JdMatchPage {
   private resumeApi: ResumeApi | null = null;
   private authAdapter: IAuthAdapter | null = null;
 
+  private async openSeeking(): Promise<void> {
+    if (this.networkAdapter === null) {
+      return;
+    }
+    try {
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/start', {});
+    } catch (_) {
+    }
+  }
+
+  private async closeSeeking(): Promise<void> {
+    if (this.networkAdapter === null) {
+      return;
+    }
+    try {
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/stop', {});
+    } catch (_) {
+    }
+  }
+
+  aboutToDisappear(): void {
+    this.closeSeeking();
+  }
+
   aboutToAppear(): void {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.networkAdapter = adapters.network;
@@ -177,6 +201,7 @@ struct JdMatchPage {
     }
     if (this.isLoggedIn) {
       await this.loadResumes();
+      await this.openSeeking();
     }
     this.pageLoading = false;
   }
@@ -249,6 +274,7 @@ struct JdMatchPage {
         job_location: this.parsedJob !== null ? (this.parsedJob.location ?? '') : '',
         job_salary_range: this.parsedJob !== null ? (this.parsedJob.salary_range ?? '') : ''
       };
+      await this.openSeeking();
       const resp: ApiResponse<JobMatchListResponse> =
         await this.networkAdapter.post<JobMatchListResponse>('/v1/jobs/match', reqBody);
       if (resp.success && resp.data && resp.data.matches && resp.data.matches.length > 0) {

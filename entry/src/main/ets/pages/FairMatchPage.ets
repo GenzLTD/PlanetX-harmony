@@ -104,6 +104,30 @@ struct FairMatchPage {
   private authAdapter: IAuthAdapter | null = null;
   private resumeApi: ResumeApi | null = null;
 
+  private async openSeeking(): Promise<void> {
+    if (this.networkAdapter === null) {
+      return;
+    }
+    try {
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/start', {});
+    } catch (_) {
+    }
+  }
+
+  private async closeSeeking(): Promise<void> {
+    if (this.networkAdapter === null) {
+      return;
+    }
+    try {
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/stop', {});
+    } catch (_) {
+    }
+  }
+
+  aboutToDisappear(): void {
+    this.closeSeeking();
+  }
+
   aboutToAppear(): void {
     const adapters = PlatformAdapterFactory.getAdapters();
     this.networkAdapter = adapters.network;
@@ -123,6 +147,7 @@ struct FairMatchPage {
     }
     if (this.isLoggedIn) {
       await this.loadResumes();
+      await this.openSeeking();
     }
     this.pageLoading = false;
   }
@@ -207,6 +232,7 @@ struct FairMatchPage {
     if (this.attendanceSel.length > 0) {
       body['attendance'] = this.attendanceSel;
     }
+    await this.openSeeking();
     return adapter.post<FairMatchResponse>(JOBS.MATCH, body);
   }
 

@@ -419,6 +419,22 @@ struct JobFairJobsPage {
         this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_ok')), duration: 1500 });
       }
       this.replaceJobRow(this.cloneJob(row, row.favorite, true));
+    } else if (resp.error && resp.error.code === 'consent_required') {
+      const granted: boolean = await JobFairConsent.ensureApplicationConsent(this.networkAdapter);
+      if (granted) {
+        const retry: ApiResponse<JfApplicationResp> =
+          await this.networkAdapter.post<JfApplicationResp>(APPLICATION.SUBMIT, body);
+        if (retry.success && retry.data) {
+          if (retry.data.already_exists) {
+            this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_dup')), duration: 2000 });
+          } else {
+            this.getUIContext().getPromptAction().showToast({ message: Res.get($r('app.string.jf_apply_ok')), duration: 1500 });
+          }
+          this.replaceJobRow(this.cloneJob(row, row.favorite, true));
+        } else if (retry.error) {
+          this.getUIContext().getPromptAction().showToast({ message: retry.error.message, duration: 2000 });
+        }
+      }
     } else if (resp.error) {
       this.getUIContext().getPromptAction().showToast({ message: resp.error.message, duration: 2000 });
     }
