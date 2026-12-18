@@ -2310,7 +2310,7 @@
     },
     {
       "name": "settings_gateway_input_hint",
-      "value": "e.g. http://<host>:3333"
+      "value": "e.g. http://<host>:5200"
     },
     {
       "name": "settings_gateway_save",
@@ -2326,7 +2326,7 @@
     },
     {
       "name": "settings_gateway_switch_on",
-      "value": "Local debug switch: ON (USE_LOCAL_GATEWAY=true). Currently using the local gateway; edit the origin below."
+      "value": "Local parity switch: ON (USE_LOCAL_GATEWAY=true). Currently using local looma; edit the origin below. Use :3333 only for the terminal bench."
     },
     {
       "name": "settings_gateway_switch_off",

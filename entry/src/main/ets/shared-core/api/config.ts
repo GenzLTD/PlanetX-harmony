@@ -3,7 +3,8 @@
  * 后端: Looma（与 Mac ServBay api.servbay.host → :5200 同一进程）
  * 鸿蒙真机/模拟器不能用 127.0.0.1 或 *.servbay.host（那是本机浏览器 DNS）。
  * 云端源：https://api.szbolent.com（腾讯云 CN 106）。
- * 本地联调源由仓库根 local-gateway.env 在编译期注入，不在此文件写死地址。
+ * 本地验收源由仓库根 local-gateway.env 在编译期注入，默认应对准本机 looma :5200。
+ * 终端机联调才把该地址改成 :3333。
  *
  * 联调开关不写在源码里。仓库根 local-gateway.env（不提交）或同名环境变量
  * 在 hvigor 编译时注入 BuildProfile；.ts 不能 import BuildProfile，

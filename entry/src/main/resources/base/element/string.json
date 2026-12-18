@@ -2338,7 +2338,7 @@
     },
     {
       "name": "settings_gateway_input_hint",
-      "value": "例如 http://<host>:3333"
+      "value": "例如 http://<host>:5200"
     },
     {
       "name": "settings_gateway_save",
@@ -2354,7 +2354,7 @@
     },
     {
       "name": "settings_gateway_switch_on",
-      "value": "本地联调开关：开（USE_LOCAL_GATEWAY=true）。当前走本地网关，下方地址可修改。"
+      "value": "本地验收开关：开（USE_LOCAL_GATEWAY=true）。当前走本机 looma，下方地址可修改。终端机联调才改成 :3333。"
     },
     {
       "name": "settings_gateway_switch_off",
