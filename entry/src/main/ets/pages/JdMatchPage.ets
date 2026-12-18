@@ -119,6 +119,11 @@ interface JdDeepMatchRequest {
   resident_district: string;
 }
 
+interface SeekingChoice {
+  key: string;
+  name: string;
+}
+
 @Entry
 @Component
 struct JdMatchPage {
@@ -130,6 +135,8 @@ struct JdMatchPage {
   @State parsedJob: JdParsedJobInfo | null = null;
   @State selectedResumeId: string = '';
   @State isMatching: boolean = false;
+  @State seekingWindow: string = '';
+  @State seekingChoices: SeekingChoice[] = [{ key: 'personal', name: '个人求职期' }];
   @State matchScorePct: number = -1;
   @State matchReasons: string[] = [];
   @State matchGaps: string[] = [];
@@ -151,12 +158,47 @@ struct JdMatchPage {
   private resumeApi: ResumeApi | null = null;
   private authAdapter: IAuthAdapter | null = null;
 
-  private async openSeeking(): Promise<void> {
+  private async loadSeekingWindows(): Promise<void> {
     if (this.networkAdapter === null) {
       return;
     }
     try {
-      await this.networkAdapter.post<Object>('/v1/jobs/seeking/start', {});
+      const resp: ApiResponse<Record<string, Object>> =
+        await this.networkAdapter.get<Record<string, Object>>('/v1/jobs/seeking/windows');
+      if (!resp.success || resp.data === undefined) {
+        return;
+      }
+      const raw: Object | undefined = resp.data['windows'];
+      if (!(raw instanceof Array)) {
+        return;
+      }
+      const choices: SeekingChoice[] = [];
+      for (let i = 0; i < raw.length; i++) {
+        const item = raw[i] as Record<string, Object>;
+        const name = `${item['name'] ?? ''}`;
+        const eventId = `${item['event_id'] ?? ''}`;
+        if (name.length === 0 || name === 'undefined' || name === 'null') {
+          continue;
+        }
+        choices.push({ key: eventId.length > 0 && eventId !== 'undefined' && eventId !== 'null' ? eventId : 'personal', name });
+      }
+      if (choices.length > 0) {
+        this.seekingChoices = choices;
+      }
+    } catch (_) {
+    }
+  }
+
+  private async openSeeking(): Promise<void> {
+    if (this.networkAdapter === null || this.seekingWindow.length === 0) {
+      return;
+    }
+    const body: Record<string, Object> = {};
+    if (this.seekingWindow !== 'personal') {
+      body['event_id'] = this.seekingWindow;
+    }
+    try {
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/start', body);
     } catch (_) {
     }
   }
@@ -166,7 +208,8 @@ struct JdMatchPage {
       return;
     }
     try {
-      await this.networkAdapter.post<Object>('/v1/jobs/seeking/stop', {});
+      const body: Record<string, Object> = {};
+      await this.networkAdapter.post<Object>('/v1/jobs/seeking/stop', body);
     } catch (_) {
     }
   }
@@ -201,7 +244,7 @@ struct JdMatchPage {
     }
     if (this.isLoggedIn) {
       await this.loadResumes();
-      await this.openSeeking();
+      await this.loadSeekingWindows();
     }
     this.pageLoading = false;
   }
@@ -262,6 +305,10 @@ struct JdMatchPage {
     }
     if (this.selectedResumeId.length === 0) {
       this.getUIContext().getPromptAction().showToast({ message: $r('app.string.jd_match_need_resume'), duration: 2000 });
+      return;
+    }
+    if (this.seekingWindow.length === 0) {
+      this.getUIContext().getPromptAction().showToast({ message: '请先选择个人求职期或一场招聘会', duration: 2000 });
       return;
     }
     this.isMatching = true;
@@ -812,6 +859,22 @@ struct JdMatchPage {
             this.selectedResumeId = item.id;
           })
         }, (item: ResumeListItem): string => item.id)
+
+        Row({ space: 8 }) {
+          ForEach(this.seekingChoices, (item: SeekingChoice) => {
+            Text(this.seekingWindow === item.key ? `${item.name} · 已选` : item.name)
+              .fontSize(13)
+              .fontColor(this.seekingWindow === item.key ? '#FFFFFF' : '#374151')
+              .backgroundColor(this.seekingWindow === item.key ? '#2563EB' : '#FFFFFF')
+              .borderRadius(16)
+              .height(34)
+              .padding({ left: 16, right: 16 })
+              .onClick(() => {
+                this.seekingWindow = item.key;
+              })
+          }, (item: SeekingChoice) => item.key)
+        }
+        .margin({ top: 12 })
 
         Button(this.isMatching ? $r('app.string.jd_match_matching') : $r('app.string.jd_match_btn_match'))
           .fontSize(16)
