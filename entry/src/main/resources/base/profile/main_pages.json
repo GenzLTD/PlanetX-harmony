@@ -38,6 +38,7 @@
     "pages/SettingsPage",
     "pages/OnboardingPage",
     "pages/PricingPage",
-    "pages/LegalPage"
+    "pages/LegalPage",
+    "pages/DeviceLinkPage"
   ]
 }

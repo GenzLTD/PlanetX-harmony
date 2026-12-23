@@ -2565,6 +2565,14 @@
       "value": "隐私与法务"
     },
     {
+      "name": "profile_menu_device_link",
+      "value": "设备链路"
+    },
+    {
+      "name": "reason_bluetooth",
+      "value": "用于连接 AI Passport 设备卡，完成入场签到与信息下发"
+    },
+    {
       "name": "jf_back",
       "value": "返回"
     },
