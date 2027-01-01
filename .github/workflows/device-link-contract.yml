@@ -1,0 +1,45 @@
+name: Device-link contract
+
+# The cross-repo contract gate (ADR 0015 D5) runs in GenzLTD/ImartOS CI.
+# This workflow guards PlanetX-harmony's local copies so a missing or drifted
+# authoritative vector file fails in this repository as well.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vectors:
+    name: device-link vectors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify authoritative vectors copy
+        run: |
+          set -euo pipefail
+          test -f docs/device-link-v1.md
+          test -f docs/device-link-v1.vectors.json
+          actual="$(sha256sum docs/device-link-v1.vectors.json | awk '{print $1}')"
+          expected="88496b6f04a0e86258222126b130b4ed0c1f815527d24a5fd1f085c3d7f434c4"
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::docs/device-link-v1.vectors.json sha256=$actual expected=$expected"
+            exit 1
+          fi
+          echo "vectors sha256 ok: $actual"
+
+      - name: Verify device-link constants
+        run: |
+          set -euo pipefail
+          f="entry/src/main/ets/device-link/DeviceLinkTypes.ets"
+          grep -Eq "SERVICE_UUID: string = 'f037f70b-31a1-4734-864f-bf17913f39bc'" "$f"
+          grep -Eq "RX_CHAR_UUID: string = '0c289b39-d3e3-46e2-99e0-a8f1f5a0d555'" "$f"
+          grep -Eq "TX_CHAR_UUID: string = '02536e6f-96a2-4efb-91ae-d133d27a084e'" "$f"
+          grep -Eq "LINK_PROTO_VERSION: number = 1" "$f"
+          grep -Eq "MAX_FRAME_BYTES: number = 1024" "$f"
+          echo "device-link constants ok"

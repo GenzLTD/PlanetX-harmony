@@ -3,9 +3,23 @@
  */
 
 import { abilityAccessCtrl, common, Permissions } from '@kit.AbilityKit';
+import { http } from '@kit.NetworkKit';
 import { BleDeviceLink, DiscoveredDevice } from '../device-link/BleDeviceLink';
 import { DeviceLinkSelfTest, TestCaseResult } from '../device-link/DeviceLinkSelfTest';
-import { LinkState, PeerInfo } from '../device-link/DeviceLinkTypes';
+import { LinkState, PeerInfo, ShowResultData, validateResult } from '../device-link/DeviceLinkTypes';
+import { GatewayConfig } from '../platform-adapter/GatewayConfig';
+import { CLOUD_BASE } from '../shared-core/api/config';
+
+interface DeviceLinkBackendPayload {
+  kind: string;
+  status: string;
+  headline: string;
+  lines: string[];
+  ttl_s: number;
+}
+
+const DEVICE_LINK_RESULT_KIND: string = 'jobfair.checkin';
+const DEVICE_LINK_RESULT_TIMEOUT_MS: number = 5000;
 
 @Entry
 @Component
@@ -27,7 +41,12 @@ struct DeviceLinkPage {
       this.linkState = state;
     };
     this.link.onPeerChanged = (peer: PeerInfo) => {
-      this.peerText = `${peer.shortId} · ${peer.fw} · ${peer.screenW}x${peer.screenH} · keys=${peer.keys}`;
+      const entry: string = peer.entryUrl === '' ? '未配置入口' : peer.entryUrl;
+      const hubHint: string = peer.shortId === 'HUB1'
+        ? '\n组网网关（HUB1）：摘要由网关取数回灌，手机侧验证 BLE 下发链路'
+        : '';
+      this.peerText =
+        `${peer.shortId} · ${peer.fw} · ${peer.screenW}x${peer.screenH} · keys=${peer.keys}\n入口：${entry}${hubHint}`;
     };
     this.link.onLogLine = (line: string) => {
       const next: string = `${DeviceLinkPage.stamp()} ${line}\n${this.logText}`;
@@ -82,6 +101,131 @@ struct DeviceLinkPage {
       return result.authResults.length > 0 && result.authResults[0] === 0;
     } catch (error) {
       return false;
+    }
+  }
+
+  private async fetchAndSendResult(): Promise<void> {
+    if (this.busy) {
+      return;
+    }
+    this.busy = true;
+    try {
+      const peer: PeerInfo | null = this.link.getSession().getPeer();
+      if (peer === null) {
+        this.summary = '请先连接设备再取结果';
+        return;
+      }
+      const ctx: common.Context | undefined = this.getUIContext().getHostContext();
+      if (ctx === undefined) {
+        this.summary = '获取 Context 失败';
+        return;
+      }
+      const baseUrl: string = await GatewayConfig.resolveBaseUrl(ctx);
+      const encodedId: string = encodeURIComponent(peer.shortId);
+      const urls: string[] = [
+        `${baseUrl}/v1/jobfair/passport/view?short_id=${encodedId}`,
+        `${baseUrl}/v1/device-link/result?kind=${DEVICE_LINK_RESULT_KIND}&short_id=${encodedId}`
+      ];
+      const cloudView: string = `${CLOUD_BASE}/v1/jobfair/passport/view?short_id=${encodedId}`;
+      const cloudLegacy: string =
+        `${CLOUD_BASE}/v1/device-link/result?kind=${DEVICE_LINK_RESULT_KIND}&short_id=${encodedId}`;
+      if (baseUrl !== CLOUD_BASE) {
+        urls.push(cloudView);
+        urls.push(cloudLegacy);
+      }
+      if (peer.shortId === 'HUB1') {
+        this.link.onLogLine('peer 是组网网关 HUB1：passport/view 返回 empty 属预期，摘要由 hub 回灌');
+      }
+      let delivered: boolean = false;
+      let lastStatus: number = 0;
+      for (let i = 0; i < urls.length && !delivered; i++) {
+        const url: string = urls[i];
+        this.link.onLogLine(`GET ${url}`);
+        const request: http.HttpRequest = http.createHttp();
+        const options: http.HttpRequestOptions = {
+          method: http.RequestMethod.GET,
+          connectTimeout: DEVICE_LINK_RESULT_TIMEOUT_MS,
+          readTimeout: DEVICE_LINK_RESULT_TIMEOUT_MS,
+          expectDataType: http.HttpDataType.STRING
+        };
+        try {
+          const response: http.HttpResponse = await request.request(url, options);
+          const statusCode: number = response.responseCode;
+          lastStatus = statusCode;
+          this.link.onLogLine(`GET -> ${statusCode}`);
+          if (statusCode < 200 || statusCode >= 300) {
+            continue;
+          }
+          const text: string = typeof response.result === 'string' ? response.result : '';
+          const raw: DeviceLinkBackendPayload = JSON.parse(text) as DeviceLinkBackendPayload;
+          if (typeof raw.kind !== 'string' || typeof raw.status !== 'string' ||
+            typeof raw.headline !== 'string' || !Array.isArray(raw.lines) ||
+            typeof raw.ttl_s !== 'number') {
+            this.summary = '后端载荷字段类型不合法';
+            return;
+          }
+          const lines: string[] = [];
+          for (let j = 0; j < raw.lines.length; j++) {
+            const line: string = raw.lines[j];
+            if (typeof line !== 'string') {
+              this.summary = '后端载荷 lines 含非字符串';
+              return;
+            }
+            lines.push(line);
+          }
+          const payload: ShowResultData = {
+            kind: raw.kind,
+            status: raw.status,
+            headline: raw.headline,
+            lines: lines,
+            ttl_s: raw.ttl_s
+          };
+          const reason: string = validateResult(payload);
+          if (reason !== '') {
+            this.summary = `后端载荷不合规：${reason}`;
+            return;
+          }
+          this.link.onLogLine(`GET 200 ${payload.kind} / ${payload.headline} / ttl=${payload.ttl_s}`);
+          const err: string = this.link.sendResultText(
+            payload.kind,
+            payload.status,
+            payload.headline,
+            payload.lines,
+            payload.ttl_s
+          );
+          this.linkState = this.link.getSession().getState();
+          if (err !== '') {
+            this.summary = `下发被拒绝：${err}`;
+          } else {
+            this.summary = `已下发 ${payload.kind}（后端 ${statusCode}）`;
+            delivered = true;
+          }
+        } catch (error) {
+          this.link.onLogLine(`GET failed: ${DeviceLinkPage.errorText(error)}`);
+          this.summary = `取结果失败：${DeviceLinkPage.errorText(error)}`;
+        } finally {
+          request.destroy();
+        }
+      }
+      if (!delivered && lastStatus > 0 && this.summary.indexOf('后端载荷') !== 0) {
+        this.summary = `后端返回 ${lastStatus}，未下发`;
+      }
+    } catch (error) {
+      this.summary = `取结果失败：${DeviceLinkPage.errorText(error)}`;
+      this.link.onLogLine(`GET failed: ${DeviceLinkPage.errorText(error)}`);
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  private static errorText(error: Object): string {
+    if (error instanceof Error) {
+      return error.message;
+    }
+    try {
+      return JSON.stringify(error);
+    } catch (stringifyError) {
+      return String(error);
     }
   }
 
@@ -209,6 +353,15 @@ struct DeviceLinkPage {
           }, (device: DiscoveredDevice) => device.deviceId)
         }
         .width('100%')
+
+        Button(this.busy ? '取结果中…' : '从后端取结果并下发')
+          .width('100%')
+          .height(42)
+          .backgroundColor('#34C759')
+          .enabled(!this.busy && (this.linkState === 'BOUND' || this.linkState === 'SHOWING'))
+          .onClick(() => {
+            this.fetchAndSendResult();
+          })
 
         Button('下发示例 result_show')
           .width('100%')

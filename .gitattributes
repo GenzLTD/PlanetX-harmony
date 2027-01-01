@@ -1,0 +1,3 @@
+# 权威向量副本必须与 ImartOS 逐字节一致（跨仓门禁按 sha256 校验）。
+# Windows checkout 会把 LF 改写为 CRLF，导致 sha256 假红；此处钉为 LF。
+docs/device-link-v1.vectors.json text eol=lf
